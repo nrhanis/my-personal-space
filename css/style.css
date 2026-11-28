@@ -160,16 +160,12 @@ p {
 }
 
 /* =========================================================
-4. HEADER SECTION (FULL-SIZE VIDEO BANNER - NO CROPPING)
+4. HEADER SECTION (FULL-SIZE BANNER - NO CROPPING)
    ========================================================= */
 #header {
     position: relative;
     text-align: center;
     background-color: #fef9e7;
-    background-image: url('../images/banner.png');
-    background-size: 100% auto;
-    background-position: center top;
-    background-repeat: no-repeat;
     border-bottom: 3px double #b5c9ab;
     width: 100%;
     line-height: 0;
@@ -445,6 +441,973 @@ p {
     background: #fffef8;
     padding: 16px 16px 38px 16px;
     box-shadow: 0 8px 20px rgba(70, 58, 43, 0.12), 0 0 0 2px rgba(181, 201, 171, 0.38);
+    border: 1px solid #d8e5d0;
+    text-align: center;
+    transform: rotate(-3deg);
+    transition: all 0.35s ease;
+}
+
+.polaroid-single::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 90px;
+    height: 22px;
+    background-color: rgba(248, 211, 220, 0.82);
+    border-left: 2px dotted rgba(255, 255, 255, 0.9);
+    border-right: 2px dotted rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    z-index: 5;
+}
+
+.polaroid-single:hover {
+    transform: rotate(0deg);
+    box-shadow: 0 15px 30px rgba(70, 58, 43, 0.18), 0 0 15px rgba(249, 226, 156, 0.85);
+}
+
+.polaroid-single img.polaroid-main-photo {
+    width: 255px;
+    height: 315px;
+    object-fit: cover;
+    display: block;
+    border: none;
+}
+
+.polaroid-single p {
+    margin: 14px 0 0 0;
+    font-size: 14.5px;
+    color: #c96a80;
+    font-weight: bold;
+}
+
+.welcome {
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    color: #c96a80;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.home-notebook-card {
+    background-color: #fefcf1;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 24px,
+        rgba(181, 201, 171, 0.28) 25px
+    );
+    border: 1.5px dashed #b5c9ab;
+    border-radius: 18px;
+    padding: 26px 26px 22px 26px;
+    box-shadow: 4px 4px 0px #f8d7df;
+    position: relative;
+}
+
+.card-top-ribbon {
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background-color: #c96a80;
+    color: #fffef8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 3px 14px;
+    border-radius: 14px;
+}
+
+.home-notebook-card h2 {
+    font-size: 29px;
+    color: #463a2b;
+    margin-top: 0;
+}
+
+.hero-action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.main-button {
+    display: inline-block;
+    background-color: #6f8c65;
+    color: #fffef8;
+    padding: 11px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(111, 140, 101, 0.22);
+    position: relative;
+    overflow: hidden;
+}
+
+.main-button:hover {
+    background-color: #c96a80;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(201, 106, 128, 0.26);
+}
+
+.secondary-button {
+    display: inline-block;
+    background-color: #fef7dc;
+    color: #6b5323;
+    border: 1.5px solid #dfc36d;
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.secondary-button:hover {
+    background-color: #f9e8b2;
+    transform: translateY(-2px);
+}
+
+.mini-id-badge {
+    background-color: #eef5e9;
+    border: 1.5px dashed #b5c9ab;
+    border-radius: 18px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: #463a2b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #e68398;
+    border-radius: 50%;
+}
+
+/* =========================================================
+9. SNAPSHOT OVERVIEW CARDS (4 ARCHIVE CARDS)
+   ========================================================= */
+.snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.snapshot-card {
+    background-color: #fffef8;
+    border: 1.5px dashed #b5c9ab;
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 3px 3px 0px #f7e4a6;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.snapshot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 4px 7px 0px #f8d7df;
+}
+
+.snap-emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.snapshot-card strong {
+    display: block;
+    font-size: 16.5px;
+    color: #463a2b;
+}
+
+.snapshot-card span {
+    font-size: 13.5px;
+    color: #5f7a55;
+}
+
+/* =========================================================
+10. ABOUT THIS WEBSITE (ENLARGED KEEPSAKE PHOTO SLIDER)
+   ========================================================= */
+#introduction {
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 30px 32px;
+    background-color: #fffef8;
+    border: 2px dashed #b5c9ab;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(70, 58, 43, 0.06);
+    position: relative;
+}
+
+#introduction::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1deg);
+    width: 110px;
+    height: 22px;
+    background-color: rgba(248, 211, 220, 0.78);
+    border-left: 2px dotted rgba(255, 255, 255, 0.9);
+    border-right: 2px dotted rgba(255, 255, 255, 0.9);
+    z-index: 5;
+}
+
+.section-label {
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    color: #c96a80;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#introduction h2 {
+    color: #463a2b;
+    font-size: 26px;
+    margin-top: 0;
+}
+
+.single-intro-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-top: 18px;
+    text-align: left;
+}
+
+.photo-styler-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.single-keepsake-frame {
+    position: relative;
+    width: 100%;
+    background-color: #fefcf1;
+    border: 2px dashed #dfc36d;
+    border-radius: 16px;
+    padding: 14px 14px 16px 14px;
+    text-align: center;
+    box-shadow: 4px 5px 0px #f7e4a6;
+    transform: rotate(-1.5deg);
+    transition: all 0.35s ease;
+}
+
+.sk-tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 16px;
+    background-color: rgba(181, 201, 171, 0.85);
+    border-left: 2px dotted #ffffff;
+    border-right: 2px dotted #ffffff;
+}
+
+.single-keepsake-frame img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.banner-slide {
+    animation: slideFadeIn 0.5s ease;
+}
+
+@keyframes slideFadeIn {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.mini-slider-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.mini-slide-btn {
+    background-color: #eef5e9;
+    color: #463a2b;
+    border: 1px solid #b5c9ab;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mini-slide-btn:hover {
+    background-color: #c96a80;
+    color: #ffffff;
+    border-color: #c96a80;
+}
+
+.sk-caption {
+    font-size: 13px;
+    font-weight: bold;
+    color: #c96a80;
+}
+
+.mini-cafe-stamp {
+    display: inline-block;
+    background-color: #eef5e9;
+    border: 1.5px dashed #b5c9ab;
+    border-radius: 14px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #463a2b;
+    letter-spacing: 0.8px;
+}
+
+/* =========================================================
+11. 3D FLIP CHAPTER CARDS (8 CELESTIAL SCROLLS)
+   ========================================================= */
+.chapter-links-section {
+    margin-top: 35px;
+    text-align: center;
+    position: relative;
+}
+
+.chapter-grid-8 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.flip-chap-card {
+    background-color: transparent;
+    width: 100%;
+    height: 220px;
+    perspective: 1000px;
+    text-decoration: none;
+    display: block;
+}
+
+.flip-chap-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-chap-card:hover .flip-chap-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-chap-front, .flip-chap-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 18px 14px 14px 14px;
+    box-shadow: 4px 5px 0px #dce8d4, 0 6px 14px rgba(70, 58, 43, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flip-chap-front {
+    background: linear-gradient(180deg, #fffef8 0%, #fef9e7 100%);
+    border: 1.5px dashed #b5c9ab;
+    color: #463a2b;
+}
+
+.flip-chap-back.berry-chap {
+    background: linear-gradient(180deg, #fff8fa 0%, #fcebef 100%);
+    border: 2px dashed #c96a80;
+    transform: rotateY(180deg);
+    color: #463a2b;
+    justify-content: center;
+}
+
+.flip-chap-back.matcha-chap {
+    background: linear-gradient(180deg, #f6faf2 0%, #e6efe0 100%);
+    border: 2px dashed #6f8c65;
+    transform: rotateY(180deg);
+    color: #463a2b;
+    justify-content: center;
+}
+
+.flip-chap-back.lemon-chap {
+    background: linear-gradient(180deg, #fffdf4 0%, #fdf1c7 100%);
+    border: 2px dashed #d9a43b;
+    transform: rotateY(180deg);
+    color: #463a2b;
+    justify-content: center;
+}
+
+.card-washi {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 15px;
+    background-color: rgba(248, 211, 220, 0.88);
+    border-left: 2px dotted rgba(255, 255, 255, 0.9);
+    border-right: 2px dotted rgba(255, 255, 255, 0.9);
+}
+
+.card-washi.washi-matcha {
+    background-color: rgba(181, 201, 171, 0.85);
+}
+
+.card-washi.washi-lemon {
+    background-color: rgba(249, 226, 156, 0.88);
+}
+
+.chapter-num {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #c96a80;
+    background: #ffffff;
+    border: 1px solid #eab6c3;
+    padding: 1px 7px;
+    border-radius: 10px;
+}
+
+.flip-chap-front .icon {
+    font-size: 28px;
+    margin-top: 4px;
+}
+
+.flip-chap-front h4 {
+    margin: 0;
+    font-size: 16.5px;
+    color: #463a2b;
+}
+
+.flip-chap-front p {
+    margin: 0;
+    font-size: 13px;
+    color: #5f7a55;
+    line-height: 1.45;
+}
+
+.flip-cue {
+    font-size: 11px;
+    font-weight: bold;
+    color: #c96a80;
+}
+
+.back-tag {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.berry-chap .back-tag { color: #c96a80; }
+.matcha-chap .back-tag { color: #4e6945; }
+.lemon-chap .back-tag { color: #9c711c; }
+
+.flip-chap-back h4 {
+    margin: 0 0 6px 0;
+    font-size: 16.5px;
+    color: #463a2b;
+}
+
+.flip-chap-back p {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #463a2b;
+}
+
+.open-chap-pill {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 13px;
+    border-radius: 14px;
+}
+
+.berry-chap .open-chap-pill { background-color: #c96a80; }
+.matcha-chap .open-chap-pill { background-color: #6f8c65; }
+.lemon-chap .open-chap-pill { background-color: #d9a43b; }
+
+/* =========================================================
+12. TABLE, STICKY NOTES, CLICKABLE PALETTE & LIVE GUESTBOOK
+   ========================================================= */
+.table-section-card {
+    background-color: #fffef8;
+    border: 2px dashed #b5c9ab;
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin: 34px 0;
+}
+
+.table-section-card h3 {
+    margin-top: 0;
+    color: #463a2b;
+    font-size: 23px;
+}
+
+.coquette-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+
+.coquette-table th {
+    background-color: #eef5e9;
+    color: #463a2b;
+    border: 1px solid #b5c9ab;
+    text-align: left;
+}
+
+.coquette-table td {
+    border: 1px solid #dce8d4;
+    color: #463a2b;
+}
+
+.table-group-cell {
+    background-color: #fefcf1;
+    color: #c96a80 !important;
+    text-align: center;
+}
+
+.coquette-table a {
+    color: #5f7a55;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.coquette-table a:hover {
+    color: #c96a80;
+    text-decoration: underline;
+}
+
+.extras-container-3 {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 20px;
+    margin: 30px 0;
+    align-items: stretch;
+}
+
+.sticky-note {
+    background-color: #fcebef;
+    border: 1px solid #f2cad4;
+    border-top: 6px solid #eab6c3;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 3px 5px 12px rgba(70, 58, 43, 0.06);
+    transform: rotate(1deg);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.sticky-note.note-matcha {
+    background-color: #eef5e9;
+    border-color: #d2e0ca;
+    border-top-color: #93b086;
+    transform: rotate(-1deg);
+}
+
+.sticky-note::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 90px;
+    height: 22px;
+    background-color: rgba(249, 226, 156, 0.8);
+    border-left: 2px dotted rgba(255, 255, 255, 0.9);
+    border-right: 2px dotted rgba(255, 255, 255, 0.9);
+}
+
+.sticky-note:hover {
+    transform: rotate(0deg);
+}
+
+.sticky-note h3 {
+    margin-top: 0;
+    color: #463a2b;
+    font-size: 17.5px;
+    border-bottom: 1px dashed #eab6c3;
+    padding-bottom: 8px;
+}
+
+.sticky-note.note-matcha h3 {
+    border-bottom-color: #b5c9ab;
+}
+
+.sticky-note ul {
+    padding-left: 18px;
+    margin: 10px 0 0 0;
+    font-size: 15.5px;
+    color: #463a2b;
+}
+
+.sticky-note li {
+    margin-bottom: 7px;
+}
+
+.palette-card {
+    background-color: #fffef8;
+    border: 2px dashed #b5c9ab;
+    border-radius: 18px;
+    padding: 20px 18px;
+    text-align: center;
+    position: relative;
+}
+
+.palette-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    color: #463a2b;
+}
+
+.palette-sub {
+    font-size: 13.5px;
+    color: #5f7a55;
+    margin: 0 0 14px 0;
+}
+
+.swatch-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    transition: all 0.25s ease;
+    font-size: 13.5px;
+}
+
+.swatch-item:hover {
+    transform: translateY(-3px);
+}
+
+.swatch-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #6f8c65;
+    box-shadow: 0 3px 8px rgba(70, 58, 43, 0.14);
+}
+
+.guestbook-card {
+    background-color: #fffef8;
+    border: 2px dashed #b5c9ab;
+    border-radius: 20px;
+    padding: 26px 28px;
+    margin: 32px 0;
+    text-align: center;
+}
+
+.guestbook-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 23px;
+    color: #463a2b;
+}
+
+.guestbook-sub {
+    font-size: 15px;
+    color: #5f7a55;
+    margin: 0 0 16px 0;
+}
+
+.guestbook-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gb-label {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #463a2b;
+}
+
+.guestbook-form input[type="text"] {
+    padding: 9px 14px;
+    border: 1.5px solid #b5c9ab;
+    border-radius: 16px;
+    font-size: 14.5px;
+    background-color: #fefcf1;
+}
+
+.pinned-notes-board {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.pinned-visitor-note {
+    background-color: #fffef8;
+    border: 1.5px dashed #eab6c3;
+    border-radius: 12px;
+    padding: 12px 18px;
+    max-width: 280px;
+    text-align: left;
+    box-shadow: 3px 3px 0px #dce8d4;
+    transform: rotate(-1deg);
+    animation: fadeMood 0.4s ease;
+}
+
+@keyframes fadeMood {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pinned-visitor-note strong {
+    display: block;
+    font-size: 14px;
+    color: #c96a80;
+    margin-bottom: 4px;
+}
+
+.pinned-visitor-note p {
+    margin: 0;
+    font-size: 14px;
+    color: #463a2b;
+}
+
+/* =========================================================
+13. SPINNING VINYL JUKEBOX & PLAYLIST
+   ========================================================= */
+.playlist-section {
+    max-width: 940px;
+    margin: 45px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.playlist-section h2 {
+    color: #463a2b;
+    font-size: 25px;
+    margin-top: 0;
+}
+
+.aesthetic-playlist-scrapbook {
+    max-width: 860px;
+    margin: 25px auto 0 auto;
+    background-color: #fffef8;
+    border: 3px double #b5c9ab;
+    border-radius: 20px;
+    padding: 35px 30px 28px 30px;
+    box-shadow: 0 8px 25px rgba(70, 58, 43, 0.1);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.playlist-ribbon-tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #c96a80;
+    color: #fffef8;
+    padding: 4px 18px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 3px 8px rgba(201, 106, 128, 0.25);
+}
+
+.playlist-intro-text {
+    font-size: 15px;
+    color: #5f7a55;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.jukebox-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.vinyl-turntable-box {
+    background: linear-gradient(180deg, #fef9e7 0%, #eef5e9 50%, #fcebef 100%);
+    border: 1.5px dashed #b5c9ab;
+    border-radius: 16px;
+    padding: 18px 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vinyl-disc {
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #463a2b 0%, #2c241a 60%, #5c4d3a 100%);
+    border: 4px solid #f9e29c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(70, 58, 43, 0.2);
+    animation: spinVinyl 7s linear infinite;
+}
+
+.vinyl-grooves {
+    position: absolute;
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.28);
+}
+
+.vinyl-label {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #fcebef;
+    border: 2px solid #c96a80;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+    color: #8c3d50;
+    line-height: 1.2;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-tonearm {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    width: 6px;
+    height: 68px;
+    background-color: #c96a80;
+    border-radius: 4px;
+    transform: rotate(24deg);
+    transform-origin: top center;
+}
+
+.vinyl-caption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #463a2b;
+}
+
+.scrapbook-track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fefcf1;
+    border: 1px dashed #b5c9ab;
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.scrapbook-track-item:last-child {
+    margin-bottom: 0;
+}
+
+.scrapbook-track-item:hover {
+    background-color: #fcebef;
+    border-color: #eab6c3;
+    transform: translateX(4px);
+}
+
+.track-left {
+    display: flex;
+    align-items: center;
+}
+
+.track-title-text {
+    font-size: 15.5px;
+    font-weight: bold;
+    color: #463a2b;
+}
+
+/* =========================================================
+14. VINTAGE STAMP BADGE & BACK TO TOP
+   ========================================================= */
+.vintage-stamp {
+    display: inline-block;
+    border: 2px dashed #6f8c65;
+    padding: 12px 20px;
+    background-color: #fffef8;
+    color: #5f7a55;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(70, 58, 43, 0.08);
+    transform: rotate(2deg);
+    transition: transform 0.3s ease;
+}
+
+.vintage-stamp:hover {
+    transform: rotate(0deg);
+}
+
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #6f8c65;
+    color: #fffef8;
+    padding: 11px 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     border: 1px solid #d8e5d0;
     text-align: center;
     transform: rotate(-3deg);
