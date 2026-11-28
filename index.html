@@ -96,23 +96,69 @@
     </style>
     <script type="text/javascript">
         /* =========================================
-           1. LIVE VISITOR GUESTBOOK SCRIPT
+           1. LIVE VISITOR GUESTBOOK SCRIPT (GOOGLE SHEETS)
            ========================================= */
+        var GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbzwyCvhQYC2mn55BpwCTT7X0SszIGOhFHCgMrNzM8rxXlzNn1-EScVav8vsJDMYD_is/exec";
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function appendGuestbookNote(name, message) {
+            var board = document.getElementById("liveGuestbookBoard");
+            if (!board) return;
+            var newNote = document.createElement("div");
+            newNote.className = "pinned-visitor-note";
+            newNote.innerHTML = "<strong>📌 " + escapeHtml(name) + "</strong><p>\"" + escapeHtml(message) + "\"</p>";
+            board.appendChild(newNote);
+        }
+
+        function loadGuestbookNotes() {
+            var board = document.getElementById("liveGuestbookBoard");
+            if (!board || !GUESTBOOK_API_URL || GUESTBOOK_API_URL.indexOf("http") !== 0) return;
+
+            fetch(GUESTBOOK_API_URL)
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    if (!data || !Array.isArray(data.notes) || data.notes.length === 0) return;
+                    board.innerHTML = "";
+                    for (var i = 0; i < data.notes.length; i++) {
+                        appendGuestbookNote(data.notes[i].name, data.notes[i].message);
+                    }
+                })
+                .catch(function() {
+                    // Biarkan nota asal jika gagal memuatkan
+                });
+        }
+
         function submitGuestbook() {
-            var visitorName = document.getElementById("visitorName").value;
-            var visitorMsg = document.getElementById("visitorMsg").value;
+            var nameInput = document.getElementById("visitorName");
+            var msgInput = document.getElementById("visitorMsg");
+            var visitorName = nameInput.value.trim();
+            var visitorMsg = msgInput.value.trim();
+
             if (visitorName === "" || visitorMsg === "") {
                 alert("Please fill in both your name and a short message before pinning your note.");
                 return false;
             }
-            var board = document.getElementById("liveGuestbookBoard");
-            var newNote = document.createElement("div");
-            newNote.className = "pinned-visitor-note";
-            newNote.innerHTML = "<strong>📌 " + visitorName + "</strong><p>\"" + visitorMsg + "\"</p>";
-            board.appendChild(newNote);
 
-            document.getElementById("visitorName").value = "";
-            document.getElementById("visitorMsg").value = "";
+            appendGuestbookNote(visitorName, visitorMsg);
+            nameInput.value = "";
+            msgInput.value = "";
+
+            if (GUESTBOOK_API_URL && GUESTBOOK_API_URL.indexOf("http") === 0) {
+                fetch(GUESTBOOK_API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ name: visitorName, message: visitorMsg })
+                }).catch(function() {});
+            }
+
             return false;
         }
 
@@ -288,6 +334,7 @@
             showBannerSlide(0);
             startAutoSlider();
             startBgmAuto();
+            loadGuestbookNotes();
         };
     </script>
 </head>
@@ -313,10 +360,12 @@
     </div>
 
     <!-- ========================================= -->
-    <!-- HEADER SECTION (BANNER IMAGE)             -->
+    <!-- HEADER SECTION (FULL-SIZE VIDEO BANNER)   -->
     <!-- ========================================= -->
     <div id="header">
-        <img src="images/banner_home.png" alt="Banner Utama" class="banner-video-full" />
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_home.mp4" type="video/mp4" />
+        </video>
         <div class="header-text-overlay">
             <p class="small-title">MY PERSONAL WEBSITE • DIGITAL SCRAPBOOK</p>
             <h1>A Page of My Life</h1>
