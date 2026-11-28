@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>About Me | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="About Hanis: strawberry matcha lemonade personal space and scrapbook style portfolio." />
+    <meta name="keywords" content="about me, personal website, scrapbook, strawberry matcha lemonade, Hanis" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/about.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="about-page-bg">
+
+    <!-- ===================================================== -->
+    <!-- PEACH BLOSSOM, JADE LEAF & LANTERN SHOWER (20s)       -->
+    <!-- ===================================================== -->
+    <div class="strawberry-shower-layer">
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🏮</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍋</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🏮</span>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL-SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_about.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 01</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LIVE PAPER SHADE RADIO CONTROLLERS (PURE CSS)             -->
+    <!-- ========================================================= -->
+    <input type="radio" name="about_shade" id="ab_cream" checked="checked" class="ab-radio" />
+    <input type="radio" name="about_shade" id="ab_lemon" class="ab-radio" />
+    <input type="radio" name="about_shade" id="ab_matcha" class="ab-radio" />
+    <input type="radio" name="about_shade" id="ab_berry" class="ab-radio" />
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="scrapbook-outer-wrapper fade-in-section">
+
+        <div class="lace-border-top"></div>
+        <div class="lace-border-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="about-ticker-bar">
+            <div class="about-ticker-track">
+                <span><span class="em">🌸</span> SCROLL 01 : ABOUT HANIS <span class="em">🍓</span> ✦ DIPLOMA IN LIBRARY INFORMATICS (SEMESTER 4) ✦ INTP <span class="em">🍃</span> ✦ SECOND CHILD ✦ MEE CELUP &amp; ICED VANILLA LATTE LOVER ✦ HASBUNALLAHU WA NI'MAL WAKEEL ♡ <span class="em">🌸</span> SCROLL 01 : ABOUT HANIS <span class="em">🍓</span> ✦ DIPLOMA IN LIBRARY INFORMATICS (SEMESTER 4) ✦ INTP <span class="em">🍃</span> ✦ SECOND CHILD ✦ MEE CELUP &amp; ICED VANILLA LATTE LOVER ✦ HASBUNALLAHU WA NI'MAL WAKEEL ♡</span>
+            </div>
+        </div>
+
+        <!-- SOFT MATCHA CREAM DRIP TOP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <!-- CORNER STICKERS -->
+        <img src="images/letter_a.png" alt="Strawberry Letter A" class="side-decor decor-top-left" />
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup" class="side-decor decor-top-right float-anim" />
+        <img src="images/bunny_strawberry.png" alt="Bunny with Strawberry" class="side-decor decor-bot-left" />
+        <img src="images/matcha_bicycle.png" alt="Vintage Matcha Bicycle" class="side-decor decor-bot-right" />
+
+        <div class="about-container">
+
+            <!-- ========================================================= -->
+            <!-- TOP MINI LIVE THEME BAR (CLEAN WITHOUT BGM BUTTON)        -->
+            <!-- ========================================================= -->
+            <div class="live-theme-bar">
+                <span class="ltb-title"><span class="em">🎨</span> Celestial Realm Palette:</span>
+                <div class="ltb-swatches">
+                    <label for="ab_cream" class="ltb-btn" title="Moonlight Vanilla Cream (Default)">
+                        <span class="ltb-dot" style="background-color: #fffef8;"></span> Moonlight Cream
+                    </label>
+                    <label for="ab_lemon" class="ltb-btn" title="Golden Citrine Cloud">
+                        <span class="ltb-dot" style="background-color: #fef8df;"></span> Citrine Cloud
+                    </label>
+                    <label for="ab_matcha" class="ltb-btn" title="Misty Jade Bamboo">
+                        <span class="ltb-dot" style="background-color: #e6efe0;"></span> Jade Bamboo
+                    </label>
+                    <label for="ab_berry" class="ltb-btn" title="Peach Blossom Mist">
+                        <span class="ltb-dot" style="background-color: #fcebef;"></span> Peach Blossom
+                    </label>
+                </div>
+            </div>
+
+            <!-- COMPACT TITLE ROW -->
+            <div class="compact-header-band">
+                <div class="sticky-mini-tag left-tilt">
+                    <span class="pin-dot"></span>
+                    Strive, pray &amp; trust in Allah <span class="em">🤍</span>
+                </div>
+
+                <div class="page-title-box">
+                    <img src="images/letter_h.png" alt="Strawberry Letter H" class="side-decor stk-letter-title" />
+                    <p class="section-label" style="margin: 0;">SCROLL 01 • GET TO KNOW ME <span class="em">🌸</span><span class="em">🍃</span></p>
+                    <h2>About Me <span class="heart-beat">♡</span></h2>
+                </div>
+
+                <div class="sticky-mini-tag right-tilt">
+                    <span class="pin-dot"></span>
+                    Punctual, focused &amp; foodie <span class="em">🍜</span>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ROW 1: 3-COLUMN COMPACT HERO BENTO                        -->
+            <!-- ========================================================= -->
+            <div class="compact-hero-grid">
+                
+                <!-- COL 1: Interactive Dual-Snap Polaroid & Status -->
+                <div class="compact-col-left">
+                    <div class="polaroid-switcher-box">
+                        <input type="radio" name="pol_snap" id="snap_1" checked="checked" class="pol-radio" />
+                        <input type="radio" name="pol_snap" id="snap_2" class="pol-radio" />
+
+                        <div class="polaroid-card hover-lift">
+                            <div class="about-photo-corner top-left"></div>
+                            <div class="about-photo-corner top-right"></div>
+                            <div class="washi-tape"></div>
+                            <div class="paperclip"></div>
+
+                            <a href="gallery.html" target="_blank" title="Click photo to view My Gallery" class="snap-img s1">
+                                <img src="images/myphoto1.png" alt="Hanis Portrait 1" />
+                            </a>
+                            <a href="gallery.html" target="_blank" title="Click photo to view My Gallery" class="snap-img s2">
+                                <img src="images/myphoto3.png" alt="Hanis Portrait 2" />
+                            </a>
+
+                            <div class="polaroid-caption">That’s me, <strong>Hanis</strong> <span class="em">🌸</span> ✦</div>
+                        </div>
+
+                        <div class="pol-toggle-row">
+                            <label for="snap_1" class="pol-btn"><span class="em">📸</span> Snap 01</label>
+                            <label for="snap_2" class="pol-btn"><span class="em">🌷</span> Snap 02</label>
+                        </div>
+                    </div>
+
+                    <div class="about-status-badge">
+                        <span class="about-badge-dot pulse-dot"></span>
+                        <span><strong>Hanis</strong> • INTP <span class="em">🍃</span> • 2nd Child</span>
+                    </div>
+                </div>
+
+                <!-- COL 2: Bio Story + Interactive 3-Mode Student ID Card -->
+                <div class="compact-col-mid">
+                    <div class="scrap-card notebook-paper hover-lift">
+                        <div class="card-top-pill shimmer-about">✿ HELLO, I'M HANIS! <span class="em">✨</span></div>
+                        <p class="intro-text">
+                            I'm a <strong>Semester 4 Diploma in Library Informatics</strong> student who loves learning new things, 
+                            enjoying good food, and creating happy memories. Every little experience is part of a 
+                            <strong>bigger story written by Allah</strong>. ♡
+                        </p>
+                    </div>
+
+                    <!-- INTERACTIVE STUDENT ID CARD (3 TABS: BIO / FAVES / VIBE) -->
+                    <div class="id-card-interactive-wrap layered-card hover-lift">
+                        <input type="radio" name="id_view" id="id_front" checked="checked" class="id-radio" />
+                        <input type="radio" name="id_view" id="id_back" class="id-radio" />
+                        <input type="radio" name="id_view" id="id_mood" class="id-radio" />
+
+                        <div class="id-top-bar">
+                            <span class="id-title"><span class="em">🍃</span> Personal ID <span class="em">🍓</span></span>
+                            <div class="id-switch-btns">
+                                <label for="id_front" class="id-tab-btn">Bio Info</label>
+                                <label for="id_back" class="id-tab-btn">Faves</label>
+                                <label for="id_mood" class="id-tab-btn">Vibe Check</label>
+                            </div>
+                        </div>
+
+                        <!-- TAB 1: Personal Details -->
+                        <div class="id-panel panel-front">
+                            <ul class="profile-id-list">
+                                <li><span class="id-label"><span class="em">🌿</span> Full Name:</span> Nurhanis Ainul Hanani Binti Muhammad Zakir Hilmi</li>
+                                <li><span class="id-label"><span class="em">🎂</span> DOB &amp; Age:</span> 22 September 2006 (20 Years Old) • 2nd Child</li>
+                                <li><span class="id-label"><span class="em">📍</span> Origin &amp; MBTI:</span> Kelantan, Malaysia • <strong>INTP</strong> <span class="em">🧠</span></li>
+                                <li><span class="id-label"><span class="em">🎓</span> Current Study:</span> Diploma in Library Informatics (Sem 4)</li>
+                            </ul>
+                        </div>
+
+                        <!-- TAB 2: Quick Favourites -->
+                        <div class="id-panel panel-back">
+                            <div class="mini-fave-pills">
+                                <div class="mfp-item"><span class="em">🍜</span> <strong>Food:</strong> Mee Celup</div>
+                                <div class="mfp-item"><span class="em">🧋</span> <strong>Drink:</strong> Iced Vanilla Latte</div>
+                                <div class="mfp-item"><span class="em">📺</span> <strong>Show:</strong> Oggy &amp; Cockroaches</div>
+                                <div class="mfp-item"><span class="em">🎶</span> <strong>Song:</strong> Bi Saraha • Abeer Nehme</div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: Daily Vibe Check -->
+                        <div class="id-panel panel-mood">
+                            <div class="vibe-check-box">
+                                <span class="vc-badge"><span class="em">✨</span> CURRENT VIBE: COZY &amp; FOCUSED</span>
+                                <p>Sipping an <strong>Iced Vanilla Latte</strong>, listening to Bi Saraha, and ticking off tasks before taking a well deserved nap! <span class="em">😴</span><span class="em">🍓</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COL 3: Video Postcard (videos/myvideo.mp4) + Mini Quote Pill -->
+                <div class="compact-col-right">
+                    <div class="video-wrapper layered-card hover-lift">
+                        <div class="washi-tape" style="width: 68px; height: 15px;"></div>
+                        <div class="video-ribbon shimmer-about"><span class="em">🍓</span> A Little Video For You <span class="em">🍋</span></div>
+                        <video width="275" height="175" controls="controls" style="border-radius: 10px; border: 1px solid #b5c9ab; background-color: #fefcf1;">
+                            <source src="videos/myvideo.mp4" type="video/mp4" />
+                        </video>
+                        <div class="video-footer-note">✦ captured sweet moments ✦</div>
+                    </div>
+
+                    <div class="mini-quote-pill hover-lift">
+                        <p>"Don't wait to become good before returning to Allah, because returning to Allah is the beginning of becoming better."</p>
+                        <span>Close to Hanis's heart <span class="em">🌸</span></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ROW 2: PERSONALITY (INTP METER) & FUN FACTS               -->
+            <!-- ========================================================= -->
+            <div class="compact-mid-grid">
+                
+                <!-- LEFT: Personality + Visual Trait Bars -->
+                <div class="scrap-card layered-card hover-lift">
+                    <span class="card-badge-num">01</span>
+                    <h3>My Personality (INTP) <span class="em">🍃</span></h3>
+                    <ul class="scrap-list hearts">
+                        <li>Serious &amp; deeply focused when working on assignments</li>
+                        <li>Very punctual &amp; values time; exclusively a girls' girl ♡</li>
+                        <li>Kind, caring, loves peace &amp; a bit of an overthinker (hehe)</li>
+                    </ul>
+                    <div class="trait-bars-box">
+                        <div class="tb-row"><span>Punctuality &amp; Focus</span><div class="tb-track"><div class="tb-fill" style="width:95%;"></div></div></div>
+                        <div class="tb-row"><span>Introvert &amp; Overthinker</span><div class="tb-track"><div class="tb-fill pink" style="width:88%;"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Fun Facts -->
+                <div class="scrap-card layered-card hover-lift">
+                    <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="sticker stk-fun-berry" />
+                    <span class="card-badge-num">02</span>
+                    <h3>Fun Facts About Hanis <span class="em">🍓</span></h3>
+                    <ul class="scrap-list stars">
+                        <li>Heavy sleeper: I can fall asleep anytime and anywhere! <span class="em">😴</span></li>
+                        <li>Big foodie: especially when there is a good bowl of Mee Celup <span class="em">🍜</span></li>
+                        <li>Watches Oggy &amp; The Cockroaches to unwind <span class="em">🐱</span> &amp; listens to Bi Saraha <span class="em">🎶</span></li>
+                        <li>A moon lover who enjoys capturing pretty night skies <span class="em">🌙</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ROW 3: STORYBOOK ERA SHOWCASE + 4 TABS                    -->
+            <!-- ========================================================= -->
+            <div class="compact-bottom-grid">
+                
+                <!-- LEFT: Interactive Storybook Era Showcase -->
+                <div class="storybook-era-box layered-card">
+                    <input type="radio" name="life_era" id="era_1" checked="checked" class="era-radio" />
+                    <input type="radio" name="life_era" id="era_2" class="era-radio" />
+                    <input type="radio" name="life_era" id="era_3" class="era-radio" />
+                    <input type="radio" name="life_era" id="era_4" class="era-radio" />
+
+                    <div class="sb-era-header">
+                        <h3>My Life Chapters <span class="em">✨</span></h3>
+                        <div class="sb-era-pills">
+                            <label for="era_1" class="sb-pill">01. Baby</label>
+                            <label for="era_2" class="sb-pill">02. Form 5</label>
+                            <label for="era_3" class="sb-pill">03. Form 6</label>
+                            <label for="era_4" class="sb-pill">04. Uni</label>
+                        </div>
+                    </div>
+
+                    <!-- ERA 01: BABY -->
+                    <div class="sb-era-stage stage-1">
+                        <div class="sb-large-polaroid">
+                            <div class="washi-tape" style="width: 62px; height: 14px;"></div>
+                            <img src="images/timeline1.png" alt="Baby Hanis" />
+                            <span>Little Hanis <span class="em">🍼</span></span>
+                        </div>
+                        <div class="sb-diary-note">
+                            <span class="sb-year-tag"><span class="em">🍓</span> CHAPTER 01 • EST. 2006</span>
+                            <h4>Sweet Childhood Beginnings</h4>
+                            <p>Born on <strong>22 September 2006</strong> in Kelantan as the second child in the family. Filled with playful laughter, tiny footsteps, and endless love from parents.</p>
+                            <div class="sb-mini-footer">✦ Click tabs above to flip chapters ✦</div>
+                        </div>
+                    </div>
+
+                    <!-- ERA 02: FORM 5 -->
+                    <div class="sb-era-stage stage-2">
+                        <div class="sb-large-polaroid">
+                            <div class="washi-tape" style="width: 62px; height: 14px;"></div>
+                            <img src="images/timeline2.png" alt="Form 5 Hanis" />
+                            <span>Form 5 Days <span class="em">✨</span></span>
+                        </div>
+                        <div class="sb-diary-note matcha-note">
+                            <span class="sb-year-tag"><span class="em">🍃</span> CHAPTER 02 • SECONDARY SCHOOL</span>
+                            <h4>Unforgettable SPM Memories</h4>
+                            <p>High school years that taught me the true value of friendship, discipline, and working hard together with classmates before stepping into adulthood.</p>
+                            <div class="sb-mini-footer">✦ Click tabs above to flip chapters ✦</div>
+                        </div>
+                    </div>
+
+                    <!-- ERA 03: FORM 6 -->
+                    <div class="sb-era-stage stage-3">
+                        <div class="sb-large-polaroid">
+                            <div class="washi-tape" style="width: 62px; height: 14px;"></div>
+                            <img src="images/timeline3.png" alt="Form 6 Hanis" />
+                            <span>Form 6 Era <span class="em">🌿</span></span>
+                        </div>
+                        <div class="sb-diary-note">
+                            <span class="sb-year-tag"><span class="em">🍓</span> CHAPTER 03 • PRE UNIVERSITY</span>
+                            <h4>Growing Stronger &amp; Wiser</h4>
+                            <p>A meaningful stepping stone that shaped my focus, punctuality, and resilience preparing me mentally and spiritually for university life.</p>
+                            <div class="sb-mini-footer">✦ Click tabs above to flip chapters ✦</div>
+                        </div>
+                    </div>
+
+                    <!-- ERA 04: UNIVERSITY -->
+                    <div class="sb-era-stage stage-4">
+                        <div class="sb-large-polaroid">
+                            <div class="washi-tape" style="width: 62px; height: 14px;"></div>
+                            <img src="images/timeline4.png" alt="University Hanis" />
+                            <span>UiTM Sem 4 <span class="em">🎓</span></span>
+                        </div>
+                        <div class="sb-diary-note matcha-note">
+                            <span class="sb-year-tag"><span class="em">🍃</span> CHAPTER 04 • PRESENT DAY</span>
+                            <h4>Campus Life &amp; New Horizons</h4>
+                            <p>Currently pursuing <strong>Diploma in Library Informatics (Semester 4)</strong> balancing assignments, good food, and building my dream future!</p>
+                            <div class="sb-mini-footer">✦ Click tabs above to flip chapters ✦</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Interactive 4-in-1 Scrapbook Tabs -->
+                <div class="compact-tabs-box layered-card">
+                    <input type="radio" name="extra_tab" id="tab_adore" checked="checked" class="et-radio" />
+                    <input type="radio" name="extra_tab" id="tab_bucket" class="et-radio" />
+                    <input type="radio" name="extra_tab" id="tab_motto" class="et-radio" />
+                    <input type="radio" name="extra_tab" id="tab_comfort" class="et-radio" />
+
+                    <div class="et-nav">
+                        <label for="tab_adore" class="et-btn"><span class="em">🍓</span> Adore</label>
+                        <label for="tab_bucket" class="et-btn"><span class="em">🌿</span> Dreams</label>
+                        <label for="tab_motto" class="et-btn"><span class="em">🤍</span> Motto</label>
+                        <label for="tab_comfort" class="et-btn"><span class="em">🎶</span> Comfort</label>
+                    </div>
+
+                    <!-- Tab 1: Things I Adore -->
+                    <div class="et-panel panel-adore">
+                        <h4>Things I Adore <span class="em">🍓</span></h4>
+                        <div class="tag-cloud">
+                            <span>Mee Celup</span>
+                            <span>Iced Vanilla Latte</span>
+                            <span>Oggy &amp; Cockroaches</span>
+                            <span>Bi Saraha</span>
+                            <span>Strawberry Matcha</span>
+                            <span>Night Sky</span>
+                        </div>
+                        <div class="mini-swatch-strip">
+                            <span class="m-dot" style="background:#fffef8;"></span>
+                            <span class="m-dot" style="background:#fef8df;"></span>
+                            <span class="m-dot" style="background:#e6efe0;"></span>
+                            <span class="m-dot" style="background:#fcebef;"></span>
+                            <small>Strawberry Matcha Lemonade <span class="em">🎨</span></small>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Dream Bucket List -->
+                    <div class="et-panel panel-bucket">
+                        <h4>Dream Bucket List <span class="em">🌿</span></h4>
+                        <ul class="comfort-list">
+                            <li><span class="em">🎓</span> Graduate in Library Informatics with flying colours</li>
+                            <li><span class="em">✈️</span> Travel to aesthetic places around the world</li>
+                            <li><span class="em">🌷</span> Build a peaceful, cozy &amp; blessed life of my own</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tab 3: Life Motto -->
+                    <div class="et-panel panel-motto">
+                        <h4>My Life Motto <span class="em">🤍</span></h4>
+                        <div class="journal-quote-box">
+                            <p class="motto-text">"Strive hard, pray sincerely, and leave everything in Allah's hands. Hasbunallahu wa ni'mal wakeel." <span class="em">✨</span></p>
+                        </div>
+                        <div class="journal-sign">Words I live by ♡</div>
+                    </div>
+
+                    <!-- Tab 4: Comfort Picks -->
+                    <div class="et-panel panel-comfort">
+                        <h4>Comfort Corner <span class="em">🎶</span></h4>
+                        <div class="comfort-mini-card">
+                            <p><strong><span class="em">🎵</span> On Repeat:</strong> Bi Saraha • Abeer Nehme</p>
+                            <p><strong><span class="em">📺</span> Comfort Show:</strong> Oggy &amp; The Cockroaches</p>
+                            <p><strong><span class="em">🌙</span> Evening Ritual:</strong> Sky gazing &amp; deep sleep</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTON (NEXT CHAPTER)  -->
+    <!-- ========================================= -->
+    <div class="about-chapter-nav">
+        <a href="index.html" class="back-home-pill">← Back to Home</a>
+        <div class="vintage-stamp-inline">
+            <span><span class="em">🍓</span> STRAWBERRY • MATCHA • LEMONADE <span class="em">🍋</span> • 2026</span>
+        </div>
+        <a href="education.html" target="_blank" class="main-button">Next: Scroll 02 →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER / DISCLAIMER AREA                  -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

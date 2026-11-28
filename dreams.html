@@ -1,0 +1,865 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Dreams &amp; Goals | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Dreams & Goals (Scroll 08): Grand Finale aesthetic vision board featuring Academic Roadmap from Diploma in Library Informatics to PhD in Computer Science, China Tech Universities (Zhejiang University, Harbin Institute of Technology, Tsinghua University), and bringing family for Hajj and Umrah." />
+    <meta name="keywords" content="Dreams, Goals, PhD Computer Science, Information Systems, Zhejiang University, Harbin Institute of Technology, Tsinghua University, Hajj, Umrah, Nurhanis Ainul Hanani" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/dreams.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        function smartUniImgFallback(imgElem, baseName) {
+            var tried = imgElem.getAttribute("data-tried") || "";
+            if (tried === "") {
+                imgElem.setAttribute("data-tried", "png");
+                imgElem.src = "images/" + baseName + ".png";
+            } else if (tried === "png") {
+                imgElem.setAttribute("data-tried", "jpeg");
+                imgElem.src = "images/" + baseName + ".jpeg";
+            } else if (tried === "jpeg") {
+                imgElem.setAttribute("data-tried", "webp");
+                imgElem.src = "images/" + baseName + ".webp";
+            } else {
+                imgElem.onerror = null;
+                imgElem.style.display = "none";
+                var fallbackBox = imgElem.parentNode.getElementsByClassName("uni-art-fallback")[0];
+                if (fallbackBox) fallbackBox.style.display = "flex";
+            }
+        }
+
+        var eduStages = [
+            {
+                step: "STAGE 01 • FOUNDATION (2024 – 2026)",
+                loc: "UiTM Cawangan Kedah, Malaysia",
+                title: "Diploma in Library Informatics (Informatik Perpustakaan)",
+                focus: "Information Architecture, Digital Cataloging, Web Design & Metadata Organization",
+                desc: "Where my academic journey takes flight. Mastering how information is structured, preserved, and delivered digitally while aiming for consistent Dean's List (Anugerah Dekan) awards.",
+                s1: "📚 Information Organization",
+                s2: "💻 Web & Database Systems",
+                s3: "🏆 Dean's List Target",
+                pct: "25%"
+            },
+            {
+                step: "STAGE 02 • BACHELOR'S DEGREE (2027 – 2030)",
+                loc: "Computing & Information Systems Faculty",
+                title: "Bachelor of Information Systems / Software Engineering (IT)",
+                focus: "Full Stack Software Development, Enterprise Systems, Cloud & Data Engineering",
+                desc: "Bridging library informatics with modern software engineering. Building scalable applications, mastering algorithms, and sharpening technical problem solving skills.",
+                s1: "⚙️ Software Engineering",
+                s2: "🗄️ Enterprise Databases",
+                s3: "🚀 Full Stack Projects",
+                pct: "50%"
+            },
+            {
+                step: "STAGE 03 • MASTER'S RESEARCH (2030 – 2032)",
+                loc: "High Tech China (ZJU / HIT / Tsinghua)",
+                title: "Master in Software Engineering / Information Systems",
+                focus: "Artificial Intelligence Integration, Smart Knowledge Engines & System Architecture",
+                desc: "Stepping onto the international stage in China's leading innovation hubs to research intelligent software systems and publish high impact academic papers.",
+                s1: "🤖 AI & Smart Systems",
+                s2: "🇨🇳 Global Research Lab",
+                s3: "📝 Indexed Publications",
+                pct: "75%"
+            },
+            {
+                step: "STAGE 04 • DOCTORAL PINNACLE (2032 – 2036)",
+                loc: "International Doctoral Research • Future Dr. Nurhanis",
+                title: "PhD in Computer Science / Information Systems",
+                focus: "Next Generation Semantic Computing, Intelligent Ecosystems & Academic Leadership",
+                desc: "Earning the prestigious title of Doctor of Philosophy in Computer Science or Information Systems, contributing technological breakthroughs and inspiring future scholars.",
+                s1: "🎓 PhD Scholar & Innovator",
+                s2: "🔬 Tech Breakthroughs",
+                s3: "🌟 Legacy of Knowledge",
+                pct: "100%"
+            }
+        ];
+
+        var uniSpotlights = [
+            {
+                rank: "🥇 DREAM CHOICE #1 • HANGZHOU, CHINA",
+                name: "Zhejiang University (ZJU)",
+                motto: "Seeking Truth, Pursuing Innovation • China's AI & Digital Capital",
+                desc: "Nestled beside the scenic West Lake in Hangzhou, Zhejiang University sits at the heart of China's booming digital economy and artificial intelligence ecosystem. It is my #1 dream destination to pursue postgraduate research in Information Systems and Software Engineering.",
+                stat1Label: "Founded",
+                stat1Val: "1897 (C9 League)",
+                stat2Label: "Key Strength",
+                stat2Val: "AI & Digital Systems",
+                stat3Label: "City Hub",
+                stat3Val: "Hangzhou Tech Valley",
+                tag1: "🤖 Artificial Intelligence Hub",
+                tag2: "🏙️ Hangzhou Tech Valley",
+                tag3: "🌸 Scenic & Modern Campus",
+                base: "uni_zhejiang"
+            },
+            {
+                rank: "🥈 DREAM CHOICE #2 • HARBIN, CHINA",
+                name: "Harbin Institute of Technology (HIT)",
+                motto: "Strict Standards, Kungfu in Practice • C9 League Engineering Giant",
+                desc: "Renowned across Asia and the globe for elite Computer Science, Software Engineering, Robotics, and Aerospace innovation, HIT offers an inspiring high tech research culture for ambitious postgraduate engineers.",
+                stat1Label: "Founded",
+                stat1Val: "1920 (C9 League)",
+                stat2Label: "Key Strength",
+                stat2Val: "Robotics & Computing",
+                stat3Label: "City Hub",
+                stat3Val: "Harbin Innovation City",
+                tag1: "🦾 Robotics & Computing",
+                tag2: "❄️ Iconic Winter Architecture",
+                tag3: "🏛️ C9 League Prestige",
+                base: "uni_hit"
+            },
+            {
+                rank: "🥉 DREAM CHOICE #3 • BEIJING, CHINA",
+                name: "Tsinghua University",
+                motto: "Self Discipline and Social Commitment • #1 Research University in China",
+                desc: "As China's premier institution for Computer Science and Information Technology, Tsinghua University represents the pinnacle of global academic excellence and transformative technological leadership.",
+                stat1Label: "Founded",
+                stat1Val: "1911 (Rank #1 China)",
+                stat2Label: "Key Strength",
+                stat2Val: "Computer Science & IT",
+                stat3Label: "City Hub",
+                stat3Val: "Beijing Zhongguancun",
+                tag1: "👑 #1 Ranked in China",
+                tag2: "🔬 World Class CS Labs",
+                tag3: "🌐 Global Scholar Network",
+                base: "uni_tsinghua"
+            }
+        ];
+
+        var dreamAffirmations = [
+            "Ya Allah, permudahkanlah perjalananku dari Diploma Informatik Perpustakaan hingga menggenggam PhD dalam Sains Komputer, dan rezekikan aku membawa ibu bapa serta keluargaku menunaikan Haji dan Umrah.",
+            "From a proud daughter of Kelantan Darul Naim to a future PhD researcher in high tech China — every late night study session today is building tomorrow's miracle.",
+            "May my knowledge in Information Systems and Software Engineering become a source of benefit for the Ummah and a pathway to bring my parents before the Kaabah.",
+            "Zhejiang University, Harbin Institute of Technology, or Tsinghua University — with sincere dua, discipline, and courage, no dream is out of reach!",
+            "Success feels sweetest when shared with the family who prayed for you long before you even started."
+        ];
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        function selectEduStage(stageNum, cardElem) {
+            var data = eduStages[stageNum - 1];
+            var cards = document.getElementsByClassName("edu-step-node");
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].className = "edu-step-node";
+            }
+            if (cardElem) {
+                cardElem.className = "edu-step-node active-node";
+            }
+            document.getElementById("eduStepLabel").innerHTML = data.step + " • " + data.loc;
+            document.getElementById("eduStepTitle").innerHTML = data.title;
+            document.getElementById("eduStepFocus").innerHTML = "Specialization: " + data.focus;
+            document.getElementById("eduStepDesc").innerHTML = data.desc;
+            document.getElementById("eduChip1").innerHTML = data.s1;
+            document.getElementById("eduChip2").innerHTML = data.s2;
+            document.getElementById("eduChip3").innerHTML = data.s3;
+            document.getElementById("eduBeamFill").style.width = data.pct;
+            document.getElementById("eduBeamText").innerHTML = "Vision Elevation Progress: " + data.pct;
+        }
+
+        function selectUniSpotlight(idx, cardElem) {
+            var u = uniSpotlights[idx];
+            var cards = document.getElementsByClassName("uni-mini-card");
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].className = "uni-mini-card";
+            }
+            if (cardElem) {
+                cardElem.className = "uni-mini-card active-uni-mini";
+            }
+
+            var stageImg = document.getElementById("uniStageMainImg");
+            var fallbackBox = document.getElementById("uniStageFallback");
+            if (fallbackBox) fallbackBox.style.display = "none";
+            if (stageImg) {
+                stageImg.style.display = "block";
+                stageImg.setAttribute("data-tried", "");
+                stageImg.onerror = function() { smartUniImgFallback(this, u.base); };
+                stageImg.src = "images/" + u.base + ".jpg";
+            }
+
+            document.getElementById("uniStageRank").innerHTML = u.rank;
+            document.getElementById("uniStageName").innerHTML = u.name;
+            document.getElementById("uniStageMotto").innerHTML = u.motto;
+            document.getElementById("uniStageDesc").innerHTML = u.desc;
+            document.getElementById("uStat1L").innerHTML = u.stat1Label;
+            document.getElementById("uStat1V").innerHTML = u.stat1Val;
+            document.getElementById("uStat2L").innerHTML = u.stat2Label;
+            document.getElementById("uStat2V").innerHTML = u.stat2Val;
+            document.getElementById("uStat3L").innerHTML = u.stat3Label;
+            document.getElementById("uStat3V").innerHTML = u.stat3Val;
+            document.getElementById("uniStageTag1").innerHTML = u.tag1;
+            document.getElementById("uniStageTag2").innerHTML = u.tag2;
+            document.getElementById("uniStageTag3").innerHTML = u.tag3;
+        }
+
+        function generateDreamAffirmation() {
+            var idx = Math.floor(Math.random() * dreamAffirmations.length);
+            var el = document.getElementById("affirmationQuoteText");
+            if (el) {
+                el.innerHTML = "&quot;" + dreamAffirmations[idx] + "&quot;";
+            }
+        }
+
+        function toggleBucketItem(itemElem) {
+            if (itemElem.className.indexOf("checked-dream") !== -1) {
+                itemElem.className = "bucket-item-card";
+                itemElem.getElementsByClassName("bucket-check-icon")[0].innerHTML = "☆";
+            } else {
+                itemElem.className = "bucket-item-card checked-dream";
+                itemElem.getElementsByClassName("bucket-check-icon")[0].innerHTML = "★";
+            }
+            updateBucketScore();
+        }
+
+        function updateBucketScore() {
+            var total = document.getElementsByClassName("bucket-item-card").length;
+            var checked = document.getElementsByClassName("checked-dream").length;
+            var pct = Math.round((checked / total) * 100);
+            document.getElementById("bucketScoreLabel").innerHTML = checked + " / " + total + " Dreams Illuminated (" + pct + "%)";
+            document.getElementById("bucketMeterFill").style.width = pct + "%";
+        }
+
+        function toggleTimeCapsule() {
+            var body = document.getElementById("capsuleLetterBody");
+            var btn = document.getElementById("capsuleToggleBtn");
+            if (body.style.display === "none") {
+                body.style.display = "block";
+                btn.innerHTML = "💌 Seal 2026–2036 Time Capsule Letter";
+            } else {
+                body.style.display = "none";
+                btn.innerHTML = "✨ Break Wax Seal &amp; Read Time Capsule Letter";
+            }
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                updateBucketScore();
+            });
+        } else {
+            window.addEventListener("load", function() {
+                updateBucketScore();
+            });
+        }
+    </script>
+</head>
+
+<body class="dreams-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_dreams.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • GRAND FINALE SCROLL 08</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a class="active" href="dreams.html">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN CELESTIAL VISION & SCRAPBOOK WRAPPER -->
+    <!-- ========================================= -->
+    <div class="dreams-outer-wrapper fade-in-section">
+
+        <!-- FLOATING PASTEL PETALS & CONSTELLATION SPARKLES -->
+        <div class="cosmic-sky-layer">
+            <span class="twinkle-star s1 em">🌸</span>
+            <span class="twinkle-star s2 em">✨</span>
+            <span class="twinkle-star s3 em">🎓</span>
+            <span class="twinkle-star s4 em">💫</span>
+            <span class="twinkle-star s5 em">🍵</span>
+            <span class="twinkle-star s6 em">🕋</span>
+            <span class="shooting-streak st1"></span>
+            <span class="shooting-streak st2"></span>
+        </div>
+
+        <!-- PASTEL AURORA SHIMMER RIBBON -->
+        <div class="aurora-shimmer-bar"></div>
+
+        <!-- DREAMS MARQUEE TICKER -->
+        <div class="dreams-ticker-bar">
+            <div class="dreams-ticker-track">
+                <span><span class="em">🎓</span> SCROLL 08 : DIPLOMA INFORMATIK PERPUSTAKAAN → DEGREE INFORMATION SYSTEMS / SOFTWARE ENGINEERING → MASTER → PHD IN COMPUTER SCIENCE <span class="em">🚀</span> ✦ HIGH TECH CHINA DREAM : ZHEJIANG UNIVERSITY (#1) • HARBIN INSTITUTE OF TECHNOLOGY (#2) • TSINGHUA UNIVERSITY (#3) <span class="em">🇨🇳</span> ✦ HIGHEST FAMILY WISH : HAJJ &amp; UMRAH TOGETHER <span class="em">🕋</span> ✦ <span class="em">🎓</span> SCROLL 08 : DIPLOMA INFORMATIK PERPUSTAKAAN → DEGREE INFORMATION SYSTEMS / SOFTWARE ENGINEERING → MASTER → PHD IN COMPUTER SCIENCE <span class="em">🚀</span> ✦ HIGH TECH CHINA DREAM : ZHEJIANG UNIVERSITY (#1) • HARBIN INSTITUTE OF TECHNOLOGY (#2) • TSINGHUA UNIVERSITY (#3) <span class="em">🇨🇳</span> ✦ HIGHEST FAMILY WISH : HAJJ &amp; UMRAH TOGETHER <span class="em">🕋</span></span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <div class="dreams-container">
+
+            <!-- ========================================================= -->
+            <!-- 1. AESTHETIC HERO VISION BOARD                            -->
+            <!-- ========================================================= -->
+            <div class="aesthetic-hero-board">
+                <div class="washi-tape-top"></div>
+                <div class="ahb-badge"><span class="em">✨</span> SCROLL 08 • AESTHETIC VISION ATELIER (2026 – 2036)</div>
+                <h2>Dreaming Beyond Borders: Future PhD Scholar, Global Tech Explorer &amp; Devoted Daughter <span class="em">🎓</span><span class="em">🌸</span></h2>
+                <p>
+                    Welcome to the final chapter of my digital scrapbook! Starting from my current roots in <strong>Diploma in Library Informatics (Informatik Perpustakaan)</strong>, I envision a purposeful climb toward a <strong>PhD in Computer Science / Information Systems</strong>, conducting cutting edge research at China's top high technology universities, and fulfilling my greatest blessing: bringing my beloved parents and family to perform <strong>Hajj and Umrah</strong> together.
+                </p>
+
+                <div class="aesthetic-orb-grid">
+                    <div class="orb-pillar-card">
+                        <div class="opc-ring"><span class="em">🎓</span></div>
+                        <strong>4 Tier Climb</strong>
+                        <small>Diploma → Degree → Master → PhD</small>
+                    </div>
+                    <div class="orb-pillar-card">
+                        <div class="opc-ring"><span class="em">🇨🇳</span></div>
+                        <strong>China Tech Hub</strong>
+                        <small>ZJU • HIT • Tsinghua</small>
+                    </div>
+                    <div class="orb-pillar-card">
+                        <div class="opc-ring"><span class="em">🕋</span></div>
+                        <strong>Sacred Family Wish</strong>
+                        <small>Hajj &amp; Umrah Together</small>
+                    </div>
+                    <div class="orb-pillar-card">
+                        <div class="opc-ring"><span class="em">💻</span></div>
+                        <strong>Tech &amp; AI Vision</strong>
+                        <small>Software &amp; Info Systems</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🎓</span> 𐐪♡𐑂 <span class="em">🌸</span> 𐐪♡𐑂 <span class="em">✨</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. INTERACTIVE 4-TIER ACADEMIC ESCALATION LADDER          -->
+            <!-- ========================================================= -->
+            <div class="edu-stairway-box">
+                <div class="esb-head">
+                    <span class="esb-pill"><span class="em">📈</span> INTERACTIVE ACADEMIC ROADMAP • CLICK ANY STEP</span>
+                    <h3>From Diploma Informatik Perpustakaan to PhD in Computer Science <span class="em">🎓</span><span class="em">🚀</span></h3>
+                </div>
+
+                <div class="edu-nodes-row">
+                    <button type="button" class="edu-step-node active-node" onclick="selectEduStage(1, this)">
+                        <span class="esn-tag">STEP 01</span>
+                        <strong>Diploma</strong>
+                        <small>Informatik Perpustakaan</small>
+                    </button>
+                    <button type="button" class="edu-step-node" onclick="selectEduStage(2, this)">
+                        <span class="esn-tag">STEP 02</span>
+                        <strong>Bachelor's Degree</strong>
+                        <small>Info Systems / Software Eng.</small>
+                    </button>
+                    <button type="button" class="edu-step-node" onclick="selectEduStage(3, this)">
+                        <span class="esn-tag">STEP 03</span>
+                        <strong>Master's Degree</strong>
+                        <small>Software Eng. / Info Systems</small>
+                    </button>
+                    <button type="button" class="edu-step-node" onclick="selectEduStage(4, this)">
+                        <span class="esn-tag">STEP 04</span>
+                        <strong>Doctor of Philosophy</strong>
+                        <small>PhD Computer Science / IS</small>
+                    </button>
+                </div>
+
+                <div class="edu-beam-track">
+                    <div id="eduBeamFill" class="edu-beam-fill" style="width: 25%;"></div>
+                </div>
+                <div id="eduBeamText" class="edu-beam-caption">Vision Elevation Progress: 25%</div>
+
+                <div class="edu-detail-glass">
+                    <span id="eduStepLabel" class="edg-badge">STAGE 01 • FOUNDATION (2024 – 2026) • UiTM Cawangan Kedah, Malaysia</span>
+                    <h4 id="eduStepTitle">Diploma in Library Informatics (Informatik Perpustakaan)</h4>
+                    <p id="eduStepFocus" class="edg-focus">Specialization: Information Architecture, Digital Cataloging, Web Design &amp; Metadata Organization</p>
+                    <p id="eduStepDesc" class="edg-desc">
+                        Where my academic journey takes flight. Mastering how information is structured, preserved, and delivered digitally while aiming for consistent Dean's List (Anugerah Dekan) awards.
+                    </p>
+                    <div class="edg-chips">
+                        <span id="eduChip1">📚 Information Organization</span>
+                        <span id="eduChip2">💻 Web &amp; Database Systems</span>
+                        <span id="eduChip3">🏆 Dean's List Target</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. FULL-CREST CHINA DREAM UNIVERSITIES ROYAL SHOWCASE     -->
+            <!-- ========================================================= -->
+            <div class="china-atelier-section">
+                <div class="cas-head">
+                    <span class="cas-pill"><span class="em">🇨🇳</span> OVERSEAS POSTGRADUATE DREAM • HIGH TECHNOLOGY NATION</span>
+                    <h3>My Top 3 Dream Universities in China <span class="em">🏛️</span><span class="em">🌸</span></h3>
+                    <p>Click any university crest card below to inspect its full emblem, key academic strengths, and why I dream of studying there!</p>
+                </div>
+
+                <!-- LARGE ROYAL CREST & INFO STAGE (100% FULL UN-CROPPED LOGO) -->
+                <div class="uni-spotlight-stage">
+                    <div class="uss-crest-pedestal">
+                        <div class="washi-tape-corner"></div>
+                        <div class="crest-halo-ring"></div>
+                        <img id="uniStageMainImg" src="images/uni_zhejiang.jpg" alt="Zhejiang University Crest" onerror="smartUniImgFallback(this, 'uni_zhejiang');" />
+                        <div id="uniStageFallback" class="uni-art-fallback" style="display: none;">
+                            <span class="em">🏛️</span>
+                            <strong>University Emblem</strong>
+                            <small>images/uni_zhejiang.jpg</small>
+                        </div>
+                    </div>
+
+                    <div class="uss-details">
+                        <span id="uniStageRank" class="uss-rank-badge">🥇 DREAM CHOICE #1 • HANGZHOU, CHINA</span>
+                        <h4 id="uniStageName">Zhejiang University (ZJU)</h4>
+                        <p id="uniStageMotto" class="uss-motto">Seeking Truth, Pursuing Innovation • China's AI &amp; Digital Capital</p>
+                        <p id="uniStageDesc" class="uss-desc">
+                            Nestled beside the scenic West Lake in Hangzhou, Zhejiang University sits at the heart of China's booming digital economy and artificial intelligence ecosystem. It is my #1 dream destination to pursue postgraduate research in Information Systems and Software Engineering.
+                        </p>
+
+                        <div class="uni-stats-bar">
+                            <div class="usb-cell">
+                                <small id="uStat1L">Founded</small>
+                                <strong id="uStat1V">1897 (C9 League)</strong>
+                            </div>
+                            <div class="usb-cell">
+                                <small id="uStat2L">Key Strength</small>
+                                <strong id="uStat2V">AI &amp; Digital Systems</strong>
+                            </div>
+                            <div class="usb-cell">
+                                <small id="uStat3L">City Hub</small>
+                                <strong id="uStat3V">Hangzhou Tech Valley</strong>
+                            </div>
+                        </div>
+
+                        <div class="uss-tags">
+                            <span id="uniStageTag1">🤖 Artificial Intelligence Hub</span>
+                            <span id="uniStageTag2">🏙️ Hangzhou Tech Valley</span>
+                            <span id="uniStageTag3">🌸 Scenic &amp; Modern Campus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 FULL-LOGO SELECTOR CARDS (ZERO CROPPING) -->
+                <div class="uni-polaroid-selector">
+                    <!-- #1 ZHEJIANG -->
+                    <div class="uni-mini-card active-uni-mini" onclick="selectUniSpotlight(0, this)">
+                        <div class="umc-thumb">
+                            <span class="umc-rank gold-r">#1</span>
+                            <img src="images/uni_zhejiang.jpg" alt="Zhejiang University Crest" onerror="smartUniImgFallback(this, 'uni_zhejiang');" />
+                            <div class="uni-art-fallback mini-fb" style="display: none;"><span class="em">🌸</span><strong>ZJU</strong></div>
+                        </div>
+                        <div class="umc-label">
+                            <strong>Zhejiang University</strong>
+                            <small>Hangzhou • AI &amp; Digital Tech</small>
+                        </div>
+                    </div>
+
+                    <!-- #2 HIT -->
+                    <div class="uni-mini-card" onclick="selectUniSpotlight(1, this)">
+                        <div class="umc-thumb">
+                            <span class="umc-rank silver-r">#2</span>
+                            <img src="images/uni_hit.jpg" alt="Harbin Institute of Technology" onerror="smartUniImgFallback(this, 'uni_hit');" />
+                            <div class="uni-art-fallback mini-fb" style="display: none;"><span class="em">⚙️</span><strong>HIT</strong></div>
+                        </div>
+                        <div class="umc-label">
+                            <strong>Harbin Institute of Technology</strong>
+                            <small>Harbin • Robotics &amp; C9 Tech</small>
+                        </div>
+                    </div>
+
+                    <!-- #3 TSINGHUA -->
+                    <div class="uni-mini-card" onclick="selectUniSpotlight(2, this)">
+                        <div class="umc-thumb">
+                            <span class="umc-rank bronze-r">#3</span>
+                            <img src="images/uni_tsinghua.jpg" alt="Tsinghua University Crest" onerror="smartUniImgFallback(this, 'uni_tsinghua');" />
+                            <div class="uni-art-fallback mini-fb" style="display: none;"><span class="em">👑</span><strong>Tsinghua</strong></div>
+                        </div>
+                        <div class="umc-label">
+                            <strong>Tsinghua University</strong>
+                            <small>Beijing • #1 Research Giant</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCHOLARSHIP & PREPARATION ROADMAP -->
+                <div class="china-prep-cards">
+                    <div class="cpc-tile">
+                        <span class="em">🏆</span>
+                        <strong>Dean's List CGPA</strong>
+                        <p>Consistent academic excellence from Diploma through Degree.</p>
+                    </div>
+                    <div class="cpc-tile">
+                        <span class="em">📜</span>
+                        <strong>CSC &amp; MARA Scholarship</strong>
+                        <p>Targeting Chinese Government &amp; national postgraduate funding.</p>
+                    </div>
+                    <div class="cpc-tile">
+                        <span class="em">🗣️</span>
+                        <strong>Mandarin HSK 3–4</strong>
+                        <p>Mastering daily Mandarin alongside technical English research.</p>
+                    </div>
+                    <div class="cpc-tile">
+                        <span class="em">💻</span>
+                        <strong>AI &amp; Systems Portfolio</strong>
+                        <p>Developing real software prototypes and published papers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🕋</span> 𐐪♡𐑂 <span class="em">🤲</span> 𐐪♡𐑂 <span class="em">💛</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. SACRED FAMILY GOAL: HAJJ & UMRAH SANCTUARY             -->
+            <!-- ========================================================= -->
+            <div class="sacred-hajj-sanctuary">
+                <div class="shs-badge"><span class="em">🕋</span> MY HIGHEST SPIRITUAL &amp; FAMILY PRIORITY</div>
+                <h3>Bringing My Parents &amp; Family for Hajj &amp; Umrah <span class="em">🤲</span><span class="em">✨</span></h3>
+                <p class="shs-lead">
+                    Above every academic title, overseas adventure, or career milestone, my deepest prayer is to achieve financial stability and bless my beloved parents and family with a sacred journey to <strong>Makkah Al Mukarramah</strong> and <strong>Madinah Al Munawwarah</strong> to perform <strong>Umrah and Hajj</strong> together.
+                </p>
+
+                <div class="shs-pillars">
+                    <div class="shs-card">
+                        <span class="em">🕌</span>
+                        <strong>Makkah &amp; Madinah</strong>
+                        <p>Standing together with my parents before the Kaabah and visiting Masjid Nabawi in deep gratitude.</p>
+                    </div>
+                    <div class="shs-card">
+                        <span class="em">🏡</span>
+                        <strong>Comfort for Parents</strong>
+                        <p>Gifting my parents a peaceful dream home, security, and effortless happiness.</p>
+                    </div>
+                    <div class="shs-card">
+                        <span class="em">💫</span>
+                        <strong>Knowledge as Ibadah</strong>
+                        <p>Using Computer Science and Information Systems to serve society with sincerity.</p>
+                    </div>
+                </div>
+
+                <div class="affirmation-generator-box">
+                    <p id="affirmationQuoteText">"Ya Allah, permudahkanlah perjalananku dari Diploma Informatik Perpustakaan hingga menggenggam PhD dalam Sains Komputer, dan rezekikan aku membawa ibu bapa serta keluargaku menunaikan Haji dan Umrah."</p>
+                    <button type="button" class="affirmation-btn" onclick="generateDreamAffirmation()"><span class="em">✨</span> Draw New Motivation &amp; Dua</button>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. AESTHETIC 6-TILE LIFESTYLE MOODBOARD & 10-YR ROADMAP   -->
+            <!-- ========================================================= -->
+            <div class="aesthetic-moodboard-section">
+                <div class="ams-head">
+                    <span class="ams-pill"><span class="em">🌷</span> VISUAL CSS VISION BOARD • NO EXTRA PHOTOS NEEDED</span>
+                    <h3>My Aesthetic Future Lifestyle &amp; Career Moodboard <span class="em">🍵</span><span class="em">💻</span></h3>
+                </div>
+
+                <div class="moodboard-six-grid">
+                    <div class="mb-tile mb-matcha">
+                        <span class="em">🤖</span>
+                        <h4>AI &amp; Smart Information Systems</h4>
+                        <p>Designing intelligent search and digital library ecosystems powered by ethical AI.</p>
+                    </div>
+                    <div class="mb-tile mb-sakura">
+                        <span class="em">👩‍🏫</span>
+                        <h4>Dr. Nurhanis • Academic &amp; Innovator</h4>
+                        <p>Inspiring young Malaysian students in computing, informatics, and research.</p>
+                    </div>
+                    <div class="mb-tile mb-gold">
+                        <span class="em">✈️</span>
+                        <h4>East Asia Tech &amp; Culture Explorer</h4>
+                        <p>Experiencing Hangzhou, Harbin, Beijing, and high speed innovation across Asia.</p>
+                    </div>
+                    <div class="mb-tile mb-cream">
+                        <span class="em">🍵</span>
+                        <h4>Matcha &amp; Pastel Workspace Studio</h4>
+                        <p>A serene home office filled with books, warm lighting, and iced matcha lattes.</p>
+                    </div>
+                    <div class="mb-tile mb-sakura">
+                        <span class="em">🏡</span>
+                        <h4>Family Sanctuary &amp; Financial Peace</h4>
+                        <p>Complete stability to support my parents and siblings whenever they need me.</p>
+                    </div>
+                    <div class="mb-tile mb-matcha">
+                        <span class="em">👑</span>
+                        <h4>Proud Daughter of Kelantan</h4>
+                        <p>Carrying Kelantanese warmth and humility wherever in the world I go.</p>
+                    </div>
+                </div>
+
+                <!-- 10-YEAR STRATEGIC ROADMAP TABLE -->
+                <div class="roadmap-table-wrap">
+                    <table class="dreams-roadmap-table" summary="10 Year Academic, Overseas China, and Family Goals Roadmap">
+                        <thead>
+                            <tr>
+                                <th>Timeline</th>
+                                <th>Milestone Phase</th>
+                                <th>Target Location</th>
+                                <th>Key Focus &amp; Outcome</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2024 – 2026</strong></td>
+                                <td>Diploma in Library Informatics</td>
+                                <td>UiTM Kedah, Malaysia</td>
+                                <td>Master information organization, web architecture, and graduate with strong CGPA.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2027 – 2030</strong></td>
+                                <td>Bachelor in Information Systems / Software Engineering</td>
+                                <td>Malaysia / Mobility</td>
+                                <td>Build full stack software systems, lead tech projects, and learn Mandarin (HSK).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2030 – 2032</strong></td>
+                                <td>Master in Software Engineering / Info Systems</td>
+                                <td>China (ZJU / HIT / Tsinghua)</td>
+                                <td>Conduct AI and smart information systems research in a high tech environment.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2032 – 2036</strong></td>
+                                <td>PhD in Computer Science / Information Systems</td>
+                                <td>China / International</td>
+                                <td>Publish impactful doctoral research and earn the title Dr. Nurhanis Ainul Hanani.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2030 – Beyond</strong></td>
+                                <td>Sacred Family Pilgrimage &amp; Career Legacy</td>
+                                <td>Makkah, Madinah &amp; Malaysia</td>
+                                <td>Bring parents and family for Umrah and Hajj, and serve as an educator and tech innovator.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 6. INTERACTIVE DREAM BUCKET LIST (CLICK TO ILLUMINATE!)   -->
+            <!-- ========================================================= -->
+            <div class="bucket-list-section">
+                <div class="bls-header">
+                    <span class="bls-pill"><span class="em">🌠</span> INTERACTIVE VISION CHECKLIST • CLICK TO ILLUMINATE</span>
+                    <h3>My 10 Life &amp; Career Bucket List Goals <span class="em">🎯</span><span class="em">💖</span></h3>
+                    <p>Click on any dream card below to light it up and watch my vision elevation meter grow!</p>
+                </div>
+
+                <div class="bucket-meter-box">
+                    <span id="bucketScoreLabel">4 / 10 Dreams Illuminated (40%)</span>
+                    <div class="bucket-meter-track">
+                        <div id="bucketMeterFill" class="bucket-meter-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+                <div class="bucket-grid">
+                    <div class="bucket-item-card checked-dream" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">★</span>
+                        <div>
+                            <strong>01. Graduate Diploma with Flying Colours</strong>
+                            <small>Complete Diploma in Library Informatics at UiTM Kedah with pride.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card checked-dream" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">★</span>
+                        <div>
+                            <strong>02. Degree in Information Systems / Software Eng.</strong>
+                            <small>Transition smoothly into computing and software engineering.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card checked-dream" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">★</span>
+                        <div>
+                            <strong>03. Study Postgraduate in High Tech China</strong>
+                            <small>Step onto the campus of Zhejiang University, HIT, or Tsinghua.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card checked-dream" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">★</span>
+                        <div>
+                            <strong>04. Bring Family for Umrah &amp; Hajj</strong>
+                            <small>Fulfill my highest spiritual wish with parents in Makkah and Madinah.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>05. Earn PhD in Computer Science / IS</strong>
+                            <small>Achieve doctoral excellence and contribute meaningful tech research.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>06. Master Conversational Mandarin (HSK 4)</strong>
+                            <small>Communicate confidently while studying and researching in China.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>07. Become a Lecturer or Tech Systems Architect</strong>
+                            <small>Mentor young students and build intelligent digital platforms.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>08. Gift Parents a Dream Home &amp; Comfortable Life</strong>
+                            <small>Repay every ounce of love and support from my family.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>09. Build an Aesthetic Smart Digital Library App</strong>
+                            <small>Combine library science with modern AI and pastel UI/UX design.</small>
+                        </div>
+                    </div>
+                    <div class="bucket-item-card" onclick="toggleBucketItem(this)">
+                        <span class="bucket-check-icon">☆</span>
+                        <div>
+                            <strong>10. Stay Grounded in Kelantanese Roots &amp; Gratitude</strong>
+                            <small>No matter how high I soar, always remain humble and kind.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 7. WAX-SEALED TIME CAPSULE LETTER (2026 -> 2036)          -->
+            <!-- ========================================================= -->
+            <div class="time-capsule-section">
+                <div class="tcs-top">
+                    <div class="wax-seal-orb"><span class="em">💌</span></div>
+                    <h3>Time Capsule Letter: From 2026 Me to Future Dr. Nurhanis (2036)</h3>
+                    <p>A heartfelt promise sealed inside the final scroll of my personal digital scrapbook.</p>
+                    <button type="button" id="capsuleToggleBtn" class="capsule-open-btn" onclick="toggleTimeCapsule()">✨ Break Wax Seal &amp; Read Time Capsule Letter</button>
+                </div>
+
+                <div id="capsuleLetterBody" class="capsule-letter-paper" style="display: none;">
+                    <p class="clp-salutation">Dear Future Me (Dr. Nurhanis Ainul Hanani),</p>
+                    <p>
+                        As I write this in 2026 while completing my Diploma in Library Informatics and building this personal website, I want you to remember where it all started. Remember the quiet determination in Kelantan, the friendships at UiTM Kedah, and every single dream you planted in your heart.
+                    </p>
+                    <p>
+                        I pray that by the time you read this, you have walked the campuses of Zhejiang University, Harbin Institute of Technology, or Tsinghua University, completed your Master's and PhD in Computer Science or Information Systems, and most importantly, stood side by side with Mom, Dad, and our whole family in Makkah and Madinah for Umrah and Hajj.
+                    </p>
+                    <p class="clp-sign">
+                        With endless hope, faith, and matcha fueled perseverance,<br />
+                        <strong>Nurhanis Ainul Hanani (2026 Edition) 🌸🎓🕋</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- GRAND FINALE CLOSING BANNER -->
+            <div class="dreams-closing-banner">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"Every page holds a story, every memory has a meaning — and the brightest chapters are yet to be written."</p>
+                <span>Scroll 08 Complete • Thank You for Visiting A Page of My Life • Nurhanis Ainul Hanani 🌟</span>
+            </div>
+
+        </div>
+
+        <div class="aurora-shimmer-bar"></div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="dreams-chapter-nav">
+        <a href="hometown.html" target="_blank" class="back-home-pill">← Previous: My Hometown</a>
+        <a href="index.html" class="main-button">🏠 Back to Cover Page (Home)</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- STANDARDIZED FOOTER / DISCLAIMER AREA     -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Hobbies &amp; Interests | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="Hobbies &amp; Interests: Celestial Xianxia Screening Pavilion with Realm Switcher, Interactive Meal Spinner, PUBG Tactical HUD, and Kelantan Museum Stamp Book." />
+    <meta name="keywords" content="hobbies, interests, Xianxia C-Drama, Love Between Fairy and Devil, Love Game in Eastern Fantasy, Till The End of The Moon, food hunting, PUBG, museum hunting" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/hobbies.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        function stopOtherVideos(activeVideo) {
+            var vids = document.getElementsByTagName("video");
+            for (var i = 0; i < vids.length; i++) {
+                if (!vids[i].muted && vids[i] !== activeVideo && !vids[i].paused) {
+                    vids[i].pause();
+                }
+            }
+        }
+
+        /* 1. CELESTIAL REALM THEME SWITCHER */
+        function setCinemaRealm(realm) {
+            var box = document.getElementById("celestialCinemaBox");
+            var btnFairy = document.getElementById("btnFairyRealm");
+            var btnDemon = document.getElementById("btnDemonRealm");
+            if (!box) return;
+
+            if (realm === "demon") {
+                box.className = "celestial-cinema-box demon-realm-active";
+                btnDemon.className = "realm-btn active-demon";
+                btnFairy.className = "realm-btn";
+            } else {
+                box.className = "celestial-cinema-box";
+                btnFairy.className = "realm-btn active-fairy";
+                btnDemon.className = "realm-btn";
+            }
+        }
+
+        /* 2. INTERACTIVE MEAL SPINNER */
+        function spinFoodWheel() {
+            var meals = [
+                "👑 Kak Zimah's Kitchen, Tumpat — Nasi Kerabu & Tomyam (10/10 Champion!)",
+                "🔥 Restoran Salai Power, Shah Alam — Daging Salai Masak Lemak (9/10!)",
+                "🥟 Mee Tarik Warisan Asli, Amanjaya Mall — Hand-Pulled Noodles (6.5/10)",
+                "🍵 Kopi Saigon Pit Stop — Iced Matcha Latte & Vietnamese Coffee!"
+            ];
+            var display = document.getElementById("mealSpinnerResult");
+            var btn = document.getElementById("spinMealBtn");
+            if (!display || !btn) return;
+
+            btn.disabled = true;
+            display.innerHTML = "🎰 Selecting Hanis's craving...";
+            var count = 0;
+            var timer = setInterval(function() {
+                display.innerHTML = meals[count % meals.length];
+                count++;
+                if (count > 8) {
+                    clearInterval(timer);
+                    var pick = meals[Math.floor(Math.random() * meals.length)];
+                    display.innerHTML = "✨ Today's Pick: <strong>" + pick + "</strong>";
+                    btn.disabled = false;
+                }
+            }, 90);
+        }
+
+        /* 3. PUBG AIRDROP CRATE UNBOX */
+        function openPubgCrate() {
+            var crateBox = document.getElementById("pubgLootReveal");
+            var crateBtn = document.getElementById("openCrateBtn");
+            if (!crateBox || !crateBtn) return;
+
+            if (crateBox.style.display === "block") {
+                crateBox.style.display = "none";
+                crateBtn.innerHTML = "📦 Open Airdrop Supply Crate";
+            } else {
+                crateBox.style.display = "block";
+                crateBtn.innerHTML = "🏆 Airdrop Opened! (Click to Close)";
+            }
+        }
+
+        /* 4. KELANTAN MUSEUM TICKET STAMPER */
+        function stampMuseumTicket() {
+            var stamp = document.getElementById("officialMuseumStamp");
+            var btn = document.getElementById("stampTicketBtn");
+            if (!stamp || !btn) return;
+
+            stamp.style.display = "inline-block";
+            btn.innerHTML = "✅ Ticket Officially Stamped!";
+            btn.style.backgroundColor = "#eef4e9";
+            btn.style.color = "#2f4229";
+            btn.style.borderColor = "#93b086";
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            stopOtherVideos(this);
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="hobbies-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_hobbies.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 05</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a class="active" href="hobbies.html">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="hobbies-outer-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING ORBS & PETALS -->
+        <div class="floating-petals-layer">
+            <span class="petal p1 em">🏮</span>
+            <span class="petal p2 em">🌸</span>
+            <span class="petal p3 em">🍓</span>
+            <span class="petal p4 em">✨</span>
+            <span class="petal p5 em">🍵</span>
+            <span class="petal p6 em">🌙</span>
+        </div>
+
+        <div class="lace-border-top"></div>
+        <div class="lace-border-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="hobbies-ticker-bar">
+            <div class="hobbies-ticker-track">
+                <span><span class="em">🏮</span> SCROLL 05 : HANIS'S CELESTIAL PAVILION &amp; INTERACTIVE ADVENTURE LOG <span class="em">🌸</span> ✦ TOP 01: LOVE BETWEEN FAIRY AND DEVIL (♾️/10) • TOP 02: LOVE GAME IN EASTERN FANTASY (9/10) • TOP 03: TILL THE END OF THE MOON (8/10) <span class="em">✨</span> ✦ KAK ZIMAH'S KITCHEN TUMPAT (10/10), RESTORAN SALAI POWER (9/10), PUBG CHICKEN DINNER &amp; KELANTAN MUSEUM <span class="em">🍓</span> ✦ <span class="em">🏮</span> SCROLL 05 : HANIS'S CELESTIAL PAVILION &amp; INTERACTIVE ADVENTURE LOG <span class="em">🌸</span> ✦ TOP 01: LOVE BETWEEN FAIRY AND DEVIL (♾️/10) • TOP 02: LOVE GAME IN EASTERN FANTASY (9/10) • TOP 03: TILL THE END OF THE MOON (8/10) <span class="em">✨</span> ✦ KAK ZIMAH'S KITCHEN TUMPAT (10/10), RESTORAN SALAI POWER (9/10), PUBG CHICKEN DINNER &amp; KELANTAN MUSEUM <span class="em">🍓</span></span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <!-- SIDE CANVA STICKERS -->
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup" class="hob-decor hob-top-left float-anim" />
+        <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="hob-decor hob-top-right float-anim-delay" />
+        <img src="images/matcha_whisk.png" alt="Matcha Whisk" class="hob-decor hob-mid-left float-anim" />
+        <img src="images/bunny_strawberry.png" alt="Bunny with Strawberry" class="hob-decor hob-mid-right float-anim-delay" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Truck" class="hob-decor hob-bot-left" />
+        <img src="images/matcha_splash.png" alt="Matcha Splash" class="hob-decor hob-bot-right" />
+
+        <div class="hobbies-container">
+
+            <!-- ========================================================= -->
+            <!-- 1. CELESTIAL COMPASS HERO & INTERACTIVE ORBIT TILES       -->
+            <!-- ========================================================= -->
+            <div class="celestial-hero-deck">
+                <div class="chd-banner-box">
+                    <div class="chd-pill pulse-badge"><span class="em">✨</span> SCROLL 05 • INTERACTIVE HOBBIES &amp; INTERESTS <span class="em">🏮</span></div>
+                    <h2>My Little Universe of Fantasies, Flavours &amp; Quests <span class="em">🍓</span><span class="em">🍵</span></h2>
+                    <p>
+                        Whenever I take a breather from Library Informatics assignments, these four worlds bring pure joy: binge-watching enchanting <strong>Xianxia C-Dramas</strong>, hunting down <strong>10/10 local dishes</strong>, claiming <strong>PUBG</strong> chicken dinners, and collecting <strong>museum tickets</strong>!
+                    </p>
+                </div>
+
+                <!-- 4 ANIMATED ORBIT PILLS -->
+                <div class="orbit-nav-grid">
+                    <a href="#sec-cdrama" class="orbit-card gold-orbit">
+                        <div class="orbit-icon-ring"><span class="em">👑</span></div>
+                        <div class="orbit-text">
+                            <strong>Xianxia C-Dramas</strong>
+                            <span>Realm Switcher &amp; Top 3</span>
+                        </div>
+                    </a>
+                    <a href="#sec-food" class="orbit-card rose-orbit">
+                        <div class="orbit-icon-ring"><span class="em">🍜</span></div>
+                        <div class="orbit-text">
+                            <strong>Food Hunting</strong>
+                            <span>Meal Spinner &amp; 10/10 Log</span>
+                        </div>
+                    </a>
+                    <a href="#sec-pubg" class="orbit-card matcha-orbit">
+                        <div class="orbit-icon-ring"><span class="em">🏆</span></div>
+                        <div class="orbit-text">
+                            <strong>PUBG Arena</strong>
+                            <span>Chicken Dinner &amp; Airdrop</span>
+                        </div>
+                    </a>
+                    <a href="#sec-museum" class="orbit-card cream-orbit">
+                        <div class="orbit-icon-ring"><span class="em">🎟️</span></div>
+                        <div class="orbit-text">
+                            <strong>Museum Explorer</strong>
+                            <span>Ticket Stamper &amp; 3D Flip</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. 3-COLUMN CELESTIAL C-DRAMA PAVILION + REALM SWITCHER   -->
+            <!-- ========================================================= -->
+            <div id="sec-cdrama" class="celestial-cinema-box">
+                <div class="cinema-marquee-top">
+                    <span class="marquee-glow-dot">✦</span>
+                    <span>CELESTIAL XIANXIA SCREENING PAVILION • SWITCH REALM OR SCROLL TAB</span>
+                    <span class="marquee-glow-dot">✦</span>
+                </div>
+
+                <!-- REALM THEME SWITCHER BAR -->
+                <div class="realm-switcher-bar">
+                    <span class="realm-label"><span class="em">✨</span> Choose Screening Realm:</span>
+                    <button type="button" id="btnFairyRealm" class="realm-btn active-fairy" onclick="setCinemaRealm('fairy')"><span class="em">🌸</span> Orchid Fairy Realm (Shuiyuntian)</button>
+                    <button type="button" id="btnDemonRealm" class="realm-btn" onclick="setCinemaRealm('demon')"><span class="em">🔥</span> Moon Supreme Realm (Cangyan Sea)</button>
+                </div>
+
+                <!-- PURE CSS RADIO SWITCHERS -->
+                <input type="radio" name="cdrama_reel" id="reel_top1" checked="checked" class="reel-radio" />
+                <input type="radio" name="cdrama_reel" id="reel_top2" class="reel-radio" />
+                <input type="radio" name="cdrama_reel" id="reel_top3" class="reel-radio" />
+
+                <!-- VIP SCROLL TABS -->
+                <div class="cinema-ticket-tabs">
+                    <label for="reel_top1" class="c-ticket-tab">
+                        <span class="ct-rank">👑 TOP 01 • CROWN PICK</span>
+                        <strong>Love Between Fairy &amp; Devil</strong>
+                        <small>★★★★★ ♾️ / 10</small>
+                    </label>
+                    <label for="reel_top2" class="c-ticket-tab">
+                        <span class="ct-rank">🥈 TOP 02 • ISEKAI GEM</span>
+                        <strong>Love Game in Eastern Fantasy</strong>
+                        <small>★★★★★ 9 / 10</small>
+                    </label>
+                    <label for="reel_top3" class="c-ticket-tab">
+                        <span class="ct-rank">🥉 TOP 03 • EPIC LORE</span>
+                        <strong>Till The End of The Moon</strong>
+                        <small>★★★★☆ 8 / 10</small>
+                    </label>
+                </div>
+
+                <!-- STAGE 1: LOVE BETWEEN FAIRY AND DEVIL -->
+                <div class="tri-stage-panel stage-top1">
+                    <div class="tri-poster-col">
+                        <div class="tilt-poster-card">
+                            <span class="rank-seal gold shimmer-seal">👑 #1 MASTERPIECE</span>
+                            <img src="images/poster_lbfad.png" alt="Love Between Fairy and Devil Poster" />
+                            <div class="star-score-bar">
+                                <span class="gold-stars">★★★★★</span>
+                                <strong>Rating: ♾️ / 10</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tri-story-col">
+                        <h3>Love Between Fairy and Devil (蒼蘭訣) <span class="em">🌸</span></h3>
+                        <div class="spec-tags">
+                            <span><span class="em">📅</span> Year: 2022</span>
+                            <span><span class="em">🎞️</span> 36 Episodes</span>
+                            <span class="pink-spec"><span class="em">✨</span> Xianxia • Fantasy • Romance</span>
+                        </div>
+                        <div class="story-scroll-paper">
+                            <strong>Why It Holds Top 1 Forever:</strong>
+                            <p>
+                                Nothing compares to the magical chemistry between Moon Supreme <strong>Dongfang Qingcang</strong> and the gentle orchid fairy <strong>Xiao Lanhua</strong>! Every single detail from the breathtaking CGI of Shuiyuntian and Cangyan Sea to the heart-wrenching OSTs and emotional transformation makes this series an infinite 10/10 that I can rewatch endlessly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tri-video-col">
+                        <div class="sharp-reel-card">
+                            <div class="reel-card-head">
+                                <span><span class="em">🎬</span> TRAILER CLIP</span>
+                                <span class="hd-badge">SHARP VIEW</span>
+                            </div>
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="sharp-native-video">
+                                <source src="videos/cdrama1.mp4" type="video/mp4" />
+                            </video>
+                            <span class="reel-foot-note">Tap play to watch highlight <span class="em">✨</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 2: LOVE GAME IN EASTERN FANTASY -->
+                <div class="tri-stage-panel stage-top2">
+                    <div class="tri-poster-col">
+                        <div class="tilt-poster-card">
+                            <span class="rank-seal rose">🥈 #2 FAVOURITE</span>
+                            <img src="images/poster_lgef.png" alt="Love Game in Eastern Fantasy Poster" />
+                            <div class="star-score-bar">
+                                <span class="gold-stars">★★★★★</span>
+                                <strong>Rating: 9 / 10</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tri-story-col">
+                        <h3>Love Game in Eastern Fantasy (永夜星河) <span class="em">🍓</span></h3>
+                        <div class="spec-tags">
+                            <span><span class="em">📅</span> Year: 2024</span>
+                            <span><span class="em">🎞️</span> 32 Episodes</span>
+                            <span class="pink-spec"><span class="em">✨</span> Xianxia • Transmigration • Romance</span>
+                        </div>
+                        <div class="story-scroll-paper">
+                            <strong>Why It Holds Top 2:</strong>
+                            <p>
+                                Getting pulled straight into a novel world and having to complete system quests to melt the heart of half-demon <strong>Mu Sheng</strong> is pure serotonin! Ling Miaomiao's bright energy, hilarious comedic timing, vibrant costumes, and demon-hunting squad camaraderie kept me smiling through all 32 episodes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tri-video-col">
+                        <div class="sharp-reel-card">
+                            <div class="reel-card-head">
+                                <span><span class="em">🎬</span> TRAILER CLIP</span>
+                                <span class="hd-badge">SHARP VIEW</span>
+                            </div>
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="sharp-native-video">
+                                <source src="videos/cdrama2.mp4" type="video/mp4" />
+                            </video>
+                            <span class="reel-foot-note">Tap play to watch highlight <span class="em">✨</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 3: TILL THE END OF THE MOON -->
+                <div class="tri-stage-panel stage-top3">
+                    <div class="tri-poster-col">
+                        <div class="tilt-poster-card">
+                            <span class="rank-seal matcha">🥉 #3 FAVOURITE</span>
+                            <img src="images/poster_tteotm.png" alt="Till The End of The Moon Poster" />
+                            <div class="star-score-bar">
+                                <span class="gold-stars">★★★★☆</span>
+                                <strong>Rating: 8 / 10</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tri-story-col">
+                        <h3>Till The End of The Moon (長月燼明) <span class="em">🌙</span></h3>
+                        <div class="spec-tags">
+                            <span><span class="em">📅</span> Year: 2023</span>
+                            <span><span class="em">🎞️</span> 40 Episodes</span>
+                            <span class="pink-spec"><span class="em">✨</span> Dark Xianxia • Fantasy • Romance</span>
+                        </div>
+                        <div class="story-scroll-paper">
+                            <strong>Why It Holds Top 3:</strong>
+                            <p>
+                                Inspired by Dunhuang mural aesthetics, this 40-episode epic follows <strong>Li Susu</strong> traveling back 500 years to save <strong>Tantai Jin</strong> from becoming the Devil God. Across three unforgettable lifetimes, the grand deity-and-demon battles, intricate costumes, and emotional depth left a lasting impression.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tri-video-col">
+                        <div class="sharp-reel-card">
+                            <div class="reel-card-head">
+                                <span><span class="em">🎬</span> TRAILER CLIP</span>
+                                <span class="hd-badge">SHARP VIEW</span>
+                            </div>
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="sharp-native-video">
+                                <source src="videos/cdrama3.mp4" type="video/mp4" />
+                            </video>
+                            <span class="reel-foot-note">Tap play to watch highlight <span class="em">✨</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XHTML SUMMARY TABLE OF TOP 3 C-DRAMAS -->
+                <table class="coquette-table cdrama-summary-table" summary="Comparison of Hanis's Top 3 Xianxia Fantasy C-Dramas">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>C-Drama Title</th>
+                            <th>Release Year</th>
+                            <th>Episodes</th>
+                            <th>Genre</th>
+                            <th>Personal Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Top 01 👑</strong></td>
+                            <td><strong>Love Between Fairy and Devil</strong></td>
+                            <td>2022</td>
+                            <td>36 Episodes</td>
+                            <td>Xianxia, Fantasy, Romance</td>
+                            <td><strong>♾️ / 10</strong> ★★★★★</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Top 02 🥈</strong></td>
+                            <td><strong>Love Game in Eastern Fantasy</strong></td>
+                            <td>2024</td>
+                            <td>32 Episodes</td>
+                            <td>Xianxia, Transmigration</td>
+                            <td><strong>9 / 10</strong> ★★★★★</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Top 03 🥉</strong></td>
+                            <td><strong>Till The End of The Moon</strong></td>
+                            <td>2023</td>
+                            <td>40 Episodes</td>
+                            <td>Dark Xianxia, Fantasy</td>
+                            <td><strong>8 / 10</strong> ★★★★☆</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🍽️</span> 𐐪♡𐑂 <span class="em">🧋</span> 𐐪♡𐑂 <span class="em">🍓</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. INTERACTIVE FOODIE PASSPORT + MEAL SPINNER             -->
+            <!-- ========================================================= -->
+            <div id="sec-food" class="food-passport-section">
+                <div class="fp-header">
+                    <span class="fp-tag"><span class="em">🧾</span> OFFICIAL TASTE-TEST PASSPORT</span>
+                    <h3>Food Hunting &amp; Kopi Saigon Chronicles <span class="em">🍜</span><span class="em">🧋</span></h3>
+                    <p>Full-frame culinary snapshots from Shah Alam and Sungai Petani right home to Tumpat, Kelantan!</p>
+                </div>
+
+                <!-- INTERACTIVE RANDOM MEAL SPINNER -->
+                <div class="meal-spinner-bar">
+                    <button type="button" id="spinMealBtn" class="spin-meal-btn" onclick="spinFoodWheel()"><span class="em">🎰</span> Spin Hanis's Food Craving!</button>
+                    <div id="mealSpinnerResult" class="meal-spinner-output">Click the button on the left to pick today's food adventure! <span class="em">🍓</span></div>
+                </div>
+
+                <!-- SPOTLIGHT #1: KAK ZIMAH'S KITCHEN TUMPAT (10/10 HERO CARD) -->
+                <div class="food-crown-spotlight">
+                    <div class="fcs-photo-side">
+                        <span class="crown-ribbon-tag shimmer-seal">👑 #1 CHAMPION • 10 / 10</span>
+                        <img src="images/food3.png" alt="Kak Zimah's Kitchen Tumpat Nasi Kerabu Spread" />
+                    </div>
+                    <div class="fcs-story-side">
+                        <span class="ff-loc"><span class="em">📍</span> Kak Zimah's Kitchen, Tumpat, Kelantan</span>
+                        <h4>Makanan Kebanggaan Negeri Kelantan <span class="em">🌴</span><span class="em">✨</span></h4>
+                        <p>
+                            The undisputed <strong>10 / 10</strong> champion on my food list! Fragrant blue-pea Nasi Kerabu served with generous crispy keropok, tender smoky grilled meat, spicy chili dip, and a comforting bowl of tangy tomyam soup. Nothing ever beats the authentic pride of Kelantanese cuisine!
+                        </p>
+                        <div class="food-taste-tags">
+                            <span>⭐⭐⭐⭐⭐ 10/10 Perfection</span>
+                            <span>🌴 Authentic Tumpat Gem</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-COLUMN FULL-FRAME GALLERY FOR REMAINING 3 STOPS -->
+                <div class="food-trio-grid">
+                    <!-- FOOD 1: RESTORAN SALAI POWER -->
+                    <div class="ff-food-card">
+                        <div class="ff-card-top">
+                            <span class="ff-loc"><span class="em">📍</span> Restoran Salai Power, Shah Alam</span>
+                            <span class="ff-rating-badge">⭐ 9 / 10</span>
+                        </div>
+                        <div class="ff-full-img-box">
+                            <img src="images/food1.png" alt="Restoran Salai Power Shah Alam" />
+                        </div>
+                        <div class="ff-card-desc">
+                            <h4>Smoky Kampung Masak Lemak Feast <span class="em">🔥</span></h4>
+                            <p>
+                                Rich, creamy masak lemak cili api paired with smoky grilled dishes, spicy sambal belacan, and fresh ulam. Every bite bursts with smoky aroma!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FOOD 2: MEE TARIK WARISAN ASLI -->
+                    <div class="ff-food-card rose-border">
+                        <div class="ff-card-top">
+                            <span class="ff-loc"><span class="em">📍</span> Mee Tarik Warisan Asli, Amanjaya Mall</span>
+                            <span class="ff-rating-badge rose">⭐ 6.5 / 10</span>
+                        </div>
+                        <div class="ff-full-img-box">
+                            <img src="images/food2.png" alt="Mee Tarik Warisan Asli Amanjaya Mall" />
+                        </div>
+                        <div class="ff-card-desc">
+                            <h4>Hand-Pulled Noodles &amp; Dumplings <span class="em">🥟</span></h4>
+                            <p>
+                                A cozy mall stop with clear soup pulled noodles, crispy chicken rice sets, and steamed dumplings. Light and decent for a casual campus outing.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- DRINK: KOPI SAIGON -->
+                    <div class="ff-food-card">
+                        <div class="ff-card-top">
+                            <span class="ff-loc"><span class="em">📍</span> Kopi Saigon Pit Stop</span>
+                            <span class="ff-rating-badge">🧋 MUST-HAVE</span>
+                        </div>
+                        <div class="ff-full-img-box">
+                            <img src="images/coffee_saigon.png" alt="Four Cups of Kopi Saigon Drinks" />
+                        </div>
+                        <div class="ff-card-desc">
+                            <h4>Tiada Hari Tanpa Kopi &amp; Matcha <span class="em">🍵</span></h4>
+                            <p>
+                                Creamy iced matcha lattes, bold Vietnamese coffee, and rich chocolate cups lined up to recharge our energy after every food hunt!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🎮</span> 𐐪♡𐑂 <span class="em">🏛️</span> 𐐪♡𐑂 <span class="em">🎟️</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. PUBG TACTICAL LOBBY HUD + INTERACTIVE AIRDROP CRATE    -->
+            <!-- ========================================================= -->
+            <div id="sec-pubg" class="pubg-showcase-panel">
+                <div class="psp-info-col">
+                    <span class="hob-pill-tag"><span class="em">🎮</span> BATTLEGROUNDS LOBBY HUD</span>
+                    <h3>Winner Winner Chicken Dinner! <span class="em">🏆</span><span class="em">🔥</span></h3>
+
+                    <!-- TACTICAL HEALTH & BOOST BAR -->
+                    <div class="pubg-hud-meter">
+                        <div class="hud-bar-label">
+                            <span>⚡ ENERGY BOOST: STRAWBERRY MATCHA</span>
+                            <strong>100 / 100 HP</strong>
+                        </div>
+                        <div class="hud-bar-track">
+                            <div class="hud-bar-fill"></div>
+                        </div>
+                        <div class="kill-feed-strip">
+                            <span class="kf-badge">KILL FEED</span> Hanis eliminated <strong>Assignment Stress</strong> with <strong>Chicken Dinner 🏆</strong>
+                        </div>
+                    </div>
+
+                    <p>
+                        When I want a fun adrenaline rush after finishing my assignments, dropping into <strong>PUBG Mobile</strong> is my go-to escape! Surviving the final circle and celebrating that sweet <strong>Winner Winner Chicken Dinner</strong> pose on the victory podium always brings pure excitement.
+                    </p>
+
+                    <!-- INTERACTIVE AIRDROP SUPPLY CRATE -->
+                    <button type="button" id="openCrateBtn" class="airdrop-btn" onclick="openPubgCrate()">📦 Open Airdrop Supply Crate</button>
+                    <div id="pubgLootReveal" class="airdrop-loot-box" style="display: none;">
+                        <strong>🎁 Airdrop Loot Unlocked:</strong>
+                        <ul>
+                            <li><strong>Rank Title:</strong> Undefeated Podium Squad Ace</li>
+                            <li><strong>Favourite Celebration:</strong> Victory Emote Dance &amp; Chicken Dinner Trophy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="psp-video-col">
+                    <div class="sharp-pubg-box">
+                        <div class="arcade-top-bar">
+                            <span>● VICTORY PODIUM REPLAY</span>
+                            <span>CRISP HD</span>
+                        </div>
+                        <video controls="controls" preload="metadata" playsinline="playsinline" class="sharp-pubg-video">
+                            <source src="videos/pubg_winner.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. 3D FLIP MUSEUM STAMP CARDS + INTERACTIVE STAMPER       -->
+            <!-- ========================================================= -->
+            <div id="sec-museum" class="museum-stamp-section">
+                <div class="ms-header">
+                    <span class="hob-pill-tag rose"><span class="em">🏛️</span> INTERACTIVE 3D MUSEUM FLIPBOOK</span>
+                    <h3>Museum Hunting at Perbadanan Muzium Negeri Kelantan <span class="em">🎟️</span><span class="em">🌸</span></h3>
+                    <p>
+                        Hover over any photo card below to flip it in 3D, or click the stamp button to verify our museum keepsake ticket!
+                    </p>
+
+                    <div class="stamper-control-row">
+                        <button type="button" id="stampTicketBtn" class="stamp-action-btn" onclick="stampMuseumTicket()"><span class="em">🎟️</span> Stamp Official Museum Ticket</button>
+                        <span id="officialMuseumStamp" class="ink-stamp-badge" style="display: none;">VERIFIED VISITOR • PERBADANAN MUZIUM NEGERI KELANTAN</span>
+                    </div>
+                </div>
+
+                <div class="museum-flip-grid-3">
+                    <!-- FLIP CARD 1: TICKETS -->
+                    <div class="mus-flip-card">
+                        <div class="mus-flip-inner">
+                            <div class="mus-flip-front">
+                                <img src="images/museum_ticket.png" alt="Perbadanan Muzium Negeri Kelantan Tickets" />
+                                <div class="mus-front-label">01 • Entry Tickets (Hover to Flip ↻)</div>
+                            </div>
+                            <div class="mus-flip-back">
+                                <span class="mfb-tag">KEEPSAKE NO. 071519</span>
+                                <h4>RM 2.00 Blue Admission Tickets <span class="em">🎟️</span></h4>
+                                <p>
+                                    As a Library Informatics student, I love keeping physical tickets as archival keepsakes! These blue tickets from Perbadanan Muzium Negeri Kelantan are treasured in my memory collection.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FLIP CARD 2: DUO MIRROR PHOTO -->
+                    <div class="mus-flip-card">
+                        <div class="mus-flip-inner">
+                            <div class="mus-flip-front">
+                                <img src="images/museum_duo.png" alt="Duo Mirror Photo Inside Museum" />
+                                <div class="mus-front-label">02 • Royal Gallery Stroll (Hover to Flip ↻)</div>
+                            </div>
+                            <div class="mus-flip-back rose-back">
+                                <span class="mfb-tag">HERITAGE WALK</span>
+                                <h4>Classic Palace Gallery Mirror Snap <span class="em">✨</span></h4>
+                                <p>
+                                    Exploring the traditional wooden architecture and royal exhibition halls of Kelantan while capturing aesthetic mirror snapshots along the way!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FLIP CARD 3: GROUP PHOTO -->
+                    <div class="mus-flip-card">
+                        <div class="mus-flip-inner">
+                            <div class="mus-flip-front">
+                                <img src="images/museum_group.png" alt="Group Photo at Kelantan Museum" />
+                                <div class="mus-front-label">03 • Group Exhibition (Hover to Flip ↻)</div>
+                            </div>
+                            <div class="mus-flip-back">
+                                <span class="mfb-tag">SHARED MEMORIES</span>
+                                <h4>Cultural Exhibition Together <span class="em">📸</span></h4>
+                                <p>
+                                    Smiling together in front of traditional royal attire displays. Learning about local history is always twice as fun when shared with loved ones!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLOSING BANNER -->
+            <div class="hob-quote-banner">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"From celestial Xianxia worlds and Tumpat Nasi Kerabu to PUBG chicken dinners and museum halls, every hobby writes joy into my story."</p>
+                <span>Scroll 05 • Curated with love by Nurhanis Ainul Hanani ♡</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="hob-chapter-nav">
+        <a href="friends.html" target="_blank" class="back-home-pill">← Previous: My Friends</a>
+        <a href="gallery.html" target="_blank" class="main-button">Next: My Gallery →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- STANDARDIZED FOOTER / DISCLAIMER AREA     -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

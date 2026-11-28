@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Gallery | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Gallery (Scroll 06): Petite Coquette Polaroid Scrapbook Studio featuring dual kinetic filmstrips, 23 compact full frame snapshots, and 4 crisp video reels." />
+    <meta name="keywords" content="gallery, aesthetic scrapbook, photo archive, Kelantan, UiTM Kedah, Form 6, Pejuang Jalanan 3.0, Pantai Irama, Gunung Jerai, Nurhanis Ainul Hanani" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/gallery.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+        var currentLightboxIndex = 0;
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        function stopOtherVideos(activeVideo) {
+            var vids = document.getElementsByTagName("video");
+            for (var i = 0; i < vids.length; i++) {
+                if (!vids[i].muted && vids[i] !== activeVideo && !vids[i].paused) {
+                    vids[i].pause();
+                }
+            }
+        }
+
+        /* VIDEO STAGE SWITCHER */
+        function switchReelStage(reelNum, tabElem) {
+            stopOtherVideos(null);
+            var stages = document.getElementsByClassName("reel-stage-box");
+            var tabs = document.getElementsByClassName("reel-tab-pill");
+
+            for (var i = 0; i < stages.length; i++) {
+                stages[i].style.display = "none";
+            }
+            for (var t = 0; t < tabs.length; t++) {
+                tabs[t].className = "reel-tab-pill";
+            }
+
+            var target = document.getElementById("reelStage" + reelNum);
+            if (target) {
+                target.style.display = "grid";
+            }
+            if (tabElem) {
+                tabElem.className = "reel-tab-pill active-reel-tab";
+            }
+        }
+
+        /* CINEMA DIMMER TOGGLE */
+        function toggleTheaterDim() {
+            var vault = document.getElementById("galVideoVault");
+            var btn = document.getElementById("dimTheaterBtn");
+            if (!vault || !btn) return;
+
+            if (vault.className.indexOf("theater-dark-mode") !== -1) {
+                vault.className = "gal-video-vault";
+                btn.innerHTML = "🌙 Dim Theater Lights";
+            } else {
+                vault.className = "gal-video-vault theater-dark-mode";
+                btn.innerHTML = "☀️ Bright Pastel Mode";
+            }
+        }
+
+        /* CATEGORY FILTER FUNCTION */
+        function filterGallery(category, btnElem) {
+            var items = document.getElementsByClassName("gal-item-card");
+            var btns = document.getElementsByClassName("gal-filter-btn");
+            var videoSection = document.getElementById("galVideoVault");
+            var photoGrid = document.getElementById("galPhotoMasonry");
+
+            for (var b = 0; b < btns.length; b++) {
+                btns[b].className = "gal-filter-btn";
+            }
+            if (btnElem) {
+                btnElem.className = "gal-filter-btn active-filter";
+            }
+
+            if (category === "videos") {
+                videoSection.style.display = "block";
+                photoGrid.style.display = "none";
+                return;
+            } else if (category === "all") {
+                videoSection.style.display = "block";
+                photoGrid.style.display = "block";
+            } else {
+                videoSection.style.display = "none";
+                photoGrid.style.display = "block";
+            }
+
+            for (var i = 0; i < items.length; i++) {
+                var itemCat = items[i].getAttribute("data-category");
+                if (category === "all" || itemCat === category) {
+                    items[i].style.display = "inline-block";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        /* SHUFFLE POLAROID WALL ORDER */
+        function shuffleMemories() {
+            var container = document.getElementById("galPhotoMasonry");
+            if (!container) return;
+            var cards = Array.prototype.slice.call(container.getElementsByClassName("gal-item-card"));
+            for (var i = cards.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                container.appendChild(cards[j]);
+            }
+        }
+
+        /* FULL SCREEN LIGHTBOX VIEWER */
+        function openLightbox(cardElem) {
+            var cards = document.getElementsByClassName("gal-item-card");
+            if (!cards || cards.length === 0) return;
+
+            for (var k = 0; k < cards.length; k++) {
+                if (cards[k] === cardElem) {
+                    currentLightboxIndex = k;
+                    break;
+                }
+            }
+            renderLightboxByIndex(currentLightboxIndex);
+        }
+
+        function openLightboxDirect(index) {
+            renderLightboxByIndex(index);
+        }
+
+        function renderLightboxByIndex(index) {
+            var cards = document.getElementsByClassName("gal-item-card");
+            if (index < 0) index = cards.length - 1;
+            if (index >= cards.length) index = 0;
+            currentLightboxIndex = index;
+
+            var card = cards[index];
+            var img = card.getElementsByTagName("img")[0];
+            var title = card.getAttribute("data-title");
+            var desc = card.getAttribute("data-desc");
+            var tag = card.getAttribute("data-tag");
+
+            document.getElementById("lbImage").src = img.src;
+            document.getElementById("lbTag").innerHTML = tag;
+            document.getElementById("lbTitle").innerHTML = title;
+            document.getElementById("lbDesc").innerHTML = desc;
+            document.getElementById("lbCounter").innerHTML = "Polaroid " + (index + 1) + " of " + cards.length;
+            document.getElementById("galleryLightbox").style.display = "flex";
+        }
+
+        function closeLightbox() {
+            document.getElementById("galleryLightbox").style.display = "none";
+        }
+
+        function stepLightbox(dir) {
+            renderLightboxByIndex(currentLightboxIndex + dir);
+        }
+
+        document.addEventListener("keydown", function(e) {
+            var lb = document.getElementById("galleryLightbox");
+            if (lb && lb.style.display === "flex") {
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowRight") stepLightbox(1);
+                if (e.key === "ArrowLeft") stepLightbox(-1);
+            }
+        });
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            stopOtherVideos(this);
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="gallery-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_gallery.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 06</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a class="active" href="gallery.html">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="gallery-outer-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING PETALS & SPARKLES -->
+        <div class="floating-petals-layer">
+            <span class="petal p1 em">📸</span>
+            <span class="petal p2 em">🌸</span>
+            <span class="petal p3 em">🌙</span>
+            <span class="petal p4 em">🍓</span>
+            <span class="petal p5 em">🍵</span>
+            <span class="petal p6 em">✨</span>
+        </div>
+
+        <div class="lace-border-top"></div>
+        <div class="lace-border-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="gallery-ticker-bar">
+            <div class="gallery-ticker-track">
+                <span><span class="em">📸</span> SCROLL 06 : HANIS'S PETITE COQUETTE POLAROID STUDIO <span class="em">🌸</span> ✦ 23 COMPACT FULL FRAME SNAPSHOTS &amp; 4 CRISP HD REELS • KELANTAN, FORM 6 JOURNEY, UITM KEDAH &amp; MILESTONES <span class="em">🌙</span> ✦ CLICK ANY POLAROID TO ZOOM FULL SCREEN <span class="em">🍓</span> ✦ <span class="em">📸</span> SCROLL 06 : HANIS'S PETITE COQUETTE POLAROID STUDIO <span class="em">🌸</span> ✦ 23 COMPACT FULL FRAME SNAPSHOTS &amp; 4 CRISP HD REELS • KELANTAN, FORM 6 JOURNEY, UITM KEDAH &amp; MILESTONES <span class="em">🌙</span> ✦ CLICK ANY POLAROID TO ZOOM FULL SCREEN <span class="em">🍓</span></span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <!-- SIDE CANVA STICKERS -->
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup" class="gal-decor gal-top-left float-anim" />
+        <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="gal-decor gal-top-right float-anim-delay" />
+        <img src="images/matcha_whisk.png" alt="Matcha Whisk" class="gal-decor gal-mid-left float-anim" />
+        <img src="images/bunny_strawberry.png" alt="Bunny with Strawberry" class="gal-decor gal-mid-right float-anim-delay" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Truck" class="gal-decor gal-bot-left" />
+        <img src="images/matcha_splash.png" alt="Matcha Splash" class="gal-decor gal-bot-right" />
+
+        <div class="gallery-container">
+
+            <!-- ========================================================= -->
+            <!-- 1. HERO STUDIO HEADER & DUAL KINETIC POLAROID FILMSTRIPS  -->
+            <!-- ========================================================= -->
+            <div class="gal-hero-archive">
+                <div class="gha-badge pulse-badge"><span class="em">🎞️</span> SCROLL 06 • PETITE COQUETTE POLAROID STUDIO <span class="em">✨</span></div>
+                <h2>Frames Frozen in Time, Stories Kept Forever <span class="em">🌸</span><span class="em">📸</span></h2>
+                <p>
+                    Welcome to my aesthetic visual journal! Every photograph and video clip here preserves a real chapter of my story, from braving floods during Form 6 exams in Kelantan and 3 years of glass skin secrets to campus leadership at UiTM Kedah and coastal sunsets.
+                </p>
+
+                <!-- DUAL OPPOSING KINETIC POLAROID RIBBONS -->
+                <div class="kinetic-filmstrip-wrap">
+                    <!-- ROW 1: SCROLL LEFT -->
+                    <div class="kinetic-film-track track-left">
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(0)">
+                            <img src="images/gal_skincare.png" alt="Glass Skin Skincare" />
+                            <span>✨ 3 Year Glass Skin</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(3)">
+                            <img src="images/gal_beachsky.png" alt="Pantai Irama Bachok" />
+                            <span>🌊 Pantai Irama OOTD</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(5)">
+                            <img src="images/gal_lanyard.png" alt="Pejuang Jalanan 3.0" />
+                            <span>🤝 Pejuang Jalanan 3.0</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(9)">
+                            <img src="images/gal_sunsetjetty.png" alt="Lumut Jetty Sunset" />
+                            <span>🌅 Lumut Golden Sunset</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(12)">
+                            <img src="images/gal_library.png" alt="UiTM Library" />
+                            <span>📖 Library Informatics</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(15)">
+                            <img src="images/gal_puncakberis.png" alt="D'Puncak Beris" />
+                            <span>🫶 D'Puncak Beris</span>
+                        </div>
+                        <!-- DUPLICATE FOR LOOP -->
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(0)">
+                            <img src="images/gal_skincare.png" alt="Glass Skin Skincare" />
+                            <span>✨ 3 Year Glass Skin</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(3)">
+                            <img src="images/gal_beachsky.png" alt="Pantai Irama Bachok" />
+                            <span>🌊 Pantai Irama OOTD</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(5)">
+                            <img src="images/gal_lanyard.png" alt="Pejuang Jalanan 3.0" />
+                            <span>🤝 Pejuang Jalanan 3.0</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(9)">
+                            <img src="images/gal_sunsetjetty.png" alt="Lumut Jetty Sunset" />
+                            <span>🌅 Lumut Golden Sunset</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(12)">
+                            <img src="images/gal_library.png" alt="UiTM Library" />
+                            <span>📖 Library Informatics</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(15)">
+                            <img src="images/gal_puncakberis.png" alt="D'Puncak Beris" />
+                            <span>🫶 D'Puncak Beris</span>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: SCROLL RIGHT -->
+                    <div class="kinetic-film-track track-right" style="margin-top: 10px;">
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(1)">
+                            <img src="images/gal_selfiecar.png" alt="Selfie with Mom" />
+                            <span>🚗 Eve of UiTM</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(7)">
+                            <img src="images/gal_interview.png" alt="IPG Pahang Interview" />
+                            <span>🎓 IPG Pahang Interview</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(8)">
+                            <img src="images/gal_speech.png" alt="Emcee Skill Khat" />
+                            <span>🎤 Skill Khat Emcee</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(13)">
+                            <img src="images/gal_duskclouds.png" alt="Maghrib Kolej Masria" />
+                            <span>🌇 Kolej Masria Dusk</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(16)">
+                            <img src="images/gal_dental.png" alt="HRPZ II Oral Surgery" />
+                            <span>💉 HRPZ II Oral Surgery</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(20)">
+                            <img src="images/gal_crescentmoon.png" alt="Crescent Moon" />
+                            <span>🌙 Midnight Moon</span>
+                        </div>
+                        <!-- DUPLICATE FOR LOOP -->
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(1)">
+                            <img src="images/gal_selfiecar.png" alt="Selfie with Mom" />
+                            <span>🚗 Eve of UiTM</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(7)">
+                            <img src="images/gal_interview.png" alt="IPG Pahang Interview" />
+                            <span>🎓 IPG Pahang Interview</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(8)">
+                            <img src="images/gal_speech.png" alt="Emcee Skill Khat" />
+                            <span>🎤 Skill Khat Emcee</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(13)">
+                            <img src="images/gal_duskclouds.png" alt="Maghrib Kolej Masria" />
+                            <span>🌇 Kolej Masria Dusk</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(16)">
+                            <img src="images/gal_dental.png" alt="HRPZ II Oral Surgery" />
+                            <span>💉 HRPZ II Oral Surgery</span>
+                        </div>
+                        <div class="kf-mini-polaroid" onclick="openLightboxDirect(20)">
+                            <img src="images/gal_crescentmoon.png" alt="Crescent Moon" />
+                            <span>🌙 Midnight Moon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. CRISP NATIVE REEL STAGE (NO STRETCHING / ZERO BLUR)    -->
+            <!-- ========================================================= -->
+            <div id="galVideoVault" class="gal-video-vault">
+                <div class="gvv-top-controls">
+                    <div>
+                        <span class="gvv-pill"><span class="em">🎬</span> SHARP NATIVE REEL PAVILION • 4 CLIPS</span>
+                        <h3>Moments in Motion <span class="em">🌊</span><span class="em">⛰️</span></h3>
+                    </div>
+                    <button type="button" id="dimTheaterBtn" class="dim-theater-btn" onclick="toggleTheaterDim()">🌙 Dim Theater Lights</button>
+                </div>
+
+                <!-- 4 REEL SELECTOR TABS -->
+                <div class="reel-selector-bar">
+                    <button type="button" class="reel-tab-pill active-reel-tab" onclick="switchReelStage(1, this)"><span class="em">🌿</span> 01. Teratak Rimba River</button>
+                    <button type="button" class="reel-tab-pill" onclick="switchReelStage(2, this)"><span class="em">⛰️</span> 02. Gunung Jerai Summit</button>
+                    <button type="button" class="reel-tab-pill" onclick="switchReelStage(3, this)"><span class="em">🍜</span> 03. Mee Celup Date</button>
+                    <button type="button" class="reel-tab-pill" onclick="switchReelStage(4, this)"><span class="em">🌧️</span> 04. Kelantan Flood STPM</button>
+                </div>
+
+                <!-- REEL STAGE 1: RIVER -->
+                <div id="reelStage1" class="reel-stage-box">
+                    <div class="reel-phone-bezel">
+                        <div class="bezel-head"><span>● CRISP HD REEL</span><span>01 / 04</span></div>
+                        <video controls="controls" preload="metadata" playsinline="playsinline" class="crisp-portrait-video">
+                            <source src="videos/gal_vid_river.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="reel-story-card">
+                        <span class="rsc-loc"><span class="em">📍</span> Teratak Rimba Abam Peah, Kuala Krai, Kelantan</span>
+                        <h4>Nature Healing by the Crystal Stream <span class="em">🌿</span><span class="em">💧</span></h4>
+                        <p>
+                            Stepping away from busy routines to soak in the soothing sound of flowing river waters and lush tropical greenery at Teratak Rimba Abam Peah in Kuala Krai, Kelantan. Pure therapy for the soul!
+                        </p>
+                        <div class="rsc-tags">
+                            <span>🌿 Kuala Krai Escape</span>
+                            <span>💧 Pure Nature Healing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REEL STAGE 2: GUNUNG JERAI -->
+                <div id="reelStage2" class="reel-stage-box" style="display: none;">
+                    <div class="reel-phone-bezel">
+                        <div class="bezel-head"><span>● CRISP HD REEL</span><span>02 / 04</span></div>
+                        <video controls="controls" preload="metadata" playsinline="playsinline" class="crisp-portrait-video">
+                            <source src="videos/gal_vid_hillview.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="reel-story-card">
+                        <span class="rsc-loc"><span class="em">📍</span> Puncak Gunung Jerai, Kedah</span>
+                        <h4>Above the Clouds at Gunung Jerai <span class="em">⛰️</span><span class="em">☁️</span></h4>
+                        <p>
+                            Capturing the breathtaking highland scenery and cool mountain breeze at the peak of Gunung Jerai, Kedah. Surrounded by rolling mist and blooming gardens high above the plains!
+                        </p>
+                        <div class="rsc-tags">
+                            <span>⛰️ Kedah Highlands</span>
+                            <span>☁️ Misty Peak View</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REEL STAGE 3: MEE CELUP -->
+                <div id="reelStage3" class="reel-stage-box" style="display: none;">
+                    <div class="reel-phone-bezel">
+                        <div class="bezel-head"><span>● CRISP HD REEL</span><span>03 / 04</span></div>
+                        <video controls="controls" preload="metadata" playsinline="playsinline" class="crisp-portrait-video">
+                            <source src="videos/gal_vid_meecelup.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="reel-story-card">
+                        <span class="rsc-loc"><span class="em">📍</span> Local Foodie Spot</span>
+                        <h4>Mee Celup Date with My Friend <span class="em">🍜</span><span class="em">🧋</span></h4>
+                        <p>
+                            Nothing beats catching up over steaming, flavourful bowls of Mee Celup paired with chilled iced coffee and endless laughter together with my friend.
+                        </p>
+                        <div class="rsc-tags">
+                            <span>🍜 Comfort Food</span>
+                            <span>🫶 Friend Hangout</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REEL STAGE 4: BANJIR FORM 6 -->
+                <div id="reelStage4" class="reel-stage-box" style="display: none;">
+                    <div class="reel-phone-bezel">
+                        <div class="bezel-head"><span>● CRISP HD REEL</span><span>04 / 04</span></div>
+                        <video controls="controls" preload="metadata" playsinline="playsinline" class="crisp-portrait-video">
+                            <source src="videos/gal_vid_banjir.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="reel-story-card">
+                        <span class="rsc-loc"><span class="em">📍</span> Kelantan Hometown Road</span>
+                        <h4>Braving Kelantan Floods for STPM Exam <span class="em">🌧️</span><span class="em">📚</span></h4>
+                        <p>
+                            One of the most unforgettable days of my academic life! Rising floodwaters covered the road outside my house in Kelantan on the exact morning I had to sit for my Form 6 Semester 1 <strong>Kesusasteraan Melayu Komunikatif</strong> paper. Determination always wins!
+                        </p>
+                        <div class="rsc-tags">
+                            <span>🌧️ Kelantan Monsoon</span>
+                            <span>🎓 Form 6 Sem 1 STPM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">📸</span> 𐐪♡𐑂 <span class="em">🌸</span> 𐐪♡𐑂 <span class="em">🌙</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. INTERACTIVE FILTER & SHUFFLE CONTROL BAR               -->
+            <!-- ========================================================= -->
+            <div class="gal-control-dock">
+                <div class="gal-filter-toolbar">
+                    <button type="button" class="gal-filter-btn active-filter" onclick="filterGallery('all', this)"><span class="em">✨</span> All Snapshots (23)</button>
+                    <button type="button" class="gal-filter-btn" onclick="filterGallery('academic', this)"><span class="em">🎓</span> Campus &amp; Form 6 (8)</button>
+                    <button type="button" class="gal-filter-btn" onclick="filterGallery('nature', this)"><span class="em">🌙</span> Sky &amp; Nature (5)</button>
+                    <button type="button" class="gal-filter-btn" onclick="filterGallery('foodcare', this)"><span class="em">🍓</span> Food &amp; Self Care (4)</button>
+                    <button type="button" class="gal-filter-btn" onclick="filterGallery('events', this)"><span class="em">🎟️</span> Trips &amp; Core Events (6)</button>
+                </div>
+                <button type="button" class="shuffle-btn" onclick="shuffleMemories()"><span class="em">🔀</span> Shuffle Wall</button>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. PETITE 4-COLUMN POLAROID SCRAPBOOK WALL (23 PHOTOS)    -->
+            <!-- ========================================================= -->
+            <div id="galPhotoMasonry" class="gal-petite-grid">
+
+                <!-- 01. SKINCARE -->
+                <div class="gal-item-card tilt-left" data-category="foodcare" data-tag="🍓 SELF CARE SECRET" data-title="3 Year Glass Skin Secret" data-desc="My trusted Skintific skincare lineup that I have been consistently using for 3 years to achieve healthy, glowing glass skin." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Self Care</span>
+                        <img src="images/gal_skincare.png" alt="Skintific Skincare Lineup" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>3 Year Glass Skin Secret <span class="em">✨</span></h4>
+                        <p>My holy grail skincare routine for 3 whole years that keeps my skin hydrated and glowing.</p>
+                    </div>
+                </div>
+
+                <!-- 02. SELFIE CAR WITH MOM -->
+                <div class="gal-item-card tilt-right" data-category="events" data-tag="💖 FAMILY MILESTONE" data-title="One Day Before UiTM Registration" data-desc="A sweet car selfie with my beloved mom just one day before officially registering at UiTM Kedah." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Family &amp; Trips</span>
+                        <img src="images/gal_selfiecar.png" alt="Selfie with Mom Before UiTM Registration" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Eve of UiTM Registration <span class="em">🚗</span></h4>
+                        <p>Selfie with my mom a day before reporting for duty as a new student at UiTM Kedah.</p>
+                    </div>
+                </div>
+
+                <!-- 03. PARLIMEN MALAYSIA -->
+                <div class="gal-item-card tilt-left" data-category="academic" data-tag="🏛️ FORM 6 EDUCATIONAL VISIT" data-title="Official Visit to Parlimen Malaysia" data-desc="An inspiring educational field trip to the Parliament of Malaysia during my Form 6 (STPM) journey." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Form 6 Journey</span>
+                        <img src="images/gal_parlimen.png" alt="Parlimen Malaysia Visit" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Parlimen Malaysia Field Trip <span class="em">🇲🇾</span></h4>
+                        <p>Official educational visit to the Parliament of Malaysia during my Form 6 days.</p>
+                    </div>
+                </div>
+
+                <!-- 04. PANTAI IRAMA BACHOK -->
+                <div class="gal-item-card tilt-right" data-category="nature" data-tag="🌊 KELANTAN COASTLINE" data-title="OOTD by Pantai Irama, Bachok" data-desc="Soaking in the sea breeze and blue skies in my black outfit by Pantai Irama, Bachok, Kelantan." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Sky &amp; Nature</span>
+                        <img src="images/gal_beachsky.png" alt="OOTD at Pantai Irama Bachok Kelantan" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Pantai Irama Breeze, Bachok <span class="em">🌊</span></h4>
+                        <p>Coastal OOTD framed by endless cotton clouds and gentle waves in Bachok, Kelantan.</p>
+                    </div>
+                </div>
+
+                <!-- 05. BISKUT RAYA WITH MAK -->
+                <div class="gal-item-card tilt-left" data-category="foodcare" data-tag="🍪 RAYA EVE TRADITION" data-title="Baking Raya Cookies with Mak" data-desc="Precious kitchen moments baking colourful Raya cookies together with my mom the day before Eid." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Raya Tradition</span>
+                        <img src="images/gal_biskutraya.png" alt="Baking Raya Cookies with Mom" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Baking Raya Cookies with Mak <span class="em">🍪</span></h4>
+                        <p>Precious memories preparing colourful festive cookies with my mom on the eve of Hari Raya.</p>
+                    </div>
+                </div>
+
+                <!-- 06. PEJUANG JALANAN 3.0 -->
+                <div class="gal-item-card tilt-right" data-category="academic" data-tag="🤝 7 PUBLIC UNIVERSITIES" data-title="Pejuang Jalanan 3.0: Misi Bakti Kedah" data-desc="Unforgettable friendship between UniMAP and UiTM! Even though we had known each other for less than 2 days, we clicked instantly through Pejuang Jalanan 3.0 involving 7 public institutions (UiTM, UniMAP, UUM, UTHM, USM, UTeM, KVSP2)." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Campus Leadership</span>
+                        <img src="images/gal_lanyard.png" alt="Pejuang Jalanan 3.0 Lanyard" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Pejuang Jalanan 3.0: Misi Bakti Kedah <span class="em">🤝</span></h4>
+                        <p>Instant UniMAP &amp; UiTM bond formed in under 2 days during a 7 university volunteer mission (UiTM, UniMAP, UUM, UTHM, USM, UTeM &amp; KVSP2).</p>
+                    </div>
+                </div>
+
+                <!-- 07. LATE NIGHT STUDY FORM 6 -->
+                <div class="gal-item-card tilt-left" data-category="academic" data-tag="📚 STPM GRIND" data-title="Form 6 Sem 1 Sejarah Study Grind" data-desc="Late night revision session preparing for Form 6 Semester 1 History (Sejarah) accompanied by Iced Matcha and study playlists." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Form 6 Journey</span>
+                        <img src="images/gal_latenightstudy.png" alt="Late Night Sejarah Study Session" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Form 6 Sejarah Midnight Revision <span class="em">🍵</span></h4>
+                        <p>Preparing notes for Form 6 Semester 1 History powered by iced matcha and late night music.</p>
+                    </div>
+                </div>
+
+                <!-- 08. IPG TENGKU AMPUAN AFZAN INTERVIEW -->
+                <div class="gal-item-card tilt-right" data-category="events" data-tag="✨ FIRST INTERVIEW MILESTONE" data-title="IPG Tengku Ampuan Afzan Interview, Pahang" data-desc="My very first time qualifying for and attending an official interview at IPG Kampus Tengku Ampuan Afzan in Pahang." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Milestone</span>
+                        <img src="images/gal_interview.png" alt="IPG Tengku Ampuan Afzan Interview Pahang" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>IPG Tengku Ampuan Afzan, Pahang <span class="em">🎓</span></h4>
+                        <p>Proud milestone qualifying for my very first teaching interview at IPG Tengku Ampuan Afzan, Pahang.</p>
+                    </div>
+                </div>
+
+                <!-- 09. EMCEE SKILL KHAT -->
+                <div class="gal-item-card tilt-left" data-category="academic" data-tag="🎤 CAMPUS EMCEE" data-title="Emcee for Skill Khat Program" data-desc="Stepping up to the podium as the Master of Ceremonies (Emcee) for the Skill Khat program at UiTM." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Campus Leadership</span>
+                        <img src="images/gal_speech.png" alt="Emcee for Skill Khat Program" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Emcee for Skill Khat Program <span class="em">🎤</span></h4>
+                        <p>Confidently hosting on stage as the official emcee for our campus Skill Khat event.</p>
+                    </div>
+                </div>
+
+                <!-- 10. SUNSET JETTY LUMUT PERAK -->
+                <div class="gal-item-card tilt-right" data-category="nature" data-tag="🌅 GOLDEN HOUR" data-title="Golden Sunset at Lumut Jetty, Perak" data-desc="Watching the sun dip below the horizon and paint golden reflections across the waters of Lumut Jetty, Perak." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Sky &amp; Nature</span>
+                        <img src="images/gal_sunsetjetty.png" alt="Sunset at Lumut Jetty Perak" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Golden Sunset at Lumut Jetty <span class="em">🌅</span></h4>
+                        <p>Warm golden hour reflections shimmering over the jetty waters in Lumut, Perak.</p>
+                    </div>
+                </div>
+
+                <!-- 11. MURNI DISCOVERY CHERAS -->
+                <div class="gal-item-card tilt-left" data-category="foodcare" data-tag="🍽️ BROTHER'S TREAT" data-title="Cafe Treat at Murni Discovery, Cheras" data-desc="Delicious grilled chicken meal generously treated by my older brother at Murni Discovery, Cheras." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Foodie Log</span>
+                        <img src="images/gal_grilledchicken.png" alt="Murni Discovery Cheras Treat" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Murni Discovery Treat, Cheras <span class="em">🍗</span></h4>
+                        <p>Delicious cafe spread generously treated by my brother at Murni Discovery, Cheras.</p>
+                    </div>
+                </div>
+
+                <!-- 12. JPK x JB KOLEJ MURNI -->
+                <div class="gal-item-card tilt-right" data-category="events" data-tag="📸 MALAM MESRA KOLEJ" data-title="JPK × JB Kolej Murni Crew" data-desc="Behind the scenes camera playback snapshot with Jawatankuasa Perwakilan Kolej (JPK) × Jawatankuasa Blok (JB) Kolej Murni right after Malam Mesra Kolej." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Campus Events</span>
+                        <img src="images/gal_camera.png" alt="JPK x JB Kolej Murni Malam Mesra Kolej" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>JPK × JB Kolej Murni Crew <span class="em">📷</span></h4>
+                        <p>Group memory with Jawatankuasa Perwakilan Kolej × Jawatankuasa Blok Kolej Murni right after Malam Mesra Kolej.</p>
+                    </div>
+                </div>
+
+                <!-- 13. LIBRARY INFORMATICS READING -->
+                <div class="gal-item-card tilt-left" data-category="academic" data-tag="📖 LIBRARY INFORMATICS" data-title="Quiet Reading Time at UiTM Library" data-desc="Spending peaceful free periods browsing books between the library shelves, true to my Library Informatics spirit!" onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Campus Life</span>
+                        <img src="images/gal_library.png" alt="Reading in the Library" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Quiet Hours in the Library <span class="em">📖</span></h4>
+                        <p>Unwinding between the bookshelves during free periods with classic Library Informatics vibes.</p>
+                    </div>
+                </div>
+
+                <!-- 14. MAGHRIB KOLEJ MASRIA -->
+                <div class="gal-item-card tilt-right" data-category="nature" data-tag="🌇 UITM KEDAH DUSK" data-title="Maghrib Sky at Kolej Masria, UiTM Kedah" data-desc="Fiery amber and purple clouds glowing above Kolej Masria, UiTM Kedah right at Maghrib." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Sky &amp; Nature</span>
+                        <img src="images/gal_duskclouds.png" alt="Maghrib Sky at Kolej Masria UiTM Kedah" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Maghrib Glow at Kolej Masria <span class="em">🌇</span></h4>
+                        <p>Dramatic sunset clouds painting the evening sky above Kolej Masria, UiTM Kedah.</p>
+                    </div>
+                </div>
+
+                <!-- 15. WEEK 14 CTU152 WITH DR. SYAHIDAH -->
+                <div class="gal-item-card tilt-left" data-category="academic" data-tag="👩‍🏫 WEEK 14 • SEM 2" data-title="Week 14 CTU152 Class with Dr. Syahidah" data-desc="Final week (Week 14) class photo in Semester 2 alongside our beloved CTU152 lecturer, Dr. Syahidah." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Semester 2</span>
+                        <img src="images/gal_classgroup1.png" alt="CTU152 Class with Dr Syahidah" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Week 14 CTU152 with Dr. Syahidah <span class="em">💐</span></h4>
+                        <p>Last week Semester 2 class portrait together with our wonderful CTU152 lecturer, Dr. Syahidah.</p>
+                    </div>
+                </div>
+
+                <!-- 16. D'PUNCAK BERIS WITH ROOMMATES -->
+                <div class="gal-item-card tilt-right" data-category="events" data-tag="💕 ROOMMATE GETAWAY" data-title="Lakefront Day Out with My Roommates" data-desc="Making mini hearts by the scenic lake at D'Puncak Beris Lake Resort together with my beloved roommates." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Trips &amp; Friends</span>
+                        <img src="images/gal_puncakberis.png" alt="D'Puncak Beris with Roommates" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>D'Puncak Beris with Roommates <span class="em">🫶</span></h4>
+                        <p>Scenic lakeside outing and mini heart poses with my favourite roommates at D'Puncak Beris.</p>
+                    </div>
+                </div>
+
+                <!-- 17. MINOR ORAL SURGERY HRPZ II -->
+                <div class="gal-item-card tilt-left" data-category="events" data-tag="🦷 BRAVEST MOMENT (10/10 PAIN)" data-title="Minor Oral Surgery at HRPZ II" data-desc="Surviving Minor Oral Surgery at Hospital Raja Perempuan Zainab II (HRPZ II) with 7 anaesthetic injections! Pain rating: 10/10, I could literally feel the drill!" onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Core Memory</span>
+                        <img src="images/gal_dental.png" alt="Minor Oral Surgery at HRPZ II" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Minor Oral Surgery at HRPZ II <span class="em">💉</span></h4>
+                        <p>7 anaesthetic injections and a 10/10 pain rating at HRPZ II, officially my bravest medical core memory!</p>
+                    </div>
+                </div>
+
+                <!-- 18. RICHEESE CHICKEN DATE -->
+                <div class="gal-item-card tilt-right" data-category="foodcare" data-tag="🍗 FRIEND DATE" data-title="Crispy Richeese Chicken Hangout" data-desc="Chill hangout date with my friend feasting on crispy whole Richeese chicken, pink drinks, and caramel puddings." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Foodie Log</span>
+                        <img src="images/gal_wholechicken.png" alt="Richeese Chicken Hangout" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Richeese Chicken Hangout Date <span class="em">🍗</span></h4>
+                        <p>Casual hangout feast with my friend enjoying crispy Richeese chicken and sweet desserts.</p>
+                    </div>
+                </div>
+
+                <!-- 19. WASIAT MOYANG HAUNTED HOUSE -->
+                <div class="gal-item-card tilt-left" data-category="events" data-tag="👻 HAUNTED HOUSE THRILL" data-title="Wasiat Moyang Haunted House with Classmates" data-desc="Screaming and laughing our way through the Wasiat Moyang haunted house attraction together with my classmates!" onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Core Memory</span>
+                        <img src="images/gal_wasiatmoyang.png" alt="Wasiat Moyang Haunted House Ticket" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Wasiat Moyang Haunted House <span class="em">👻</span></h4>
+                        <p>Braving the spooky Wasiat Moyang haunted house together with my classmates!</p>
+                    </div>
+                </div>
+
+                <!-- 20. LAST MEET SEM 2 WITH DR. KHADIJAH -->
+                <div class="gal-item-card tilt-right" data-category="academic" data-tag="🎓 LAST MEET • SEM 2" data-title="Semester 2 Finale with Dr. Khadijah" data-desc="Last week and final class meet up of Semester 2 alongside our inspiring lecturer, Dr. Khadijah." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Semester 2</span>
+                        <img src="images/gal_classgroup2.png" alt="Semester 2 Finale with Dr Khadijah" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Semester 2 Finale with Dr. Khadijah <span class="em">🎓</span></h4>
+                        <p>Heartwarming final Week 14 meet up of Semester 2 together with Dr. Khadijah.</p>
+                    </div>
+                </div>
+
+                <!-- 21. CRESCENT MOON -->
+                <div class="gal-item-card tilt-left" data-category="nature" data-tag="🌙 NIGHT SKY SERENITY" data-title="Crescent Moon in the Midnight Sky" data-desc="A glowing crescent moon shining peacefully in the dark night sky, my favourite calming sight." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip matcha-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Sky &amp; Nature</span>
+                        <img src="images/gal_crescentmoon.png" alt="Crescent Moon at Night" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Midnight Crescent Moon <span class="em">🌙</span></h4>
+                        <p>A silver crescent moon glowing quietly in the night sky, pure peace for a moon lover.</p>
+                    </div>
+                </div>
+
+                <!-- 22. FOOD FESTIVAL MIRROR SELFIE -->
+                <div class="gal-item-card tilt-right" data-category="events" data-tag="🎪 FOOD FESTIVAL VIBES" data-title="Mirror Selfie at Food Festival Event" data-desc="Snapping a fun group mirror selfie while exploring trendy stalls and treats at a local food festival." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip pink-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag rose">Events</span>
+                        <img src="images/gal_mirrorsquish.png" alt="Food Festival Mirror Selfie" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Food Festival Mirror Selfie <span class="em">🪞</span></h4>
+                        <p>Spontaneous mirror selfie during a lively weekend food festival outing.</p>
+                    </div>
+                </div>
+
+                <!-- 23. HARI RAYA AIDILADHA QURBAN -->
+                <div class="gal-item-card tilt-left" data-category="nature" data-tag="🕌 AIDILADHA BLESSINGS" data-title="Hari Raya Aidiladha Qurban" data-desc="Sacred Hari Raya Aidiladha memory of the sacrificial cow (lembu korban) in the village." onclick="openLightbox(this)">
+                    <span class="washi-tape-strip cream-tape"></span>
+                    <div class="gic-frame">
+                        <span class="gic-cat-tag">Aidiladha</span>
+                        <img src="images/gal_naturecow.png" alt="Hari Raya Aidiladha Sacrificial Cow" />
+                    </div>
+                    <div class="gic-caption">
+                        <h4>Hari Raya Aidiladha Qurban <span class="em">🕌</span></h4>
+                        <p>Meaningful Hari Raya Aidiladha memory of the sacrificial cow in our hometown.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CLOSING BANNER -->
+            <div class="gal-quote-banner">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"Photographs are the anchors of our memory, holding onto laughter, resilience, and the people who shaped every chapter."</p>
+                <span>Scroll 06 • Curated with love by Nurhanis Ainul Hanani ♡</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FULL-SCREEN INTERACTIVE LIGHTBOX MODAL    -->
+    <!-- ========================================= -->
+    <div id="galleryLightbox" class="gal-lightbox-overlay" style="display: none;" onclick="if(event.target===this) closeLightbox();">
+        <div class="gal-lightbox-card">
+            <button type="button" class="lb-close-btn" onclick="closeLightbox()" title="Close Viewer">✕ Close</button>
+            <div class="lb-image-stage">
+                <button type="button" class="lb-nav-arrow left" onclick="stepLightbox(-1)" title="Previous Photo">‹</button>
+                <img id="lbImage" src="images/gal_skincare.png" alt="Full Screen Gallery Preview" />
+                <button type="button" class="lb-nav-arrow right" onclick="stepLightbox(1)" title="Next Photo">›</button>
+            </div>
+            <div class="lb-info-footer">
+                <div class="lb-meta-row">
+                    <span id="lbTag" class="lb-tag-pill">CATEGORY</span>
+                    <span id="lbCounter" class="lb-counter-txt">Polaroid 1 of 23</span>
+                </div>
+                <h3 id="lbTitle">Memory Title</h3>
+                <p id="lbDesc">Memory description appears here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="gal-chapter-nav">
+        <a href="hobbies.html" target="_blank" class="back-home-pill">← Previous: Hobbies &amp; Interests</a>
+        <a href="hometown.html" target="_blank" class="main-button">Next: My Hometown →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- STANDARDIZED FOOTER / DISCLAIMER AREA     -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

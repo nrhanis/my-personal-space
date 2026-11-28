@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Hometown: Kelantan | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Hometown (Scroll 07): Royal Kelantan Darul Naim heritage showcase featuring Kelantan flag, state anthem, 23 authentic Kelantanese dialect words, Pasar Siti Khadijah, Pulau Sri Tanjung, Lieney Nasi Kerabu Tumis, Kilang Dodol Viral Pasir Mas, and Pantai Tapang." />
+    <meta name="keywords" content="Kelantan, hometown, Pasar Siti Khadijah, Pulau Sri Tanjung, Lieney Nasi Kerabu Tumis, Kilang Dodol Viral Pasir Mas, Pantai Tapang, Kamus Kelantan, Nurhanis Ainul Hanani" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/hometown.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+        var currentLightboxIndex = 0;
+
+        var kelantanWords = [
+            { w: "1. Agah", m: "Sombong", ex: "Doksoh agah sangat la demo, kita semua asal kampung jugak." },
+            { w: "2. Aloh la", m: "Mengeluh", ex: "Aloh la, jauhnya nak balik Kelate musim cuti ni!" },
+            { w: "3. Bekok", m: "Bergurau", ex: "Kawe bekok jah tadi, jangan ambik hati deh." },
+            { w: "4. Bekwoh", m: "Kenduri, biasanya kenduri kahwin", ex: "Hujung minggu ni ada bekwoh besar di rumah mokcik." },
+            { w: "5. Bera", m: "Lari bertempiaran", ex: "Habis bera budak tu bila nampak lembu terlepas." },
+            { w: "6. Beso", m: "Biasa", ex: "Beso jah makan nasi kerabu pagi pagi kat Kelate." },
+            { w: "7. Blana", m: "Banyak (kuantiti yang banyak)", ex: "Blana kuih tradisional dijual di Pasar Siti Khadijah." },
+            { w: "8. Blana kona", m: "Terlalu banyak", ex: "Blana kona lauk kenduri hari ni sampai penuh meja!" },
+            { w: "9. Blarok", m: "Berarak semasa majlis kahwin", ex: "Meriah sungguh rombongan blarok pengantin tengah hari tadi." },
+            { w: "10. Bleber", m: "Berleter", ex: "Mak mula dah bleber sebab balik lambat dari pantai." },
+            { w: "11. Blengah", m: "Rasa tidak selesa atau melekit", ex: "Blengah rasa badan lepas berjalan tengah panas." },
+            { w: "12. Blikat", m: "Bahagian belakang badan", ex: "Sakit rasa blikat lepas angkat barang berat." },
+            { w: "13. Bojen", m: "Fesyen atau gaya rambut", ex: "Segak sungguh bojen rambut adik hari raya ni." },
+            { w: "14. Borak", m: "Semakin parah atau sakit", ex: "Jangan main hujan nanti makin borak demam tu." },
+            { w: "15. Brehi", m: "Menyukai atau minat", ex: "Kawe brehi sengoti makan Nasi Kerabu Tumis Lieney!" },
+            { w: "16. Brembah", m: "Bergaduh (untuk haiwan)", ex: "Kucing dua ekor tu brembah atas pagar rumah." },
+            { w: "17. Brona", m: "Membuat perangai atau menangis", ex: "Adik kecik mula brona sebab nak ikut pergi pasar." },
+            { w: "18. Brunga", m: "Berlari", ex: "Brunga laju dia bila hujan lebat turun tiba tiba." },
+            { w: "19. Cakduh", m: "Mereka yang kurang kemas", ex: "Jangan pakai baju cakduh sangat bila nak pergi majlis." },
+            { w: "20. Cakpuh cakpuh", m: "Perbuatan melompat lompat", ex: "Seronok budak kecik main cakpuh cakpuh tepi pantai." },
+            { w: "21. Cedung", m: "Bersawah", ex: "Orang kampung turun ke bendang musim cedung padi." },
+            { w: "22. Cekak", m: "Larat", ex: "Dok cekak nak makan lagi sebab kenyang sangat dah." },
+            { w: "23. Cetong", m: "Gayung", ex: "Tolong hulurkan cetong air di tepi tempayan tu." }
+        ];
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        function stopOtherMedia(activeElem) {
+            var vids = document.getElementsByTagName("video");
+            for (var i = 0; i < vids.length; i++) {
+                if (!vids[i].muted && vids[i] !== activeElem && !vids[i].paused) {
+                    vids[i].pause();
+                }
+            }
+            var anthem = document.getElementById("kelantanAnthemAudio");
+            if (anthem && anthem !== activeElem && !anthem.paused) {
+                anthem.pause();
+                var btn = document.getElementById("anthemPlayBtn");
+                var eq = document.getElementById("royalEqBars");
+                if (btn) btn.innerHTML = "🎵 Play Lagu Negeri Kelantan";
+                if (eq) eq.className = "royal-eq-bars";
+            }
+        }
+
+        function toggleKelantanAnthem() {
+            var anthem = document.getElementById("kelantanAnthemAudio");
+            var btn = document.getElementById("anthemPlayBtn");
+            var flagCard = document.getElementById("royalFlagBox");
+            var eq = document.getElementById("royalEqBars");
+            if (!anthem || !btn) return;
+
+            if (anthem.paused) {
+                stopOtherMedia(anthem);
+                anthem.play();
+                btn.innerHTML = "⏸ Pause Lagu Negeri Kelantan";
+                if (flagCard) flagCard.className = "royal-flag-stage anthem-active";
+                if (eq) eq.className = "royal-eq-bars eq-playing";
+                if (audioChannel) audioChannel.postMessage("video_started");
+            } else {
+                anthem.pause();
+                btn.innerHTML = "🎵 Play Lagu Negeri Kelantan";
+                if (flagCard) flagCard.className = "royal-flag-stage";
+                if (eq) eq.className = "royal-eq-bars";
+                if (audioChannel) audioChannel.postMessage("video_stopped");
+            }
+        }
+
+        function pickRandomKelantanWord() {
+            var idx = Math.floor(Math.random() * kelantanWords.length);
+            var item = kelantanWords[idx];
+            document.getElementById("spotWordTitle").innerHTML = item.w;
+            document.getElementById("spotWordMeaning").innerHTML = "Maksud: " + item.m;
+            document.getElementById("spotWordExample").innerHTML = "&quot;" + item.ex + "&quot;";
+        }
+
+        function switchKelantanSpot(spotNum, tabElem) {
+            var panels = document.getElementsByClassName("kl-spot-panel");
+            var tabs = document.getElementsByClassName("kl-map-pin");
+
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].style.display = "none";
+            }
+            for (var t = 0; t < tabs.length; t++) {
+                tabs[t].className = "kl-map-pin";
+            }
+
+            var target = document.getElementById("klSpot" + spotNum);
+            if (target) {
+                target.style.display = "grid";
+            }
+            if (tabElem) {
+                tabElem.className = "kl-map-pin active-pin";
+            }
+        }
+
+        function openHtLightbox(cardElem) {
+            var cards = document.getElementsByClassName("ht-polaroid-card");
+            if (!cards || cards.length === 0) return;
+
+            for (var k = 0; k < cards.length; k++) {
+                if (cards[k] === cardElem) {
+                    currentLightboxIndex = k;
+                    break;
+                }
+            }
+            renderHtLightbox(currentLightboxIndex);
+        }
+
+        function renderHtLightbox(index) {
+            var cards = document.getElementsByClassName("ht-polaroid-card");
+            if (index < 0) index = cards.length - 1;
+            if (index >= cards.length) index = 0;
+            currentLightboxIndex = index;
+
+            var card = cards[index];
+            var img = card.getElementsByTagName("img")[0];
+            var title = card.getAttribute("data-title");
+            var desc = card.getAttribute("data-desc");
+            var loc = card.getAttribute("data-loc");
+
+            document.getElementById("htLbImg").src = img.src;
+            document.getElementById("htLbLoc").innerHTML = loc;
+            document.getElementById("htLbTitle").innerHTML = title;
+            document.getElementById("htLbDesc").innerHTML = desc;
+            document.getElementById("htLbCount").innerHTML = "Postcard " + (index + 1) + " of " + cards.length;
+            document.getElementById("htLightboxModal").style.display = "flex";
+        }
+
+        function closeHtLightbox() {
+            document.getElementById("htLightboxModal").style.display = "none";
+        }
+
+        function stepHtLightbox(dir) {
+            renderHtLightbox(currentLightboxIndex + dir);
+        }
+
+        document.addEventListener("keydown", function(e) {
+            var lb = document.getElementById("htLightboxModal");
+            if (lb && lb.style.display === "flex") {
+                if (e.key === "Escape") closeHtLightbox();
+                if (e.key === "ArrowRight") stepHtLightbox(1);
+                if (e.key === "ArrowLeft") stepHtLightbox(-1);
+            }
+        });
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            stopOtherMedia(this);
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+                var anthem = document.getElementById("kelantanAnthemAudio");
+                if (anthem) {
+                    anthem.addEventListener("ended", function() {
+                        var btn = document.getElementById("anthemPlayBtn");
+                        var flagCard = document.getElementById("royalFlagBox");
+                        var eq = document.getElementById("royalEqBars");
+                        if (btn) btn.innerHTML = "🎵 Play Lagu Negeri Kelantan";
+                        if (flagCard) flagCard.className = "royal-flag-stage";
+                        if (eq) eq.className = "royal-eq-bars";
+                        audioChannel.postMessage("video_stopped");
+                    });
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="hometown-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_hometown.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 07</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a class="active" href="hometown.html">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN ROYAL KELANTAN EXHIBITION WRAPPER    -->
+    <!-- ========================================= -->
+    <div class="hometown-outer-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING ROYAL KELANTAN MOTIFS -->
+        <div class="floating-petals-layer">
+            <span class="petal p1 em">👑</span>
+            <span class="petal p2 em">🌙</span>
+            <span class="petal p3 em">🏮</span>
+            <span class="petal p4 em">🌺</span>
+            <span class="petal p5 em">✨</span>
+            <span class="petal p6 em">🍚</span>
+        </div>
+
+        <!-- ROYAL SONGKET TOP BORDER -->
+        <div class="songket-royal-border"></div>
+
+        <!-- KELANTAN PRIDE MARQUEE RIBBON -->
+        <div class="kelantan-ticker-bar">
+            <div class="kelantan-ticker-track">
+                <span><span class="em">👑</span> SCROLL 07 : KELANTAN DARUL NAIM • TANAH SERENDAH SEKEBUN BUNGA <span class="em">🌙</span> ✦ DARAH ORIGINAL KELATE MENGALIR • GOMO KELATE GOMO <span class="em">🌺</span> ✦ PASAR BESAR SITI KHADIJAH • PULAU SRI TANJUNG FLOATING MARKET • LIENEY NASI KERABU TUMIS • KILANG DODOL VIRAL PASIR MAS • PANTAI TAPANG <span class="em">✨</span> ✦ <span class="em">👑</span> SCROLL 07 : KELANTAN DARUL NAIM • TANAH SERENDAH SEKEBUN BUNGA <span class="em">🌙</span> ✦ DARAH ORIGINAL KELATE MENGALIR • GOMO KELATE GOMO <span class="em">🌺</span> ✦ PASAR BESAR SITI KHADIJAH • PULAU SRI TANJUNG FLOATING MARKET • LIENEY NASI KERABU TUMIS • KILANG DODOL VIRAL PASIR MAS • PANTAI TAPANG <span class="em">✨</span></span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <div class="hometown-container">
+
+            <!-- ========================================================= -->
+            <!-- 1. HERO SHOWCASE: FULL-FIT KELANTAN FLAG + STORY          -->
+            <!-- ========================================================= -->
+            <div class="kelantan-royal-hero">
+                <div class="royal-top-ribbon">
+                    <span class="rtr-crown em">👑</span>
+                    <span>TANAH SERENDAH SEKEBUN BUNGA • NEGERI CIK SITI WAN KEMBANG</span>
+                    <span class="rtr-crown em">🌙</span>
+                </div>
+
+                <div class="krh-grid">
+                    <!-- LEFT: EDGE-TO-EDGE KELANTAN FLAG + ANTHEM PLAYER -->
+                    <div id="royalFlagBox" class="royal-flag-stage">
+                        <div class="flag-full-banner">
+                            <img src="images/ht_kelantan_flag.png" alt="Bendera Negeri Kelantan Darul Naim" class="kelantan-flag-img" />
+                            <span class="flag-corner-badge"><span class="em">👑</span> DARUL NAIM</span>
+                        </div>
+
+                        <div class="flag-controls-body">
+                            <div class="gomo-pride-badge"><span class="em">🔥</span> DARAH ORIGINAL KELATE MENGALIR <span class="em">🌙</span></div>
+
+                            <div id="royalEqBars" class="royal-eq-bars">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+
+                            <audio id="kelantanAnthemAudio" preload="metadata">
+                                <source src="audio/lagu_kelantan.mp3" type="audio/mp3" />
+                            </audio>
+                            <button type="button" id="anthemPlayBtn" class="anthem-trigger-btn" onclick="toggleKelantanAnthem()">🎵 Play Lagu Negeri Kelantan</button>
+                            <span class="anthem-sub-note">Lagu Kebesaran Negeri: Selamat Sultan</span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: STORY + 4 ANIMATED HERITAGE MINI-CARDS -->
+                    <div class="krh-story-box">
+                        <div class="krh-pill"><span class="em">🏮</span> SCROLL 07 • ROYAL HERITAGE &amp; HOMETOWN CHRONICLE</div>
+                        <h2>Kelantan Darul Naim: My Roots, My Pride, My Soul <span class="em">👑</span><span class="em">🌙</span></h2>
+                        <p>
+                            No matter how far my academic journey takes me, even while studying at UiTM Kedah, pure <strong>original Kelantanese blood</strong> flows proudly through my veins! Known affectionately as <strong>Tanah Serendah Sekebun Bunga</strong> and <strong>Negeri Cik Siti Wan Kembang</strong>, Kelantan is a land of rich royal heritage, warm hospitality, soulful traditional cuisine, and resilient spirit.
+                        </p>
+                        <p>
+                            From the bustling colourful levels of Pasar Besar Siti Khadijah and riverfront floating markets in Tumpat to legendary Nasi Kerabu Tumis, viral Pasir Mas dodol factories, and breezy coastal sunsets, every corner of Kelantan feels like a warm hug that always calls me home.
+                        </p>
+
+                        <div class="royal-identity-cards">
+                            <div class="ric-item">
+                                <span class="ric-icon em">🏛️</span>
+                                <strong>Kota Bharu</strong>
+                                <small>Royal Capital</small>
+                            </div>
+                            <div class="ric-item">
+                                <span class="ric-icon em">🗣️</span>
+                                <strong>Kecek Kelate</strong>
+                                <small>Native Dialect</small>
+                            </div>
+                            <div class="ric-item">
+                                <span class="ric-icon em">🍚</span>
+                                <strong>Nasi Kerabu</strong>
+                                <small>Signature Dish</small>
+                            </div>
+                            <div class="ric-item">
+                                <span class="ric-icon em">💪</span>
+                                <strong>Gomo Kelate</strong>
+                                <small>Lifelong Spirit</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">👑</span> 𐐪♡𐑂 <span class="em">🌙</span> 𐐪♡𐑂 <span class="em">🌺</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. INTERACTIVE KELANTAN LANDMARK SHOWCASE (FULL-FIT IMGS) -->
+            <!-- ========================================================= -->
+            <div class="kelantan-trail-section">
+                <div class="kts-header">
+                    <span class="kts-badge"><span class="em">🗺️</span> INTERACTIVE KELANTAN PASSPORT • CLICK ANY LANDMARK</span>
+                    <h3>Must Visit Iconic Gems Across My Hometown <span class="em">✨</span><span class="em">🏮</span></h3>
+                </div>
+
+                <div class="kl-pin-toolbar">
+                    <button type="button" class="kl-map-pin active-pin" onclick="switchKelantanSpot(1, this)"><span class="em">🏮</span> 01. Pasar Besar Siti Khadijah</button>
+                    <button type="button" class="kl-map-pin" onclick="switchKelantanSpot(2, this)"><span class="em">🛶</span> 02. Pulau Sri Tanjung Floating Market</button>
+                    <button type="button" class="kl-map-pin" onclick="switchKelantanSpot(3, this)"><span class="em">🍚</span> 03. Lieney Nasi Kerabu Tumis</button>
+                    <button type="button" class="kl-map-pin" onclick="switchKelantanSpot(4, this)"><span class="em">🍯</span> 04. Kilang Dodol Viral Pasir Mas</button>
+                    <button type="button" class="kl-map-pin" onclick="switchKelantanSpot(5, this)"><span class="em">🌊</span> 05. Pantai Tapang Breeze</button>
+                </div>
+
+                <!-- SPOT 1 -->
+                <div id="klSpot1" class="kl-spot-panel">
+                    <div class="ksp-visual-duo">
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_siti_khadijah_sign.png" alt="Selamat Datang Pasar Besar Siti Khadijah" />
+                            <div class="ksp-photo-label">Entrance Mural</div>
+                        </div>
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_siti_khadijah_umbrella.png" alt="Lorong Payung Bendera Kelantan" />
+                            <div class="ksp-photo-label">Umbrella Canopy</div>
+                        </div>
+                    </div>
+                    <div class="ksp-info">
+                        <span class="ksp-loc"><span class="em">📍</span> Pusat Bandar Kota Bharu, Kelantan</span>
+                        <h4>Pasar Besar Siti Khadijah <span class="em">🏮</span><span class="em">🛍️</span></h4>
+                        <p>
+                            The beating cultural heart of Kota Bharu! Famous nationwide for its iconic octagonal architecture and hardworking Kelantanese women entrepreneurs, the market bursts with vibrant fresh produce, traditional batik, brassware, and colourful umbrella canopies adorned with the proud red and white Kelantan flag.
+                        </p>
+                        <div class="ksp-highlights">
+                            <span>☂️ Vibrant Umbrella Alley</span>
+                            <span>👩‍💼 Kelantanese Women Entrepreneurs</span>
+                            <span>🧺 Authentic Local Delicacies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPOT 2 -->
+                <div id="klSpot2" class="kl-spot-panel" style="display: none;">
+                    <div class="ksp-visual-duo">
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_pulau_sritanjung.png" alt="Floating Market Pulau Sri Tanjung" />
+                            <div class="ksp-photo-label">Welcome Emblem</div>
+                        </div>
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_pulau_sritanjungsign.png" alt="Pulau Sri Tanjung Signboard" />
+                            <div class="ksp-photo-label">River Gateway</div>
+                        </div>
+                    </div>
+                    <div class="ksp-info">
+                        <span class="ksp-loc"><span class="em">📍</span> Tumpat, Kelantan</span>
+                        <h4>Floating Market &amp; Resort Pulau Sri Tanjung <span class="em">🛶</span><span class="em">🌴</span></h4>
+                        <p>
+                            A unique riverside treasure in Tumpat where traditional wooden boats gather along the Kelantan River selling freshly cooked local snacks, noodle soups, and refreshing drinks under fluttering Malaysian and Kelantanese flags.
+                        </p>
+                        <div class="ksp-highlights">
+                            <span>🛶 Riverside Boat Stalls</span>
+                            <span>🌴 Scenic Tumpat Waters</span>
+                            <span>🍢 Weekend Foodie Haven</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPOT 3 -->
+                <div id="klSpot3" class="kl-spot-panel" style="display: none;">
+                    <div class="ksp-visual-duo">
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_lieney_building.png" alt="Wisma Lieney Nasi Kerabu Tumis" />
+                            <div class="ksp-photo-label">Wisma Lieney</div>
+                        </div>
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_lieney_mural.png" alt="Mural Inside Lieney Nasi Kerabu Tumis" />
+                            <div class="ksp-photo-label">Heritage Mural</div>
+                        </div>
+                    </div>
+                    <div class="ksp-info">
+                        <span class="ksp-loc"><span class="em">📍</span> Wisma Lieney, Kota Bharu, Kelantan</span>
+                        <h4>Lieney Nasi Kerabu Tumis <span class="em">🍚</span><span class="em">🔥</span></h4>
+                        <p>
+                            No trip back to Kelantan is ever complete without a plate of authentic <strong>Nasi Kerabu Tumis</strong>! Wisma Lieney is a legendary local favourite known for its fragrant herb rice, rich spiced coconut sambal, crispy keropok, and artistic heritage wall murals inside the dining hall.
+                        </p>
+                        <div class="ksp-highlights">
+                            <span>🌿 Fragrant Ulam &amp; Budu</span>
+                            <span>🎨 Iconic Heritage Wall Art</span>
+                            <span>⭐ Must Try Kelantan Breakfast</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPOT 4 -->
+                <div id="klSpot4" class="kl-spot-panel" style="display: none;">
+                    <div class="ksp-visual-solo">
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_kilang_dodol_viral.png" alt="Kilang Dodol Viral Pasir Mas Kelantan" />
+                            <div class="ksp-photo-label">Kilang Dodol Viral, Pasir Mas</div>
+                        </div>
+                    </div>
+                    <div class="ksp-info">
+                        <span class="ksp-loc"><span class="em">📍</span> Pasir Mas, Kelantan</span>
+                        <h4>Kilang Dodol Viral, Pasir Mas <span class="em">🍯</span><span class="em">🏛️</span></h4>
+                        <p>
+                            Recognizable from afar by its striking royal green and gold traditional facade, this famous dodol factory in Pasir Mas keeps Kelantan's heritage sweet making tradition alive! Freshly stirred sticky coconut dodol and traditional treats make it a beloved stop for locals and visitors alike.
+                        </p>
+                        <div class="ksp-highlights">
+                            <span>🍯 Freshly Stirred Traditional Dodol</span>
+                            <span>💚💛 Iconic Green &amp; Gold Landmark</span>
+                            <span>🎁 Favourite Hometown Souvenir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPOT 5 -->
+                <div id="klSpot5" class="kl-spot-panel" style="display: none;">
+                    <div class="ksp-visual-duo">
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_tapang_beach.png" alt="Welcome Tapang Beach Kelantan" />
+                            <div class="ksp-photo-label">Tapang Beach</div>
+                        </div>
+                        <div class="ksp-photo-card">
+                            <img src="images/ht_tapang_signpost.png" alt="Pantai Tapang Wooden Signpost" />
+                            <div class="ksp-photo-label">Coastal Signpost</div>
+                        </div>
+                    </div>
+                    <div class="ksp-info">
+                        <span class="ksp-loc"><span class="em">📍</span> Pantai Tapang, Kota Bharu, Kelantan</span>
+                        <h4>Pantai Tapang Coastal Sanctuary <span class="em">🌊</span><span class="em">🐚</span></h4>
+                        <p>
+                            A serene coastal escape along the South China Sea featuring rustic wooden signposts, swaying coconut palms, and poetic seaside quotes reminding every visitor that sincerity should be as vast as the ocean.
+                        </p>
+                        <div class="ksp-highlights">
+                            <span>🌊 South China Sea Breeze</span>
+                            <span>🪧 Aesthetic Rustic Signposts</span>
+                            <span>🌅 Peaceful Evening Walks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. UPGRADED 4-COLUMN KELANTAN REELS CINEMA SHOWCASE       -->
+            <!-- ========================================================= -->
+            <div class="ht-video-pavilion">
+                <div class="hvp-head">
+                    <span class="hvp-pill"><span class="em">🎬</span> KELANTAN IN MOTION • 4 SHARP REELS</span>
+                    <h3>Sights, Sounds &amp; Flavours of Kelate <span class="em">🛶</span><span class="em">🍡</span></h3>
+                    <p>Press play on any reel below to experience the lively atmosphere and authentic delicacies of Kelantan!</p>
+                </div>
+
+                <div class="ht-reels-four-grid">
+                    <!-- REEL 01 -->
+                    <div class="ht-cinema-card">
+                        <div class="hcc-top-bar">
+                            <span class="hcc-num">REEL 01</span>
+                            <span class="hcc-tag">TUMPAT</span>
+                        </div>
+                        <div class="hcc-video-box">
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="ht-crisp-vid">
+                                <source src="videos/ht_vid_floatingmarket.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="hcc-caption">
+                            <h4>Floating Market Boats <span class="em">🛶</span></h4>
+                            <p>Scenic riverfront view at Pulau Sri Tanjung Floating Market, Tumpat.</p>
+                        </div>
+                    </div>
+
+                    <!-- REEL 02 -->
+                    <div class="ht-cinema-card">
+                        <div class="hcc-top-bar">
+                            <span class="hcc-num">REEL 02</span>
+                            <span class="hcc-tag">KOTA BHARU</span>
+                        </div>
+                        <div class="hcc-video-box">
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="ht-crisp-vid">
+                                <source src="videos/ht_vid_nasikerabu.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="hcc-caption">
+                            <h4>Lieney Nasi Kerabu <span class="em">🍚</span></h4>
+                            <p>Generous trays of aromatic Nasi Kerabu Tumis at Wisma Lieney.</p>
+                        </div>
+                    </div>
+
+                    <!-- REEL 03 -->
+                    <div class="ht-cinema-card">
+                        <div class="hcc-top-bar">
+                            <span class="hcc-num">REEL 03</span>
+                            <span class="hcc-tag">KELATE PRIDE</span>
+                        </div>
+                        <div class="hcc-video-box">
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="ht-crisp-vid">
+                                <source src="videos/ht_vid_pulau_stall.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="hcc-caption">
+                            <h4>Pulau Sri Tanjung Stalls <span class="em">👑</span></h4>
+                            <p>Riverside stalls beneath the Jalur Gemilang and red Kelantan flag.</p>
+                        </div>
+                    </div>
+
+                    <!-- REEL 04 -->
+                    <div class="ht-cinema-card">
+                        <div class="hcc-top-bar">
+                            <span class="hcc-num">REEL 04</span>
+                            <span class="hcc-tag">KUIH TRADISI</span>
+                        </div>
+                        <div class="hcc-video-box">
+                            <video controls="controls" preload="metadata" playsinline="playsinline" class="ht-crisp-vid">
+                                <source src="videos/ht_vid_kuih.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="hcc-caption">
+                            <h4>Kuih Tradisi Kelate <span class="em">🍡</span></h4>
+                            <p>Colourful Putri Ayu, Tauhu Bergedil, and sweet Kelantanese treats.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. 3D FLIP-CARD KAMUS DEWAN KELANTAN (23 AUTHENTIC TERMS) -->
+            <!-- ========================================================= -->
+            <div class="kamus-kelate-box">
+                <div class="kkb-header">
+                    <span class="kkb-pill"><span class="em">🗣️</span> MARI BELAJAR KAMUS DEWAN KELANTAN • 23 ISTILAH</span>
+                    <h3>Authentic Kelantanese Dialect Vault <span class="em">👑</span><span class="em">💬</span></h3>
+                    <p>Hover over any dialect card below to flip it and reveal its standard meaning, or click the randomizer button!</p>
+                </div>
+
+                <div class="random-word-spotlight">
+                    <div class="rws-text">
+                        <strong id="spotWordTitle">15. Brehi</strong>
+                        <span id="spotWordMeaning">Maksud: Menyukai atau minat</span>
+                        <p id="spotWordExample">"Kawe brehi sengoti makan Nasi Kerabu Tumis Lieney!"</p>
+                    </div>
+                    <button type="button" class="random-word-btn" onclick="pickRandomKelantanWord()"><span class="em">🎲</span> Kocok Loghat Kelate</button>
+                </div>
+
+                <div class="kamus-flip-grid">
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>01</span><strong>Agah</strong></div><div class="k-flip-back">Sombong</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>02</span><strong>Aloh la</strong></div><div class="k-flip-back">Mengeluh</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>03</span><strong>Bekok</strong></div><div class="k-flip-back">Bergurau</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>04</span><strong>Bekwoh</strong></div><div class="k-flip-back">Kenduri kahwin</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>05</span><strong>Bera</strong></div><div class="k-flip-back">Lari bertempiaran</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>06</span><strong>Beso</strong></div><div class="k-flip-back">Biasa</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>07</span><strong>Blana</strong></div><div class="k-flip-back">Kuantiti yang banyak</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>08</span><strong>Blana kona</strong></div><div class="k-flip-back">Terlalu banyak</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>09</span><strong>Blarok</strong></div><div class="k-flip-back">Berarak majlis kahwin</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>10</span><strong>Bleber</strong></div><div class="k-flip-back">Berleter</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>11</span><strong>Blengah</strong></div><div class="k-flip-back">Tidak selesa / melekit</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>12</span><strong>Blikat</strong></div><div class="k-flip-back">Bahagian belakang badan</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>13</span><strong>Bojen</strong></div><div class="k-flip-back">Fesyen atau gaya rambut</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>14</span><strong>Borak</strong></div><div class="k-flip-back">Semakin parah / sakit</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>15</span><strong>Brehi</strong></div><div class="k-flip-back">Menyukai atau minat</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>16</span><strong>Brembah</strong></div><div class="k-flip-back">Bergaduh (haiwan)</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>17</span><strong>Brona</strong></div><div class="k-flip-back">Membuat perangai / menangis</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>18</span><strong>Brunga</strong></div><div class="k-flip-back">Berlari</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>19</span><strong>Cakduh</strong></div><div class="k-flip-back">Kurang kemas</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>20</span><strong>Cakpuh cakpuh</strong></div><div class="k-flip-back">Melompat lompat</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>21</span><strong>Cedung</strong></div><div class="k-flip-back">Bersawah</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>22</span><strong>Cekak</strong></div><div class="k-flip-back">Larat</div></div></div>
+                    <div class="k-flip-card"><div class="k-flip-inner"><div class="k-flip-front"><span>23</span><strong>Cetong</strong></div><div class="k-flip-back">Gayung</div></div></div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">📮</span> 𐐪♡𐑂 <span class="em">👑</span> 𐐪♡𐑂 <span class="em">🌙</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. FULL-FIT KELANTAN POSTCARD GALLERY (NO SUNKEN FRAMES)  -->
+            <!-- ========================================================= -->
+            <div class="ht-postcards-section">
+                <div class="hps-head">
+                    <span class="hps-pill"><span class="em">📮</span> KELANTAN HERITAGE GALLERY • CLICK ANY PHOTO TO EXPAND</span>
+                    <h3>Postcards From My Beloved Homeland <span class="em">🌺</span><span class="em">📸</span></h3>
+                </div>
+
+                <div class="ht-polaroid-wall">
+                    <!-- 01 -->
+                    <div class="ht-polaroid-card" data-loc="👑 KELANTAN DARUL NAIM" data-title="The Royal Red &amp; White Flag of Kelantan" data-desc="Symbol of unity, loyalty, and proud Kelantanese identity that beats in my heart wherever I go." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">KELATE</span>
+                            <img src="images/ht_kelantan_flag.png" alt="Bendera Negeri Kelantan" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Bendera Negeri Kelantan <span class="em">👑</span></h4>
+                            <p>Symbol of our proud royal heritage and original Kelantanese identity.</p>
+                        </div>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="ht-polaroid-card" data-loc="🏮 KOTA BHARU" data-title="Selamat Datang ke Pasar Besar Siti Khadijah" data-desc="Iconic entrance mural welcoming visitors into Kota Bharu's most famous cultural marketplace." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">KOTA BHARU</span>
+                            <img src="images/ht_siti_khadijah_sign.png" alt="Pasar Besar Siti Khadijah Entrance" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Pasar Besar Siti Khadijah <span class="em">🏮</span></h4>
+                            <p>The legendary marketplace entrance in the heart of Kota Bharu.</p>
+                        </div>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="ht-polaroid-card" data-loc="🧺 KOTA BHARU" data-title="Bustling Levels of Pasar Siti Khadijah" data-desc="Looking down from the upper floor at the vibrant colours, fresh produce, and warm community spirit." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">KOTA BHARU</span>
+                            <img src="images/ht_siti_khadijah_top.png" alt="Pasar Siti Khadijah Upper View" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Upper Gallery View <span class="em">🧺</span></h4>
+                            <p>Vibrant market stalls buzzing with local trade and warm smiles.</p>
+                        </div>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="ht-polaroid-card" data-loc="☂️ KOTA BHARU" data-title="Umbrella Canopy &amp; Kelantan Flags" data-desc="Colourful hanging umbrellas paired with rows of red Kelantan flags brightening the market walkway." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">KOTA BHARU</span>
+                            <img src="images/ht_siti_khadijah_umbrella.png" alt="Umbrella Alley Pasar Siti Khadijah" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Umbrella &amp; Flag Canopy <span class="em">☂️</span></h4>
+                            <p>Aesthetic overhead umbrellas flying alongside the Kelantan flag.</p>
+                        </div>
+                    </div>
+
+                    <!-- 05 -->
+                    <div class="ht-polaroid-card" data-loc="🍚 WISMA LIENEY" data-title="Wisma Lieney Nasi Kerabu Tumis" data-desc="Famous culinary landmark in Kota Bharu serving authentic Kelantanese Nasi Kerabu Tumis." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">SOUL FOOD</span>
+                            <img src="images/ht_lieney_building.png" alt="Wisma Lieney Building" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Wisma Lieney Nasi Kerabu <span class="em">🍚</span></h4>
+                            <p>The iconic facade of Lieney Nasi Kerabu Tumis in Kota Bharu.</p>
+                        </div>
+                    </div>
+
+                    <!-- 06 -->
+                    <div class="ht-polaroid-card" data-loc="🎨 WISMA LIENEY" data-title="Heritage Wall Mural Inside Lieney" data-desc="Charming hand painted mural celebrating traditional Kelantanese attire and royal architecture." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">HERITAGE ART</span>
+                            <img src="images/ht_lieney_mural.png" alt="Lieney Heritage Wall Mural" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Lieney Cultural Mural <span class="em">🎨</span></h4>
+                            <p>Cheerful heritage artwork decorating the dining space at Lieney.</p>
+                        </div>
+                    </div>
+
+                    <!-- 07 -->
+                    <div class="ht-polaroid-card" data-loc="🛶 TUMPAT" data-title="Floating Market &amp; Resort Pulau Sri Tanjung" data-desc="Welcome sign at Pulau Sri Tanjung Floating Market, one of Tumpat's top riverside attractions." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">TUMPAT</span>
+                            <img src="images/ht_pulau_sritanjung.png" alt="Floating Market Pulau Sri Tanjung" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Pulau Sri Tanjung Emblem <span class="em">🛶</span></h4>
+                            <p>Riverside floating market and resort welcome emblem in Tumpat.</p>
+                        </div>
+                    </div>
+
+                    <!-- 08 -->
+                    <div class="ht-polaroid-card" data-loc="🌴 TUMPAT" data-title="Pulau Sri Tanjung Riverside Landmark" data-desc="Scenic gateway greeting visitors arriving by boat to explore Tumpat's floating market." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">TUMPAT</span>
+                            <img src="images/ht_pulau_sritanjungsign.png" alt="Pulau Sri Tanjung Sign" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Pulau Sri Tanjung Gateway <span class="em">🌴</span></h4>
+                            <p>Warm riverside welcome at Pulau Sri Tanjung, Tumpat.</p>
+                        </div>
+                    </div>
+
+                    <!-- 09 -->
+                    <div class="ht-polaroid-card" data-loc="🍯 PASIR MAS" data-title="Kilang Dodol Viral, Pasir Mas" data-desc="Iconic royal green and gold traditional building in Pasir Mas renowned for freshly made Kelantanese dodol." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">PASIR MAS</span>
+                            <img src="images/ht_kilang_dodol_viral.png" alt="Kilang Dodol Viral Pasir Mas" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Kilang Dodol Viral, Pasir Mas <span class="em">🍯</span></h4>
+                            <p>Famous green and gold dodol landmark in Pasir Mas, Kelantan.</p>
+                        </div>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="ht-polaroid-card" data-loc="🌊 PANTAI TAPANG" data-title="Welcome to Tapang Beach, Kelantan" data-desc="Poetic seaside banner overlooking the gentle waves and open skies of Pantai Tapang." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">PANTAI TAPANG</span>
+                            <img src="images/ht_tapang_beach.png" alt="Welcome Tapang Beach" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Welcome Tapang Beach <span class="em">🌊</span></h4>
+                            <p>Poetic coastal view and refreshing sea breeze at Pantai Tapang.</p>
+                        </div>
+                    </div>
+
+                    <!-- 11 -->
+                    <div class="ht-polaroid-card" data-loc="🪧 PANTAI TAPANG" data-title="Rustic Wooden Signposts by the Shore" data-desc="Charming hand painted beach direction boards framed by swaying coconut trees." onclick="openHtLightbox(this)">
+                        <div class="hpc-img-wrap">
+                            <span class="royal-stamp-seal">PANTAI TAPANG</span>
+                            <img src="images/ht_tapang_signpost.png" alt="Pantai Tapang Wooden Signpost" />
+                        </div>
+                        <div class="hpc-text">
+                            <h4>Tapang Beach Signposts <span class="em">🪧</span></h4>
+                            <p>Rustic coastal direction signs nestled under swaying palms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLOSING ROYAL KELANTAN BANNER -->
+            <div class="ht-closing-banner">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"Sejauh mana pun kaki melangkah di perantauan, darah original Kelate tetap mengalir megah dalam jiwa. Kelate sokmo di hati!"</p>
+                <span>Scroll 07 • Proud Daughter of Kelantan Darul Naim • Nurhanis Ainul Hanani 👑</span>
+            </div>
+
+        </div>
+
+        <div class="songket-royal-border"></div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FULL-SCREEN POSTCARD LIGHTBOX MODAL       -->
+    <!-- ========================================= -->
+    <div id="htLightboxModal" class="ht-lightbox-overlay" style="display: none;" onclick="if(event.target===this) closeHtLightbox();">
+        <div class="ht-lightbox-card">
+            <button type="button" class="ht-lb-close" onclick="closeHtLightbox()">✕ Close</button>
+            <div class="ht-lb-stage">
+                <button type="button" class="ht-lb-arrow left" onclick="stepHtLightbox(-1)">‹</button>
+                <img id="htLbImg" src="images/ht_kelantan_flag.png" alt="Postcard Full View" />
+                <button type="button" class="ht-lb-arrow right" onclick="stepHtLightbox(1)">›</button>
+            </div>
+            <div class="ht-lb-footer">
+                <div class="ht-lb-meta">
+                    <span id="htLbLoc" class="ht-lb-loc-pill">KELANTAN</span>
+                    <span id="htLbCount" class="ht-lb-count-txt">Postcard 1 of 11</span>
+                </div>
+                <h3 id="htLbTitle">Postcard Title</h3>
+                <p id="htLbDesc">Postcard description appears here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="ht-chapter-nav">
+        <a href="gallery.html" target="_blank" class="back-home-pill">← Previous: My Gallery</a>
+        <a href="dreams.html" target="_blank" class="main-button">Next: My Dreams &amp; Goals →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- STANDARDIZED FOOTER / DISCLAIMER AREA     -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

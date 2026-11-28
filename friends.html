@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Friends | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Friends: editorial scrapbook layout, fanned polaroid deck, phone frame reel for Amreena, 3D postcard flip, and balanced memory showcase." />
+    <meta name="keywords" content="my friends, personal website, scrapbook, friendship, UiTM Kedah, Amreena, Syahira, Fasha, strawberry matcha lemonade" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/friends.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="friends-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_friends.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 04</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a class="active" href="friends.html">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="friends-outer-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING PETALS -->
+        <div class="floating-petals-layer">
+            <span class="petal p1 em">🌸</span>
+            <span class="petal p2 em">🍃</span>
+            <span class="petal p3 em">🍓</span>
+            <span class="petal p4 em">✨</span>
+            <span class="petal p5 em">🍵</span>
+        </div>
+
+        <div class="lace-border-top"></div>
+        <div class="lace-border-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="friends-ticker-bar">
+            <div class="friends-ticker-track">
+                <span><span class="em">🍓</span> SCROLL 04 : KINDRED SPIRITS &amp; SOUL SISTERS <span class="em">🍵</span> ✦ SYAHIRA, FASHA, AMREENA &amp; HANIS (KPIX PHOTOBOOTH SQUAD) <span class="em">📸</span> ✦ NUR AMREENA RASYADA: SEM 1 TO SEM 4 INSEPARABLE BESTIE &amp; DEAN'S LIST TWIN <span class="em">🎓</span> ✦ STPM WARRIORS, STEAMBOAT REUNIONS &amp; MLBB TEAMMATES ♡ <span class="em">🍓</span> SCROLL 04 : KINDRED SPIRITS &amp; SOUL SISTERS <span class="em">🍵</span> ✦ SYAHIRA, FASHA, AMREENA &amp; HANIS (KPIX PHOTOBOOTH SQUAD) <span class="em">📸</span> ✦ NUR AMREENA RASYADA: SEM 1 TO SEM 4 INSEPARABLE BESTIE &amp; DEAN'S LIST TWIN <span class="em">🎓</span> ✦ STPM WARRIORS, STEAMBOAT REUNIONS &amp; MLBB TEAMMATES ♡</span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <!-- SIDE CANVA STICKERS -->
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup" class="frd-decor frd-top-left float-anim" />
+        <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="frd-decor frd-top-right float-anim-delay" />
+        <img src="images/matcha_whisk.png" alt="Matcha Whisk" class="frd-decor frd-mid-left float-anim" />
+        <img src="images/bunny_strawberry.png" alt="Bunny with Strawberry" class="frd-decor frd-mid-right float-anim-delay" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Truck" class="frd-decor frd-bot-left" />
+        <img src="images/matcha_splash.png" alt="Matcha Splash" class="frd-decor frd-bot-right" />
+
+        <div class="friends-container">
+
+            <!-- MINI EDITION BAR (CLEAN WITHOUT BGM BUTTON) -->
+            <div class="frd-top-ctrl-bar">
+                <span class="frd-palette-note"><span class="em">🍓</span> Digital Scrapbook • Strawberry Matcha Lemonade <span class="em">🍋</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 1. ASYMMETRICAL EDITORIAL HERO (OVERLAP MAGAZINE STYLE)   -->
+            <!-- ========================================================= -->
+            <div class="editorial-hero-stage">
+                <div class="editorial-story-sheet shimmer-box">
+                    <div class="ed-issue-badge pulse-soft"><span class="em">🍓</span> ISSUE 04 • CIRCLE OF KINDRED SPIRITS <span class="em">🍵</span></div>
+                    <h2>Souls Who Brighten Every Chapter of My Life <span class="em">♡</span></h2>
+                    <p class="ed-subtitle">
+                        Friendship is the sweet strawberry swirl inside life's daily cup of matcha. Right beside me in our KPIX Selfie Studio strip stand three radiant souls: <strong>Syahira</strong>, <strong>Fasha</strong>, and <strong>Amreena</strong>.
+                    </p>
+                    <p>
+                        From high school STPM battlegrounds and bubbling steamboat reunions to UiTM Kedah lectures, Dean's List celebrations, and late night Mobile Legends matches, every circle in my life turns ordinary days into unscripted core memories.
+                    </p>
+                    <div class="ed-chips-row">
+                        <span class="ed-chip"><span class="em">📸</span> KPIX Fab Four</span>
+                        <span class="ed-chip rose"><span class="em">🎓</span> Sem 1 to Sem 4</span>
+                        <span class="ed-chip"><span class="em">🍲</span> STPM &amp; Steamboat</span>
+                        <span class="ed-chip rose"><span class="em">🎮</span> MLBB Teammates</span>
+                    </div>
+                </div>
+
+                <div class="editorial-photobooth-overlap hover-lift">
+                    <div class="washi-tape"></div>
+                    <div class="ed-photo-tag"><span class="em">📸</span> KPIX SELFIE STUDIO</div>
+                    <a href="gallery.html" target="_blank" title="Explore more moments in Gallery">
+                        <img src="images/friends_hero.png" alt="Syahira, Fasha, Amreena and Hanis Photobooth Strip" />
+                    </a>
+                    <div class="ed-photo-footer">Syahira • Fasha • Amreena • Hanis <span class="em">🍓</span></div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. FANNED POLAROID DECK + PHONE FRAME VIDEO (AMREENA)     -->
+            <!-- ========================================================= -->
+            <div class="bestie-showcase-stage">
+                <div class="bento-section-head">
+                    <span class="bento-pill pulse-soft"><span class="em">👑</span> CAMPUS SOULMATE SPOTLIGHT • SEM 1 TO SEM 4</span>
+                    <h3>Nur Amreena Rasyada Binti Abdullah <span class="em">🌷</span><span class="em">🍓</span></h3>
+                    <p>Hailing from <strong>Pulau Pinang</strong> • Hover over the fanned polaroids below to bring each snapshot forward!</p>
+                </div>
+
+                <!-- FANNED POLAROID CARD DECK (3 AUTO FIT PHOTOS) -->
+                <div class="fanned-deck-row">
+                    <div class="fan-polaroid fan-left">
+                        <div class="fan-img-box">
+                            <img src="images/friend1.png" alt="Nur Amreena Rasyada Snapshot 1" />
+                        </div>
+                        <span class="fan-label">01 • Campus Twin Since Sem 1 <span class="em">🍓</span></span>
+                    </div>
+
+                    <div class="fan-polaroid fan-center">
+                        <div class="fan-img-box">
+                            <img src="images/friend2.png" alt="Nur Amreena Rasyada Snapshot 2" />
+                        </div>
+                        <span class="fan-label">02 • Lecture &amp; Assignment Duo <span class="em">📚</span></span>
+                    </div>
+
+                    <div class="fan-polaroid fan-right">
+                        <div class="fan-img-box">
+                            <img src="images/friend3.png" alt="Hanis and Amreena Snapshot 3" />
+                        </div>
+                        <span class="fan-label">03 • Anugerah Dekan Twins <span class="em">🎓</span></span>
+                    </div>
+                </div>
+
+                <!-- STORY EDITORIAL CARD + AESTHETIC PHONE FRAME VIDEO -->
+                <div class="bestie-story-phone-grid">
+                    <div class="bestie-story-paper hover-lift">
+                        <div class="narrative-tag"><span class="em">💌</span> TWO RESIDENTIAL BLOCKS, ONE HEARTBEAT</div>
+                        <h4>Inseparable From Semester 1 Right Up to Semester 4 <span class="em">🍵</span></h4>
+                        <p>
+                            Since the very first week of <strong>Semester 1 right up to Semester 4</strong>, Amreena and I have walked to every lecture side by side, studied together, and teamed up in the exact same assignment groups.
+                        </p>
+                        <p>
+                            The only thing separating us is our residential college block: Amreena stays at <strong>Kolej Murni 2</strong> while I stay at <strong>Kolej Murni 1</strong>. Funny enough, even our semester exam results come out almost identical, and we proudly celebrated <strong>Anugerah Dekan (Dean's List)</strong> together! <span class="em">😂</span><span class="em">♡</span>
+                        </p>
+
+                        <div class="bento-stat-tiles">
+                            <div class="b-tile">
+                                <span>ORIGIN</span>
+                                <strong>Pulau Pinang</strong>
+                            </div>
+                            <div class="b-tile rose-tile">
+                                <span>COLLEGES</span>
+                                <strong>Murni 2 &amp; 1</strong>
+                            </div>
+                            <div class="b-tile">
+                                <span>ACHIEVEMENT</span>
+                                <strong>Dean's List Duo</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AESTHETIC PHONE FRAME REEL (UNMUTED FOR AUTO BGM PAUSE/RESUME) -->
+                    <div class="phone-reel-wrapper hover-lift">
+                        <div class="aesthetic-phone-shell">
+                            <div class="phone-speaker-notch"></div>
+                            <div class="phone-screen-area">
+                                <video controls="controls" loop="loop" playsinline="playsinline" preload="metadata" class="phone-direct-video">
+                                    <source src="videos/mybestfriend.mp4" type="video/mp4" />
+                                </video>
+                            </div>
+                            <div class="phone-bottom-pill"></div>
+                        </div>
+                        <span class="phone-caption"><span class="em">🎬</span> Bestie Reel • Tap Play Above <span class="em">✨</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. INTERACTIVE 3D POSTCARD FLIP FOR 4 SQUADS              -->
+            <!-- ========================================================= -->
+            <div class="postcards-section">
+                <p class="section-label" style="margin-bottom: 2px;">INTERACTIVE CIRCLE POSTCARDS</p>
+                <h3>Hover Any Postcard to Flip &amp; Read Our Story <span class="em">💌</span><span class="em">🍓</span></h3>
+                <p class="section-sub">Four cherished groups that shaped my journey from secondary school to university.</p>
+
+                <div class="postcards-grid-4">
+                    <!-- POSTCARD 1 -->
+                    <div class="flip-postcard">
+                        <div class="flip-postcard-inner">
+                            <div class="postcard-front">
+                                <span class="pc-stamp"><span class="em">👑</span></span>
+                                <span class="pc-tag">CIRCLE 01</span>
+                                <h4>Campus Bestie</h4>
+                                <p>Nur Amreena Rasyada</p>
+                                <span class="pc-hint">Hover to flip ↻</span>
+                            </div>
+                            <div class="postcard-back">
+                                <h4>UiTM Kedah Twin <span class="em">🎓</span></h4>
+                                <p>
+                                    From Pulau Pinang to UiTM Kedah, Amreena is my everyday partner for lectures, library observations, and matching Dean's List results!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POSTCARD 2 -->
+                    <div class="flip-postcard rose-pc">
+                        <div class="flip-postcard-inner">
+                            <div class="postcard-front">
+                                <span class="pc-stamp"><span class="em">📸</span></span>
+                                <span class="pc-tag">CIRCLE 02</span>
+                                <h4>Photobooth Fab 4</h4>
+                                <p>Syahira, Fasha, Amreena &amp; Hanis</p>
+                                <span class="pc-hint">Hover to flip ↻</span>
+                            </div>
+                            <div class="postcard-back">
+                                <h4>Unscripted Crew <span class="em">✨</span></h4>
+                                <p>
+                                    Turning ordinary weekends at Amanjaya Mall and KPIX Selfie Studio into core memories packed with endless jokes and spontaneous poses.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POSTCARD 3 -->
+                    <div class="flip-postcard">
+                        <div class="flip-postcard-inner">
+                            <div class="postcard-front">
+                                <span class="pc-stamp"><span class="em">🍲</span></span>
+                                <span class="pc-tag">CIRCLE 03</span>
+                                <h4>Form 6 Warriors</h4>
+                                <p>Secondary School STPM Squad</p>
+                                <span class="pc-hint">Hover to flip ↻</span>
+                            </div>
+                            <div class="postcard-back">
+                                <h4>STPM &amp; Steamboat <span class="em">🔥</span></h4>
+                                <p>
+                                    Surviving the tough STPM era together built an unbreakable bond. Reuniting over a warm steamboat dinner always feels like home!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POSTCARD 4 -->
+                    <div class="flip-postcard rose-pc">
+                        <div class="flip-postcard-inner">
+                            <div class="postcard-front">
+                                <span class="pc-stamp"><span class="em">🎮</span></span>
+                                <span class="pc-tag">CIRCLE 04</span>
+                                <h4>MLBB Teammate</h4>
+                                <p>Land of Dawn Duo</p>
+                                <span class="pc-hint">Hover to flip ↻</span>
+                            </div>
+                            <div class="postcard-back">
+                                <h4>Gaming Buddy <span class="em">⚔️</span></h4>
+                                <p>
+                                    After long hours of Library Informatics coursework, teaming up in Mobile Legends brings nonstop laughter and stress relief!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. BALANCED 1+4 MEMORY SHOWCASE (AUTO FIT FRAMES)         -->
+            <!-- ========================================================= -->
+            <div class="balanced-memories-section">
+                <p class="section-label" style="margin-bottom: 2px;">VISUAL MEMORY GALLERY</p>
+                <h3>Five Cherished Snapshots With My Favourite People <span class="em">🎞️</span><span class="em">🍓</span></h3>
+                <p class="section-sub">Every frame fits naturally in its own frame, capturing laughter, fieldwork, and timeless bonds.</p>
+
+                <!-- FEATURED WIDE ROW: MEMORY 01 -->
+                <div class="featured-mem-banner hover-lift">
+                    <div class="feat-mem-photo">
+                        <span class="m-badge">01 • FEATURED OUTING</span>
+                        <img src="images/friends_mem1.png" alt="Eating and hanging out at Amanjaya Mall" />
+                    </div>
+                    <div class="feat-mem-text">
+                        <span class="zz-tag"><span class="em">🍔</span> WEEKEND ESCAPE</span>
+                        <h4>Food Hunting &amp; Chill Day at Amanjaya Mall <span class="em">🍓</span></h4>
+                        <p>
+                            Stepping away from campus routines to eat delicious food and wander around Amanjaya Mall together. Good food always tastes ten times better when shared with friends who make you laugh endlessly!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BALANCED 2x2 GRID: MEMORIES 02, 03, 04, 05 -->
+                <div class="balanced-grid-2x2">
+
+                    <!-- MEMORY 02 -->
+                    <div class="bal-card rose-bal hover-lift">
+                        <div class="bal-photo-wrap">
+                            <span class="m-badge rose">02 • LIBRARY FIELDWORK</span>
+                            <img src="images/friends_mem2.png" alt="Library observation for assignment" />
+                        </div>
+                        <div class="bal-body">
+                            <h4>Library Observation Mission for Assignment <span class="em">📚</span></h4>
+                            <p>
+                                As Diploma in Library Informatics students, visiting the library for our field observation assignment was both insightful and fun. Working side by side turns coursework deadlines into great teamwork.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 03 -->
+                    <div class="bal-card hover-lift">
+                        <div class="bal-photo-wrap">
+                            <span class="m-badge">03 • HIGH SCHOOL REUNION</span>
+                            <img src="images/friends_mem3.png" alt="Steamboat dinner with Form 6 secondary school friends" />
+                        </div>
+                        <div class="bal-body">
+                            <h4>Steamboat Feast With Form 6 School Besties <span class="em">🍲</span></h4>
+                            <p>
+                                Gathering around a bubbling steamboat pot with my Form 6 friends from secondary school. Even though we are pursuing different paths now, one dinner together brings back every funny memory.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 04 -->
+                    <div class="bal-card hover-lift">
+                        <div class="bal-photo-wrap">
+                            <span class="m-badge">04 • RESILIENCE CHAPTER</span>
+                            <img src="images/friends_mem4.png" alt="Fighting through the STPM era" />
+                        </div>
+                        <div class="bal-body">
+                            <h4>Fighting Side by Side Through the STPM Era <span class="em">💪</span></h4>
+                            <p>
+                                A throwback to our Form 6 STPM era: late study sessions, trial exams, and encouraging one another through every tough paper. That shared struggle taught us grit and built a lasting bond.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 05 -->
+                    <div class="bal-card rose-bal hover-lift">
+                        <div class="bal-photo-wrap">
+                            <span class="m-badge rose">05 • LAND OF DAWN</span>
+                            <img src="images/friends_mem5.png" alt="With Mobile Legends Teammate" />
+                        </div>
+                        <div class="bal-body">
+                            <h4>Victory &amp; Laughter With My Mobile Legends Teammate <span class="em">🎮</span></h4>
+                            <p>
+                                When the books are closed for the night, jumping into Mobile Legends with my trusted teammate is the ultimate stress reliever. From clutch comebacks to chaotic teamfights, every match is pure fun!
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. MINIMALIST NUMBERED FRIENDSHIP INDEX (CLEAN ROWS)      -->
+            <!-- ========================================================= -->
+            <div class="minimal-index-section">
+                <p class="section-label" style="margin-bottom: 2px;">FRIENDSHIP INDEX</p>
+                <h3>My Cherished Circles at a Glance <span class="em">📋</span><span class="em">🍵</span></h3>
+
+                <div class="index-rows-list">
+                    <div class="index-row hover-lift">
+                        <div class="idx-num">01</div>
+                        <div class="idx-circle">
+                            <strong>Campus Bestie</strong> <span class="em">👑</span>
+                            <span>Nur Amreena Rasyada Binti Abdullah</span>
+                        </div>
+                        <div class="idx-origin">Pulau Pinang • UiTM Kedah</div>
+                        <div class="idx-detail">Sem 1 to Sem 4 duo, Kolej Murni 1 &amp; 2, Dean's List &amp; matching GPAs</div>
+                    </div>
+
+                    <div class="index-row rose-row hover-lift">
+                        <div class="idx-num rose">02</div>
+                        <div class="idx-circle">
+                            <strong>Photobooth Fab 4</strong> <span class="em">📸</span>
+                            <span>Syahira, Fasha, Amreena &amp; Hanis</span>
+                        </div>
+                        <div class="idx-origin">UiTM Kedah • Sungai Petani</div>
+                        <div class="idx-detail">KPIX Selfie Studio strips, Amanjaya Mall outings &amp; library fieldwork</div>
+                    </div>
+
+                    <div class="index-row hover-lift">
+                        <div class="idx-num">03</div>
+                        <div class="idx-circle">
+                            <strong>Form 6 Warriors</strong> <span class="em">🎓</span>
+                            <span>Secondary School STPM Squad</span>
+                        </div>
+                        <div class="idx-origin">Kelantan • Secondary School</div>
+                        <div class="idx-detail">Fighting through STPM era &amp; warm steamboat reunion dinners</div>
+                    </div>
+
+                    <div class="index-row rose-row hover-lift">
+                        <div class="idx-num rose">04</div>
+                        <div class="idx-circle">
+                            <strong>Gaming Partner</strong> <span class="em">🎮</span>
+                            <span>Mobile Legends Teammate</span>
+                        </div>
+                        <div class="idx-origin">Land of Dawn (MLBB)</div>
+                        <div class="idx-detail">Late night ranked matches, teamwork &amp; stress relief laughter</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLOSING BANNER -->
+            <div class="frd-quote-banner hover-lift">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"Good friends make the hard days lighter, the Dean's List sweeter, the steamboat warmer, and every memory worth keeping forever."</p>
+                <span>Written with gratitude for Amreena, Syahira, Fasha, Form 6 Besties &amp; MLBB Teammate ♡</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="frd-chapter-nav">
+        <a href="family.html" target="_blank" class="back-home-pill">← Previous: My Family</a>
+        <a href="hobbies.html" target="_blank" class="main-button">Next: Hobbies &amp; Interests →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER / DISCLAIMER AREA                  -->
+    <!-- ========================================= -->
+    <div id="footer">
+        <h3>A Page of My Life <span class="em">🍵</span></h3>
+        <p>Every page holds a story, every memory has a meaning.</p>
+        
+        <div class="footer-nav-links">
+            <a href="index.html">Home</a> |
+            <a href="about.html" target="_blank">About Me</a> |
+            <a href="family.html" target="_blank">My Family</a> |
+            <a href="gallery.html" target="_blank">Gallery</a> |
+            <a href="dreams.html" target="_blank">Dreams</a>
+        </div>
+
+        <div class="footer-social-box">
+            <p class="follow-title">Follow me</p>
+            <div class="social-icons-row">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" />
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-disclaimer-box">
+            <p class="disc-heading">✦ Disclaimer &amp; Website Notice:</p>
+            <p class="disc-body">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p class="footer-copy">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p class="footer-tech">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

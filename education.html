@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Education | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Education (Scroll 02): Academic journey of Nurhanis Ainul Hanani from Sekolah Kebangsaan Sultan Ibrahim 1, Sekolah Menengah Kebangsaan Sultan Ibrahim 1 (Form 5 Prefect, SPM & Form 6), to UiTM Cawangan Kedah pursuing CDIM144 Diploma in Library Informatics." />
+    <meta name="keywords" content="Education, SK Sultan Ibrahim 1, SMK Sultan Ibrahim 1, Form 6, UiTM Kedah, CDIM144, Diploma in Library Informatics, IML254, IML208, Coding, Nurhanis Ainul Hanani" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/education.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        /* SMART AUTO-EXTENSION DETECTOR (.jpg -> .png -> .jpeg -> .webp) */
+        function smartEduImgFallback(imgElem, baseName) {
+            var tried = imgElem.getAttribute("data-tried") || "";
+            if (tried === "") {
+                imgElem.setAttribute("data-tried", "png");
+                imgElem.src = "images/" + baseName + ".png";
+            } else if (tried === "png") {
+                imgElem.setAttribute("data-tried", "jpeg");
+                imgElem.src = "images/" + baseName + ".jpeg";
+            } else if (tried === "jpeg") {
+                imgElem.setAttribute("data-tried", "webp");
+                imgElem.src = "images/" + baseName + ".webp";
+            } else {
+                imgElem.onerror = null;
+                imgElem.style.display = "none";
+                var fb = imgElem.parentNode.getElementsByClassName("crest-placeholder-box")[0];
+                if (fb) fb.style.display = "flex";
+            }
+        }
+
+        var semCourses = [
+            {
+                semTitle: "Part 01 • Foundation of Information & Management (7 Courses)",
+                status: "COMPLETED ✓",
+                progress: "100%",
+                courses: [
+                    { code: "CTU101", name: "Fundamentals of Islam", credit: "2.0", fav: false },
+                    { code: "HBU111", name: "National Kesatria I", credit: "1.0", fav: false },
+                    { code: "IMC111", name: "Introduction to Information Skills", credit: "3.0", fav: false },
+                    { code: "IMC112", name: "Introduction to Information Management", credit: "3.0", fav: false },
+                    { code: "IMC113", name: "Information & Communication Technology Application", credit: "3.0", fav: true },
+                    { code: "LCC111", name: "English for Communicative Competence I", credit: "3.0", fav: false },
+                    { code: "MGT162 / UED102", name: "Fundamentals of Management & Study Skills", credit: "3.0", fav: false }
+                ]
+            },
+            {
+                semTitle: "Part 02 • Data Organization & Library Systems (6 Courses)",
+                status: "COMPLETED ✓",
+                progress: "100%",
+                courses: [
+                    { code: "CTU152", name: "Values and Civilization (Group Presentation)", credit: "2.0", fav: false },
+                    { code: "HBU121", name: "National Kesatria II", credit: "1.0", fav: false },
+                    { code: "IMC151", name: "Organization and Access to Information", credit: "3.0", fav: false },
+                    { code: "IML152", name: "Introduction to Library Management", credit: "4.0", fav: false },
+                    { code: "IML153", name: "Fundamental of Data Management", credit: "4.0", fav: true },
+                    { code: "IML155 / LCC112", name: "Communication Skills & English Competence II", credit: "6.0", fav: false }
+                ]
+            },
+            {
+                semTitle: "Part 03 • Programming for Libraries & Digital Preservation (7 Courses)",
+                status: "COMPLETED ✓",
+                progress: "100%",
+                courses: [
+                    { code: "IML208", name: "Programming for Libraries (Favorite Coding Subject)", credit: "4.0", fav: true },
+                    { code: "IML206", name: "Digital Preservation in Library Environment", credit: "3.0", fav: false },
+                    { code: "IML207", name: "Information Security for Libraries", credit: "2.0", fav: false },
+                    { code: "IML209", name: "Descriptive Cataloging", credit: "3.0", fav: false },
+                    { code: "CTU264", name: "Islamic Information Management", credit: "2.0", fav: false },
+                    { code: "HBU131 / LCC113", name: "National Kesatria III & English Competence III", credit: "4.0", fav: false }
+                ]
+            },
+            {
+                semTitle: "Part 04 • Web Content Development & Metadata (Current Semester)",
+                status: "IN PROGRESS ✨",
+                progress: "80%",
+                courses: [
+                    { code: "IML254", name: "Introduction to Web Content Development (HTML/CSS Coding)", credit: "4.0", fav: true },
+                    { code: "IMC258", name: "Metadata Development in Information Environment", credit: "3.0", fav: false },
+                    { code: "IML255", name: "Subject Cataloging and Classification", credit: "3.0", fav: false },
+                    { code: "IML256", name: "Multimedia and Digital Publishing in Libraries", credit: "4.0", fav: true },
+                    { code: "IML257", name: "Libraries and Customers", credit: "3.0", fav: false }
+                ]
+            },
+            {
+                semTitle: "Part 05 • Final Semester & Library Fieldworks (Upcoming)",
+                status: "NEXT MILESTONE 🎯",
+                progress: "20%",
+                courses: [
+                    { code: "ENT300", name: "Fundamentals of Entrepreneurship", credit: "3.0", fav: false },
+                    { code: "IML301", name: "Library Outreach", credit: "4.0", fav: false },
+                    { code: "IML302", name: "Digital Reference and Information Analytics", credit: "3.0", fav: true },
+                    { code: "IML303", name: "Innovation in Libraries", credit: "3.0", fav: true },
+                    { code: "IML310", name: "Library Fieldworks (Industrial Practicum)", credit: "4.0", fav: false }
+                ]
+            }
+        ];
+
+        var codeDemos = [
+            {
+                title: "IML254 • Pastel Matcha Web Card",
+                lang: "HTML5 + CSS3",
+                snippet: "&lt;div class=&quot;matcha-card&quot;&gt;\n  &lt;h3&gt;Hello, I'm Nurhanis! 🍵&lt;/h3&gt;\n  &lt;p&gt;CDIM144 Web Developer @ UiTM Kedah&lt;/p&gt;\n  &lt;span class=&quot;badge&quot;&gt;Coding is My Passion 💻&lt;/span&gt;\n&lt;/div&gt;",
+                previewBg: "linear-gradient(135deg, #eef4e9 0%, #fef9c3 100%)",
+                previewBorder: "#5f7a55",
+                previewHeading: "Hello, I'm Nurhanis! 🍵",
+                previewSub: "CDIM144 Web Developer @ UiTM Kedah",
+                previewBadge: "Coding is My Passion 💻"
+            },
+            {
+                title: "IML208 • Library Book Catalog Logic",
+                lang: "Programming Logic",
+                snippet: "function findFavoriteBook(shelf) {\n  let topic = &quot;Library Informatics &amp; Web Dev&quot;;\n  return &quot;✨ Available at UiTM Digital Library!&quot;;\n}",
+                previewBg: "linear-gradient(135deg, #fcebef 0%, #fffef8 100%)",
+                previewBorder: "#c96a80",
+                previewHeading: "Smart Library Search System 📚",
+                previewSub: "Topic: Library Informatics & Web Dev",
+                previewBadge: "✨ Available at UiTM Digital Library!"
+            },
+            {
+                title: "IML256 • Digital Publishing Layout",
+                lang: "Interactive UI",
+                snippet: "&lt;section class=&quot;scrapbook-anim&quot;&gt;\n  &lt;h3&gt;A Page of My Life 🌸&lt;/h3&gt;\n  &lt;p&gt;8 Interactive Chapters Built From Scratch&lt;/p&gt;\n&lt;/section&gt;",
+                previewBg: "linear-gradient(135deg, #fef9c3 0%, #fcebef 100%)",
+                previewBorder: "#eab308",
+                previewHeading: "A Page of My Life 🌸",
+                previewSub: "8 Interactive Chapters Built From Scratch",
+                previewBadge: "100% Hand-Coded with Love ✨"
+            }
+        ];
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        function selectSemester(semIdx, pillElem) {
+            var data = semCourses[semIdx];
+            var pills = document.getElementsByClassName("sem-pill-btn");
+            for (var i = 0; i < pills.length; i++) {
+                pills[i].className = "sem-pill-btn";
+            }
+            if (pillElem) {
+                pillElem.className = "sem-pill-btn active-sem-pill";
+            }
+
+            document.getElementById("semHeadingText").innerHTML = data.semTitle;
+            document.getElementById("semStatusTag").innerHTML = data.status;
+
+            var bar = document.getElementById("semProgressFill");
+            if (bar) {
+                bar.style.width = data.progress;
+            }
+
+            var html = "";
+            for (var j = 0; j < data.courses.length; j++) {
+                var c = data.courses[j];
+                var favClass = c.fav ? " fav-coding-row" : "";
+                var badge = c.fav ? "<span class='fav-code-badge'>💻 Favorite Tech/Coding</span>" : "";
+                html += "<div class='course-item-strip" + favClass + "' style='animation-delay:" + (j * 0.06) + "s;'>" +
+                        "<div class='cis-left'><span class='cis-code'>" + c.code + "</span><strong>" + c.name + "</strong> " + badge + "</div>" +
+                        "<span class='cis-credit'>" + c.credit + " Credits</span>" +
+                        "</div>";
+            }
+            document.getElementById("semCourseListBox").innerHTML = html;
+        }
+
+        function switchCodeDemo(idx, btnElem) {
+            var d = codeDemos[idx];
+            var btns = document.getElementsByClassName("code-tab-btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].className = "code-tab-btn";
+            }
+            if (btnElem) {
+                btnElem.className = "code-tab-btn active-code-btn";
+            }
+
+            document.getElementById("codeLangLabel").innerHTML = d.lang + " • " + d.title;
+            document.getElementById("liveCodeText").innerHTML = d.snippet;
+
+            var box = document.getElementById("liveOutputCard");
+            box.style.background = d.previewBg;
+            box.style.borderColor = d.previewBorder;
+            document.getElementById("outTitle").innerHTML = d.previewHeading;
+            document.getElementById("outSub").innerHTML = d.previewSub;
+            document.getElementById("outBadge").innerHTML = d.previewBadge;
+        }
+
+        function openEduLightbox(cardElem) {
+            var img = cardElem.getElementsByTagName("img")[0];
+            var title = cardElem.getElementsByTagName("h4")[0].innerHTML;
+            var desc = cardElem.getElementsByTagName("p")[0].innerHTML;
+            if (!img || img.style.display === "none") return;
+
+            document.getElementById("lbEduImg").src = img.src;
+            document.getElementById("lbEduTitle").innerHTML = title;
+            document.getElementById("lbEduDesc").innerHTML = desc;
+            document.getElementById("eduLightboxModal").style.display = "flex";
+        }
+
+        function closeEduLightbox() {
+            document.getElementById("eduLightboxModal").style.display = "none";
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                selectSemester(3, document.getElementById("defaultPart04Btn"));
+            });
+        } else {
+            window.addEventListener("load", function() {
+                selectSemester(3, document.getElementById("defaultPart04Btn"));
+            });
+        }
+    </script>
+</head>
+
+<body class="edu-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_education.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • ACADEMIC CHRONICLE SCROLL 02</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a class="active" href="education.html">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN ACADEMIC PASSPORT CONTENT            -->
+    <!-- ========================================= -->
+    <div class="edu-outer-wrapper fade-in-section">
+
+        <!-- TOP ACADEMIC RIBBON TICKER -->
+        <div class="edu-ticker-bar">
+            <div class="edu-ticker-track">
+                <span><span class="em">🏫</span> SK SULTAN IBRAHIM 1 → SMK SULTAN IBRAHIM 1 (FORM 5 PREFECT, SPM &amp; FORM 6) → UITM CAWANGAN KEDAH (CDIM144 DIPLOMA IN LIBRARY INFORMATICS • PART 04) <span class="em">🎓</span> ✦ FAVORITE SUBJECTS: CODING &amp; WEB DEVELOPMENT (IML208 &amp; IML254) <span class="em">💻</span> ✦ <span class="em">🏫</span> SK SULTAN IBRAHIM 1 → SMK SULTAN IBRAHIM 1 (FORM 5 PREFECT, SPM &amp; FORM 6) → UITM CAWANGAN KEDAH (CDIM144 DIPLOMA IN LIBRARY INFORMATICS • PART 04) <span class="em">🎓</span> ✦ FAVORITE SUBJECTS: CODING &amp; WEB DEVELOPMENT (IML208 &amp; IML254) <span class="em">💻</span></span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <div class="edu-container">
+
+            <!-- ========================================================= -->
+            <!-- 1. HERO ACADEMIC PASSPORT BANNER                          -->
+            <!-- ========================================================= -->
+            <div class="edu-passport-hero">
+                <div class="eph-left">
+                    <span class="edu-scroll-badge"><span class="em">🎓</span> SCROLL 02 • ACADEMIC PASSPORT &amp; JOURNEY</span>
+                    <h2>From Pasir Mas Classrooms to Coding &amp; Library Informatics at UiTM Kedah <span class="em">📚</span><span class="em">💻</span></h2>
+                    <p>
+                        Every classroom I have stepped into has shaped my character and curiosity. Starting my foundation at <strong>Sekolah Kebangsaan Sultan Ibrahim 1</strong>, serving as a <strong>Form 5 School Prefect</strong> and completing <strong>SPM &amp; Form 6</strong> at <strong>Sekolah Menengah Kebangsaan Sultan Ibrahim 1</strong>, to currently thriving in <strong>Part 04 of CDIM144 – Diploma in Library Informatics</strong> at <strong>UiTM Cawangan Kedah</strong> — where <strong>coding and web development</strong> are my absolute favorite subjects!
+                    </p>
+                </div>
+
+                <!-- 3 CLEAN FLOATING CREST EMBLEMS -->
+                <div class="eph-crest-trio">
+                    <div class="crest-medallion">
+                        <div class="cm-circle">
+                            <img src="images/logo_sksi1.jpg" alt="SK Sultan Ibrahim 1 Crest" onerror="smartEduImgFallback(this, 'logo_sksi1');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">🏫</span><strong>SKSI 1</strong></div>
+                        </div>
+                        <span>01 • SKSI 1</span>
+                    </div>
+
+                    <div class="crest-medallion">
+                        <div class="cm-circle">
+                            <img src="images/logo_smksi1.jpg" alt="SMK Sultan Ibrahim 1 Crest" onerror="smartEduImgFallback(this, 'logo_smksi1');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">🎖️</span><strong>SMKSI 1</strong></div>
+                        </div>
+                        <span>02 • SMKSI 1</span>
+                    </div>
+
+                    <div class="crest-medallion active-medallion">
+                        <div class="cm-circle">
+                            <img src="images/logo_uitm.jpg" alt="UiTM Official Crest" onerror="smartEduImgFallback(this, 'logo_uitm');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">🏛️</span><strong>UiTM</strong></div>
+                        </div>
+                        <span>03 • UiTM KEDAH</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🏫</span> 𐐪♡𐑂 <span class="em">🎓</span> 𐐪♡𐑂 <span class="em">💻</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. VERTICAL ZIG-ZAG GLOWING ACADEMIC TIMELINE (BIG LOGOS) -->
+            <!-- ========================================================= -->
+            <div class="zigzag-timeline-section">
+                <div class="zts-header">
+                    <span class="zts-pill"><span class="em">✨</span> CHRONOLOGICAL ACADEMIC PATHWAY</span>
+                    <h3>My Three Chapters of Learning &amp; Growth <span class="em">🌸</span></h3>
+                </div>
+
+                <div class="zigzag-track-wrapper">
+                    <!-- CENTER VERTICAL GLOWING LINE -->
+                    <div class="zigzag-spine"></div>
+
+                    <!-- MILESTONE 01 (LEFT) -->
+                    <div class="zigzag-row left-item">
+                        <div class="zigzag-dot">01</div>
+                        <div class="zigzag-card">
+                            <div class="zc-top">
+                                <div class="zc-logo-clean">
+                                    <img src="images/logo_sksi1.jpg" alt="SK Sultan Ibrahim 1 Crest" onerror="smartEduImgFallback(this, 'logo_sksi1');" />
+                                    <div class="crest-placeholder-box" style="display: none;"><span class="em">🏫</span></div>
+                                </div>
+                                <div>
+                                    <span class="zc-stage">PRIMARY EDUCATION • PASIR MAS, KELANTAN</span>
+                                    <h4>Sekolah Kebangsaan Sultan Ibrahim 1 (SKSI 1)</h4>
+                                </div>
+                            </div>
+                            <p>
+                                Where my educational foundation began in Pasir Mas, Kelantan. At SK Sultan Ibrahim 1, I developed strong reading habits, discipline, and an early love for exploring books and knowledge that later inspired my diploma in Library Informatics.
+                            </p>
+                            <div class="zc-badges">
+                                <span>📚 Early Literacy</span>
+                                <span>🌱 Strong Discipline</span>
+                                <span>📍 Pasir Mas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MILESTONE 02 (RIGHT) -->
+                    <div class="zigzag-row right-item">
+                        <div class="zigzag-dot">02</div>
+                        <div class="zigzag-card pink-accent-card">
+                            <div class="zc-top">
+                                <div class="zc-logo-clean">
+                                    <img src="images/logo_smksi1.jpg" alt="SMK Sultan Ibrahim 1 Crest" onerror="smartEduImgFallback(this, 'logo_smksi1');" />
+                                    <div class="crest-placeholder-box" style="display: none;"><span class="em">🎖️</span></div>
+                                </div>
+                                <div>
+                                    <span class="zc-stage">SECONDARY &amp; FORM 6 • PASIR MAS, KELANTAN</span>
+                                    <h4>Sekolah Menengah Kebangsaan Sultan Ibrahim 1 (SMKSI 1)</h4>
+                                </div>
+                            </div>
+                            <p>
+                                Five memorable secondary years plus Form 6! I proudly served as a <strong>Form 5 School Prefect</strong>, completed my SPM examinations alongside supportive classmates, and continued into <strong>Form 6</strong> — building lifelong sisterhood and academic resilience.
+                            </p>
+                            <div class="zc-badges">
+                                <span>🎖️ Form 5 School Prefect</span>
+                                <span>📝 SPM &amp; Form 6</span>
+                                <span>👭 Lifelong Sisterhood</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MILESTONE 03 (LEFT • CURRENT) -->
+                    <div class="zigzag-row left-item">
+                        <div class="zigzag-dot gold-dot">03</div>
+                        <div class="zigzag-card gold-accent-card">
+                            <div class="zc-top">
+                                <div class="zc-logo-clean">
+                                    <img src="images/logo_uitm.jpg" alt="UiTM Official Crest" onerror="smartEduImgFallback(this, 'logo_uitm');" />
+                                    <div class="crest-placeholder-box" style="display: none;"><span class="em">🏛️</span></div>
+                                </div>
+                                <div>
+                                    <span class="zc-stage">CURRENT UNIVERSITY • PART 04 (2024 – PRESENT)</span>
+                                    <h4>Universiti Teknologi MARA (UiTM) Cawangan Kedah</h4>
+                                </div>
+                            </div>
+                            <p>
+                                Currently pursuing <strong>CDIM144 – Diploma in Library Informatics</strong> (Part 04) at UiTM Kedah! Coding and web development (<strong>IML208 Programming for Libraries</strong> &amp; <strong>IML254 Web Content Development</strong>) are my favorite subjects where logic meets creativity.
+                            </p>
+                            <div class="zc-badges">
+                                <span>🎓 CDIM144 • Part 04</span>
+                                <span>💻 Fav: Coding &amp; Web Dev</span>
+                                <span>🏛️ UiTM Kedah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. INTERACTIVE LIVE CODING STUDIO (FAVORITE SUBJECT)      -->
+            <!-- ========================================================= -->
+            <div class="coding-playground-box">
+                <div class="cpb-header">
+                    <span class="cpb-badge"><span class="em">💻</span> INTERACTIVE CODING STUDIO • MY FAVORITE SUBJECT</span>
+                    <h3>Live HTML/CSS &amp; Library Informatics Code Playground <span class="em">⚡</span><span class="em">✨</span></h3>
+                    <p>Click any module below to see how I turn code into interactive web experiences in <strong>IML208</strong> &amp; <strong>IML254</strong>!</p>
+                </div>
+
+                <div class="code-tabs-row">
+                    <button type="button" class="code-tab-btn active-code-btn" onclick="switchCodeDemo(0, this)">01. IML254 Web Card</button>
+                    <button type="button" class="code-tab-btn" onclick="switchCodeDemo(1, this)">02. IML208 Library Logic</button>
+                    <button type="button" class="code-tab-btn" onclick="switchCodeDemo(2, this)">03. IML256 Digital UI</button>
+                </div>
+
+                <div class="code-split-stage">
+                    <div class="code-editor-window">
+                        <div class="cew-topbar">
+                            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                            <small id="codeLangLabel">HTML5 + CSS3 • IML254 • Pastel Matcha Web Card</small>
+                        </div>
+                        <pre id="liveCodeText" class="cew-pre">&lt;div class="matcha-card"&gt;
+  &lt;h3&gt;Hello, I'm Nurhanis! 🍵&lt;/h3&gt;
+  &lt;p&gt;CDIM144 Web Developer @ UiTM Kedah&lt;/p&gt;
+  &lt;span class="badge"&gt;Coding is My Passion 💻&lt;/span&gt;
+&lt;/div&gt;</pre>
+                    </div>
+
+                    <div class="code-preview-window">
+                        <span class="cpw-label">LIVE BROWSER OUTPUT ✨</span>
+                        <div id="liveOutputCard" class="live-rendered-card">
+                            <h4 id="outTitle">Hello, I'm Nurhanis! 🍵</h4>
+                            <p id="outSub">CDIM144 Web Developer @ UiTM Kedah</p>
+                            <span id="outBadge" class="lrc-badge">Coding is My Passion 💻</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. FULL-ASPECT MASONRY SCRAPBOOK GALLERY (100% ENGLISH)   -->
+            <!-- ========================================================= -->
+            <div class="edu-memories-section">
+                <div class="ems-head">
+                    <span class="ems-pill"><span class="em">📸</span> FULL-FRAME MEMORY ARCHIVE • ZERO CROPPING • CLICK TO ZOOM</span>
+                    <h3>Cherished Moments: Form 5 Prefect, SPM, Form 6 &amp; UiTM <span class="em">🎞️</span><span class="em">✨</span></h3>
+                    <p>Every photo is displayed in its full natural proportion so not a single smile or detail is cut off!</p>
+                </div>
+
+                <!-- FEATURED VIDEO: FORM 5 CLASS PHOTOSHOOT -->
+                <div class="edu-video-spotlight">
+                    <div class="evs-video-wrap">
+                        <video controls="controls" preload="metadata" class="f5-shoot-video">
+                            <source src="videos/vid_f5_shoot.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="evs-caption">
+                        <span class="evs-tag"><span class="em">🎬</span> SMK SULTAN IBRAHIM 1 • FORM 5 ARCHIVE</span>
+                        <h4>Form 5 Official Class Photoshoot Video</h4>
+                        <p>
+                            A nostalgic 37-second memory captured right in front of our beloved SMK Sultan Ibrahim 1 building during our Form 5 class photoshoot session! Surrounded by teachers and classmates who made every school day unforgettable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TRUE MASONRY COLUMNS (100% ENGLISH CAPTIONS) -->
+                <div class="edu-masonry-columns">
+                    <!-- 1. FORM 5 PREFECT -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape pink-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_prefect_f5.jpg" alt="Form 5 School Prefect" onerror="smartEduImgFallback(this, 'edu_prefect_f5');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">🎖️</span><strong>Form 5 Prefect</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">FORM 5 • LEADERSHIP</span>
+                        <h4>Form 5 School Prefect</h4>
+                        <p>Proudly wearing the blue prefect uniform during Form 5 at SMK Sultan Ibrahim 1 — learning responsibility and leadership.</p>
+                    </div>
+
+                    <!-- 2. FORM 6 BESTIES -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape gold-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_f6_gegirl.jpg" alt="With My Form 6 Besties" onerror="smartEduImgFallback(this, 'edu_f6_gegirl');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">👭</span><strong>Form 6 Besties</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">FORM 6 • SISTERHOOD</span>
+                        <h4>With My Form 6 Besties</h4>
+                        <p>Matching crimson baju kurung and golden hijabs with my Form 6 best friends — my daily source of laughter and moral support.</p>
+                    </div>
+
+                    <!-- 3. POST-SPM BAHASA MELAYU EXAM -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape green-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_spm_bm.jpg" alt="After SPM Malay Language Paper" onerror="smartEduImgFallback(this, 'edu_spm_bm');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">✍️</span><strong>SPM Milestone</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">SPM EXAMINATION</span>
+                        <h4>After the SPM Malay Language Paper</h4>
+                        <p>Smiles of pure relief right after completing our SPM Malay Language examination paper alongside teachers and classmates!</p>
+                    </div>
+
+                    <!-- 4. SPM RESULTS DAY -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape pink-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_spm_result.jpg" alt="SPM Results Day with Classmates" onerror="smartEduImgFallback(this, 'edu_spm_result');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">📜</span><strong>SPM Results Day</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">SPM RESULTS DAY</span>
+                        <h4>Class Reunion on SPM Results Day</h4>
+                        <p>Reuniting with our entire class on SPM results day — celebrating our hard work and cheering for each other's achievements.</p>
+                    </div>
+
+                    <!-- 5. POST-FORM 6 EXAMINATION -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape gold-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_f6_exam.jpg" alt="After Form 6 Examination" onerror="smartEduImgFallback(this, 'edu_f6_exam');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">🏁</span><strong>Post Form 6 Exam</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">FORM 6 • EXAM COMPLETE</span>
+                        <h4>Right After Finishing Form 6 Exams</h4>
+                        <p>Standing together beside the examination hall notice board right after completing our final Form 6 exam papers!</p>
+                    </div>
+
+                    <!-- 6. FORM 6 OFFICIAL PORTRAIT -->
+                    <div class="masonry-polaroid-item" onclick="openEduLightbox(this)">
+                        <div class="epc-tape green-t"></div>
+                        <div class="mpi-full-img">
+                            <img src="images/edu_f6_shoot.jpg" alt="Form 6 Official Class Portrait" onerror="smartEduImgFallback(this, 'edu_f6_shoot');" />
+                            <div class="crest-placeholder-box" style="display: none;"><span class="em">📸</span><strong>Form 6 Portrait</strong></div>
+                            <span class="zoom-chip">🔍 Click to Zoom</span>
+                        </div>
+                        <span class="epc-date">FORM 6 • CLASS PORTRAIT</span>
+                        <h4>Official Form 6 Class Photoshoot</h4>
+                        <p>Formal class portrait in front of our school mural with our beloved Form 6 teacher and classmates.</p>
+                    </div>
+                </div>
+
+                <!-- 7. FEATURED UNIVERSITY PRESENTATION CARD (CTU152) -->
+                <div class="uitm-spotlight-card" onclick="openEduLightbox(this)">
+                    <div class="usc-photo">
+                        <img src="images/edu_uitm_ctu152.jpg" alt="UiTM Group Presentation CTU152" onerror="smartEduImgFallback(this, 'edu_uitm_ctu152');" />
+                        <div class="crest-placeholder-box" style="display: none;"><span class="em">🎤</span><strong>UiTM Group Presentation</strong></div>
+                    </div>
+                    <div class="usc-info">
+                        <span class="usc-pill"><span class="em">🏛️</span> UITM CAWANGAN KEDAH • UNIVERSITY LIFE</span>
+                        <h4>Group Presentation: Ethics of Social Media Usage Among University Students (CTU152)</h4>
+                        <p>
+                            Stepping into university life at <strong>UiTM Cawangan Kedah</strong>! Presenting our group assignment for <strong>CTU152 (Values and Civilization)</strong> alongside my teammates — sharpening teamwork, public speaking, and academic research skills under the <strong>CDIM144 Diploma in Library Informatics</strong> programme.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">💻</span> 𐐪♡𐑂 <span class="em">📊</span> 𐐪♡𐑂 <span class="em">🚀</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. INTERACTIVE CDIM144 COURSE OUTLINE & PROGRESS TRACKER  -->
+            <!-- ========================================================= -->
+            <div class="cdim-curriculum-section">
+                <div class="ccs-head">
+                    <span class="ccs-pill"><span class="em">💻</span> OFFICIAL UITM STUDY PLAN • CDIM144 DIPLOMA IN LIBRARY INFORMATICS</span>
+                    <h3>Interactive Course Outline &amp; Semester Progress Tracker <span class="em">🚀</span><span class="em">✨</span></h3>
+                    <p>Click any semester button (Part 01 to Part 05) to inspect my official UiTM subjects and favorite coding courses!</p>
+                </div>
+
+                <!-- SEMESTER SELECTOR BUTTONS -->
+                <div class="sem-selector-row">
+                    <button type="button" class="sem-pill-btn" onclick="selectSemester(0, this)">Part 01 (Completed)</button>
+                    <button type="button" class="sem-pill-btn" onclick="selectSemester(1, this)">Part 02 (Completed)</button>
+                    <button type="button" class="sem-pill-btn" onclick="selectSemester(2, this)">Part 03 (Coding IML208)</button>
+                    <button type="button" id="defaultPart04Btn" class="sem-pill-btn active-sem-pill" onclick="selectSemester(3, this)">Part 04 (Current • Web Dev)</button>
+                    <button type="button" class="sem-pill-btn" onclick="selectSemester(4, this)">Part 05 (Final Sem)</button>
+                </div>
+
+                <!-- ANIMATED PROGRESS BAR -->
+                <div class="sem-progress-wrap">
+                    <div id="semProgressFill" class="sem-progress-fill" style="width: 80%;"></div>
+                </div>
+
+                <!-- COURSE LIST DISPLAY PANEL -->
+                <div class="sem-panel-box">
+                    <div class="spb-header">
+                        <h4 id="semHeadingText">Part 04 • Web Content Development &amp; Metadata (Current Semester)</h4>
+                        <span id="semStatusTag" class="spb-status">IN PROGRESS ✨</span>
+                    </div>
+                    <div id="semCourseListBox" class="sem-courses-list"></div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 6. ACADEMIC SUMMARY TABLE                                 -->
+            <!-- ========================================================= -->
+            <div class="edu-summary-table-box">
+                <h3><span class="em">📋</span> Complete Education Milestones Summary</h3>
+                <table class="edu-timeline-table" summary="Complete Education Milestones of Nurhanis Ainul Hanani">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Institution</th>
+                            <th>Location</th>
+                            <th>Highlights &amp; Roles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary School</strong></td>
+                            <td>Sekolah Kebangsaan Sultan Ibrahim 1</td>
+                            <td>Pasir Mas, Kelantan</td>
+                            <td>Early literacy, academic discipline, and foundational learning.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Secondary School</strong></td>
+                            <td>Sekolah Menengah Kebangsaan Sultan Ibrahim 1</td>
+                            <td>Pasir Mas, Kelantan</td>
+                            <td>Form 5 School Prefect &amp; SPM Graduate.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pre-University</strong></td>
+                            <td>Sekolah Menengah Kebangsaan Sultan Ibrahim 1 (Form 6)</td>
+                            <td>Pasir Mas, Kelantan</td>
+                            <td>Form 6 studies, strong sisterhood friendships, and exam resilience.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diploma (Current)</strong></td>
+                            <td>Universiti Teknologi MARA (UiTM) Cawangan Kedah</td>
+                            <td>Merbok, Kedah</td>
+                            <td>CDIM144 Diploma in Library Informatics (Part 04) • Coding &amp; Web Dev Enthusiast.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CLOSING QUOTE BANNER -->
+            <div class="edu-closing-quote">
+                <p>"Education is not merely the learning of facts, but the training of the mind to code, create, and serve with purpose."</p>
+                <span>Scroll 02 Complete • Next Chapter: My Family →</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FULL-SCREEN SCRAPBOOK LIGHTBOX MODAL -->
+    <div id="eduLightboxModal" class="edu-lightbox-modal" onclick="closeEduLightbox()">
+        <div class="edu-lightbox-card" onclick="event.stopPropagation()">
+            <button type="button" class="edu-lb-close" onclick="closeEduLightbox()">✕ Close</button>
+            <img id="lbEduImg" src="" alt="Enlarged Academic Memory" />
+            <h4 id="lbEduTitle">Memory Title</h4>
+            <p id="lbEduDesc">Memory Description</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="edu-chapter-nav">
+        <a href="about.html" target="_blank" class="back-home-pill">← Previous: About Me</a>
+        <a href="family.html" target="_blank" class="main-button">Next Chapter: My Family →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- STANDARDIZED FOOTER / DISCLAIMER AREA     -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

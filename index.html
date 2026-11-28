@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Home | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="Welcome to A Page of My Life: a strawberry matcha lemonade digital scrapbook and personal portfolio." />
+    <meta name="keywords" content="personal website, scrapbook, strawberry matcha lemonade, pastel aesthetic, digital diary, portfolio" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+
+        .single-keepsake-frame {
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 14px !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .single-keepsake-frame .banner-slide a {
+            text-decoration: none !important;
+            border: none !important;
+            display: block;
+        }
+
+        .single-keepsake-frame .banner-slide img {
+            width: 260px !important;
+            height: 300px !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+            border-radius: 10px !important;
+            display: block !important;
+            margin: 0 auto 10px auto !important;
+        }
+
+        /* Melodic Pavilion Playlist Styles */
+        .playlist-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .playlist-track-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fffef8;
+            border: 1.5px dashed #b5c9ab;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.2s ease;
+        }
+
+        .playlist-track-item:hover {
+            border-color: #d98fa5;
+            background-color: #fcebef;
+        }
+
+        .track-meta strong {
+            display: block;
+            color: #463a2b;
+            font-size: 14.5px;
+        }
+
+        .track-meta span {
+            color: #5f7a55;
+            font-size: 12.5px;
+        }
+
+        .track-play-btn {
+            background-color: #eef4e9;
+            color: #2f4229;
+            border: 1.5px solid #93b086;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .track-play-btn.active-track {
+            background-color: #fcebef;
+            color: #a84a64;
+            border-color: #d98fa5;
+        }
+    </style>
+    <script type="text/javascript">
+        /* =========================================
+1. LIVE VISITOR GUESTBOOK SCRIPT
+           ========================================= */
+        function submitGuestbook() {
+            var visitorName = document.getElementById("visitorName").value;
+            var visitorMsg = document.getElementById("visitorMsg").value;
+            if (visitorName === "" || visitorMsg === "") {
+                alert("Please fill in both your name and a short message before pinning your note.");
+                return false;
+            }
+            var board = document.getElementById("liveGuestbookBoard");
+            var newNote = document.createElement("div");
+            newNote.className = "pinned-visitor-note";
+            newNote.innerHTML = "<strong>📌 " + visitorName + "</strong><p>\"" + visitorMsg + "\"</p>";
+            board.appendChild(newNote);
+
+            document.getElementById("visitorName").value = "";
+            document.getElementById("visitorMsg").value = "";
+            return false;
+        }
+
+        /* =========================================
+2. KEEPSAKE FRAME PHOTO SLIDER SCRIPT
+           ========================================= */
+        var currentSlideIndex = 0;
+        var slideTimer;
+
+        function showBannerSlide(index) {
+            var slides = document.getElementsByClassName("banner-slide");
+            if (slides.length === 0) return;
+
+            if (index >= slides.length) { currentSlideIndex = 0; }
+            else if (index < 0) { currentSlideIndex = slides.length - 1; }
+            else { currentSlideIndex = index; }
+
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            slides[currentSlideIndex].style.display = "block";
+        }
+
+        function moveSlide(step) {
+            clearInterval(slideTimer);
+            showBannerSlide(currentSlideIndex + step);
+            startAutoSlider();
+        }
+
+        function startAutoSlider() {
+            slideTimer = setInterval(function() {
+                showBannerSlide(currentSlideIndex + 1);
+            }, 3500);
+        }
+
+        /* =========================================
+3. BGM PLAYER + AUTO START + AUTO LOOP + CROSS-TAB SYNC
+           ========================================= */
+        var currentAudioSrc = "audio/bgm.mp3";
+        var bgmPlayer = new Audio(currentAudioSrc);
+        bgmPlayer.loop = true;
+        var isBgmPlaying = false;
+        var userManuallyPaused = false;
+        var pausedByVideo = false;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        bgmPlayer.addEventListener("ended", function() {
+            bgmPlayer.currentTime = 0;
+            bgmPlayer.play();
+        });
+
+        function broadcastBgmState() {
+            if (audioChannel) {
+                audioChannel.postMessage(isBgmPlaying ? "bgm_state_playing" : "bgm_state_paused");
+            }
+        }
+
+        function updateBgmButton(playing) {
+            var btn = document.getElementById("bgmToggleBtn");
+            if (!btn) return;
+            if (playing) {
+                btn.innerHTML = "⏸ BGM: Pause";
+                btn.className = "bgm-ctrl-btn bgm-playing";
+            } else {
+                btn.innerHTML = "🎵 BGM: Play";
+                btn.className = "bgm-ctrl-btn";
+            }
+            broadcastBgmState();
+        }
+
+        function startBgmAuto() {
+            if (userManuallyPaused || pausedByVideo) return;
+            var playPromise = bgmPlayer.play();
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    isBgmPlaying = true;
+                    updateBgmButton(true);
+                }).catch(function() {
+                    isBgmPlaying = false;
+                    updateBgmButton(false);
+                });
+            }
+        }
+
+        function toggleBgm() {
+            if (!isBgmPlaying) {
+                userManuallyPaused = false;
+                pausedByVideo = false;
+                bgmPlayer.play();
+                isBgmPlaying = true;
+                updateBgmButton(true);
+            } else {
+                userManuallyPaused = true;
+                bgmPlayer.pause();
+                isBgmPlaying = false;
+                updateBgmButton(false);
+            }
+        }
+
+        /* Tukar lagu dari Melodic Pavilion Playlist */
+        function playPlaylistSong(srcPath, trackTitle, btnEl) {
+            var allBtns = document.getElementsByClassName("track-play-btn");
+            for (var i = 0; i < allBtns.length; i++) {
+                allBtns[i].innerHTML = "▶ Play";
+                allBtns[i].className = "track-play-btn";
+            }
+
+            if (currentAudioSrc === srcPath && isBgmPlaying) {
+                bgmPlayer.pause();
+                isBgmPlaying = false;
+                userManuallyPaused = true;
+                updateBgmButton(false);
+                return;
+            }
+
+            currentAudioSrc = srcPath;
+            bgmPlayer.pause();
+            bgmPlayer.src = srcPath;
+            bgmPlayer.loop = true;
+            bgmPlayer.currentTime = 0;
+            userManuallyPaused = false;
+            pausedByVideo = false;
+
+            bgmPlayer.play().then(function() {
+                isBgmPlaying = true;
+                updateBgmButton(true);
+                if (btnEl) {
+                    btnEl.innerHTML = "⏸ Playing";
+                    btnEl.className = "track-play-btn active-track";
+                }
+                var nowLabel = document.getElementById("nowPlayingLabel");
+                if (nowLabel) {
+                    nowLabel.innerHTML = "Now Playing: <strong>" + trackTitle + "</strong>";
+                }
+            });
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                if (e.data === "video_started") {
+                    if (isBgmPlaying) {
+                        pausedByVideo = true;
+                        bgmPlayer.pause();
+                        isBgmPlaying = false;
+                        updateBgmButton(false);
+                    }
+                } else if (e.data === "video_stopped") {
+                    if (pausedByVideo && !userManuallyPaused) {
+                        pausedByVideo = false;
+                        startBgmAuto();
+                    }
+                } else if (e.data === "toggle_bgm") {
+                    toggleBgm();
+                } else if (e.data === "ask_bgm_state") {
+                    broadcastBgmState();
+                }
+            };
+        }
+
+        function unlockOnFirstAction() {
+            if (!isBgmPlaying && !userManuallyPaused && !pausedByVideo) {
+                startBgmAuto();
+            }
+        }
+
+        document.addEventListener("click", unlockOnFirstAction);
+        document.addEventListener("scroll", unlockOnFirstAction);
+        document.addEventListener("keydown", unlockOnFirstAction);
+        document.addEventListener("touchstart", unlockOnFirstAction);
+
+        window.onload = function() {
+            showBannerSlide(0);
+            startAutoSlider();
+            startBgmAuto();
+        };
+    </script>
+</head>
+
+<body class="home-page-bg">
+
+    <!-- ===================================================== -->
+    <!-- PEACH BLOSSOM, JADE LEAF & LANTERN SHOWER (20s)       -->
+    <!-- ===================================================== -->
+    <div class="strawberry-shower-layer">
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🏮</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍋</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🏮</span>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL-SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_home.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • DIGITAL SCRAPBOOK</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LIVE INTERACTIVE COLOR PALETTE RADIO CONTROLLERS (NO JS!) -->
+    <!-- ========================================================= -->
+    <input type="radio" name="site_palette" id="pal_default" checked="checked" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_lemon" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_matcha" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_strawberry" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_fizz" class="pal-radio" />
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="home-scrapbook-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING PETALS, JADE LEAVES & STARLIGHT -->
+        <div class="home-petals-layer">
+            <span class="hp-petal hp1 em">🌸</span>
+            <span class="hp-petal hp2 em">🍃</span>
+            <span class="hp-petal hp3 em">✨</span>
+            <span class="hp-petal hp4 em">🏮</span>
+            <span class="hp-petal hp5 em">🌸</span>
+            <span class="hp-petal hp6 em">🍃</span>
+        </div>
+
+        <div class="home-lace-top"></div>
+        <div class="home-lace-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="coquette-ticker-bar">
+            <div class="ticker-track">
+                <span><span class="em">🌸</span> WELCOME TO A PAGE OF MY LIFE ✦ STRAWBERRY MATCHA LEMONADE DIGITAL CHRONICLE <span class="em">🍓</span> ✦ 8 CELESTIAL SCROLLS OF MEMORIES &amp; DREAMS <span class="em">🍃</span> ✦ CLICK ANY COLOR SWATCH TO CHANGE PAGE AURA ♡ <span class="em">🌸</span> WELCOME TO A PAGE OF MY LIFE ✦ STRAWBERRY MATCHA LEMONADE DIGITAL CHRONICLE <span class="em">🍓</span> ✦ 8 CELESTIAL SCROLLS OF MEMORIES &amp; DREAMS <span class="em">🍃</span> ✦ CLICK ANY COLOR SWATCH TO CHANGE PAGE AURA ♡</span>
+            </div>
+        </div>
+
+        <!-- SOFT MATCHA CREAM DRIP TOP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Soft Matcha Cream Drip Border" />
+        </div>
+
+        <!-- OUTER CORNER STICKERS (WITH FLOATING ANIMATION) -->
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup Sticker" class="stk-home-cup float-gentle" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Truck Sticker" class="stk-home-truck float-gentle-slow" />
+
+        <div class="home-inner-container">
+
+            <!-- ========================================================= -->
+            <!-- TOP MINI LIVE THEME & BGM CONTROL BAR                     -->
+            <!-- ========================================================= -->
+            <div class="live-theme-bar">
+                <button type="button" id="bgmToggleBtn" class="bgm-ctrl-btn" onclick="toggleBgm()" title="Play or Pause Background Sound">🎵 BGM: Play</button>
+
+                <span class="ltb-title"><span class="em">🎨</span> Celestial Realm Palette:</span>
+                <div class="ltb-swatches">
+                    <label for="pal_default" class="ltb-btn" title="Moonlight Vanilla Cream (Default)">
+                        <span class="ltb-dot" style="background-color: #fffef8;"></span> Moonlight Cream
+                    </label>
+                    <label for="pal_lemon" class="ltb-btn" title="Golden Citrine Cloud">
+                        <span class="ltb-dot" style="background-color: #fef8df;"></span> Citrine Cloud
+                    </label>
+                    <label for="pal_matcha" class="ltb-btn" title="Misty Jade Bamboo">
+                        <span class="ltb-dot" style="background-color: #e6efe0;"></span> Jade Bamboo
+                    </label>
+                    <label for="pal_strawberry" class="ltb-btn" title="Peach Blossom Mist">
+                        <span class="ltb-dot" style="background-color: #fcebef;"></span> Peach Blossom
+                    </label>
+                    <label for="pal_fizz" class="ltb-btn" title="Rosy Lotus Glow">
+                        <span class="ltb-dot" style="background-color: #fae1e8;"></span> Lotus Glow
+                    </label>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 1. HERO SECTION (2-COLUMN WELCOME LOBBY)  -->
+            <!-- ========================================= -->
+            <div class="hero-grid-layout">
+                
+                <!-- LEFT: Enlarged Polaroid and Edition Tag -->
+                <div class="hero-left-col">
+                    <div class="polaroid-single">
+                        <div class="photo-corner top-left"></div>
+                        <div class="photo-corner top-right"></div>
+                        <div class="home-paperclip"></div>
+                        <img src="images/strawberry_slice.png" alt="Strawberry Slice Sticker" class="stk-polaroid-berry wiggle-gentle" />
+                        <a href="about.html" target="_blank" title="Click image to open About Me">
+                            <img src="images/myphoto.png" alt="Cover Photo Thumbnail" class="polaroid-main-photo" />
+                        </a>
+                        <p>Cover Scroll • 2026 Edition <span class="em">🌸</span></p>
+                    </div>
+
+                    <div class="mini-id-badge">
+                        <span class="badge-dot pulse-dot"></span>
+                        <span><strong>Digital Scrapbook • Strawberry Matcha</strong> <span class="em">🍃</span></span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Welcome Note and Curator Purpose -->
+                <div class="hero-right-col">
+                    <div class="home-notebook-card">
+                        <div class="card-top-ribbon shimmer-home">✿ WELCOME TO MY DIGITAL CHRONICLE ✿</div>
+                        <p class="welcome">A DREAMY PEACH BLOSSOM &amp; JADE COLLECTION OF MEMORIES</p>
+                        <h2>Hello, lovely visitor! <span class="sparkle-icon em">🌸</span></h2>
+                        <p>
+                            Thank you for stepping into <strong>A Page of My Life</strong>. I designed this personal sanctuary like an 
+                            ethereal strawberry matcha lemonade scroll, blending golden citrine light, tranquil jade bamboo green, 
+                            and soft peach blossom pink where stories, photographs, and dreams are treasured with care.
+                        </p>
+                        <p>
+                            Whether you are here to explore my creative portfolio or wander gently through the chapters of my journey, 
+                            I hope every page leaves you with a peaceful, warm smile.
+                        </p>
+                        
+                        <div class="hero-action-row">
+                            <a class="main-button" href="about.html" target="_blank">Open Scroll 01 →</a>
+                            <a class="secondary-button" href="gallery.html" target="_blank">View Memory Gallery <span class="em">📸</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Curator Note and Seal -->
+                    <div class="scrapbook-extras-wrapper">
+                        <div class="sticky-quote-box">
+                            <span class="home-pin-dot"></span>
+                            <h4><span class="em">🖋️</span> Chronicle Note</h4>
+                            <p>"Think of this website as an unfolded celestial scroll, where each tab in the navigation bar above reveals a new chapter of my life." <span class="em">✨</span></p>
+                        </div>
+
+                        <div class="vintage-stamp-box">
+                            <div class="xianxia-seal spin-slow-hover" title="Pastel Scrapbook Seal">
+                                <span>LIFE</span>
+                                <span>2026</span>
+                            </div>
+                            <span style="font-size: 12px; color: #5f7a55; margin-top: 6px; font-weight: bold;">2026 Seal ♡</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 2. WEBSITE OVERVIEW (4 ARCHIVE CARDS)     -->
+            <!-- ========================================= -->
+            <div class="snapshot-grid">
+                <div class="snapshot-card">
+                    <span class="snap-emoji bounce-hover em">📜</span>
+                    <strong>8 Scrolls</strong>
+                    <span>Complete Life Chronicle</span>
+                </div>
+                <div class="snapshot-card">
+                    <span class="snap-emoji bounce-hover em">🎞️</span>
+                    <strong>Photo &amp; Video</strong>
+                    <span>Animated Keepsakes</span>
+                </div>
+                <div class="snapshot-card">
+                    <span class="snap-emoji bounce-hover em">🌸</span>
+                    <strong>Pastel Aesthetic</strong>
+                    <span>Peach, Jade &amp; Citrine</span>
+                </div>
+                <div class="snapshot-card">
+                    <span class="snap-emoji bounce-hover em">🎶</span>
+                    <strong>Melodic Pavilion</strong>
+                    <span>BGM &amp; Song List</span>
+                </div>
+            </div>
+
+            <!-- Vintage Divider -->
+            <div class="scrapbook-divider">
+                <span><span class="em">🌸</span> 𐐪♡𐑂 <span class="em">🍃</span> 𐐪♡𐑂 <span class="em">✨</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. ABOUT THIS WEBSITE (KEEPSAKE PHOTO SLIDER)             -->
+            <!-- ========================================================= -->
+            <div id="introduction" class="home-layered-card">
+                <img src="images/matcha_splash.png" alt="Soft Matcha Splash" class="stk-intro-splash float-gentle-slow" />
+                <p class="section-label">ABOUT THIS SANCTUARY</p>
+                <h2>Why I Created This Website <span class="sparkle-icon em">🌸</span></h2>
+
+                <div class="single-intro-layout">
+                    <!-- Framed Photo Slider -->
+                    <div class="photo-styler-box">
+                        <div class="single-keepsake-frame">
+                            <div class="sk-tape"></div>
+
+                            <div class="banner-slide">
+                                <a href="gallery.html" target="_blank" title="Click photo to view My Gallery">
+                                    <img src="images/keepsake1.jpg" alt="Keepsake Photo 1" />
+                                </a>
+                            </div>
+                            <div class="banner-slide" style="display: none;">
+                                <a href="gallery.html" target="_blank" title="Click photo to view My Gallery">
+                                    <img src="images/myphoto1.png" alt="Keepsake Photo 2" />
+                                </a>
+                            </div>
+
+                            <div class="mini-slider-nav">
+                                <button type="button" class="mini-slide-btn" onclick="moveSlide(-1)" title="Previous Photo">&#10094;</button>
+                                <span class="sk-caption">Keepsake Frame 2026 <span class="em">🌸</span></span>
+                                <button type="button" class="mini-slide-btn" onclick="moveSlide(1)" title="Next Photo">&#10095;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="single-intro-story">
+                        <p>
+                            In a fast moving digital world, social media feeds often feel rushed and fleeting. I wanted a <strong>dedicated, 
+                            timeless sanctuary</strong> where I could preserve the moments that truly matter, from my academic milestones and beloved 
+                            family roots to my favourite pastimes, hometown heritage, and future aspirations.
+                        </p>
+                        <p style="margin-bottom: 14px;">
+                            Every photograph, pastel shade, and melody on this site is arranged like an enchanted keepsake scroll. 
+                            Use the arrows on the frame on the left to flip through my photos, or hover over the 3D scroll cards below! <span class="em">🍓</span>
+                        </p>
+                        <div class="mini-cafe-stamp shimmer-home">
+                            <span><span class="em">✨</span> CRAFTED WITH GOLDEN SUNLIGHT, JADE &amp; PEACH BLOSSOMS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vintage Divider -->
+            <div class="scrapbook-divider">
+                <span><span class="em">🍓</span> 𐐪♡𐑂 <span class="em">🍋</span> 𐐪♡𐑂 <span class="em">🍃</span></span>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. 3D FLIP CHAPTER CARDS (8 CELESTIAL SCROLLS)            -->
+            <!-- ========================================================= -->
+            <div class="chapter-links-section">
+                <img src="images/matcha_word.png" alt="Matcha Word Sticker" class="stk-toc-matcha wiggle-gentle" />
+                <p class="section-label">3D INTERACTIVE SCROLL ARCHIVE</p>
+                <h2 style="font-size: 26px; color: #463a2b; margin-top: 0; margin-bottom: 4px;">Hover Any Scroll to Flip &amp; Click to Open <span class="em">🌸</span></h2>
+                <p style="font-size: 15.5px; color: #5f7a55; margin-top: 0;">Each scroll rotates 180° in 3D to reveal a glimpse of the chapter inside!</p>
+                
+                <div class="chapter-grid-8">
+                    <!-- CARD 01 (BERRY) -->
+                    <a href="about.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi"></div>
+                                <span class="chapter-num">SCROLL 01</span>
+                                <span class="icon em">🌸</span>
+                                <h4>About Me</h4>
+                                <p>Personal profile, timeline &amp; life motto.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back berry-chap">
+                                <span class="back-tag">Scroll 01 • Profile</span>
+                                <h4>Meet Hanis <span class="em">🌷</span></h4>
+                                <p>INTP dreamer, punctual Library Informatics student &amp; aesthetic drink lover.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 02 (MATCHA) -->
+                    <a href="education.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi washi-matcha"></div>
+                                <span class="chapter-num">SCROLL 02</span>
+                                <span class="icon em">📜</span>
+                                <h4>My Education</h4>
+                                <p>School years &amp; academic milestones.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back matcha-chap">
+                                <span class="back-tag">Scroll 02 • Studies</span>
+                                <h4>Academic Path <span class="em">📚</span></h4>
+                                <p>From primary school roots to Diploma in Library Informatics at UiTM Kedah.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 03 (LEMON) -->
+                    <a href="family.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi washi-lemon"></div>
+                                <span class="chapter-num">SCROLL 03</span>
+                                <span class="icon em">🏮</span>
+                                <h4>My Family</h4>
+                                <p>The dearest people who raised &amp; guided me.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back lemon-chap">
+                                <span class="back-tag">Scroll 03 • Kinship</span>
+                                <h4>Circle of Love <span class="em">🤍</span></h4>
+                                <p>Tribute to Ayah, our superwoman Mama, Abang Amin &amp; Adik Azim.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 04 (MATCHA) -->
+                    <a href="friends.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi washi-matcha"></div>
+                                <span class="chapter-num">SCROLL 04</span>
+                                <span class="icon em">🍃</span>
+                                <h4>My Friends</h4>
+                                <p>Cherished friendships &amp; shared laughter.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back matcha-chap">
+                                <span class="back-tag">Scroll 04 • Companions</span>
+                                <h4>Kindred Souls <span class="em">✨</span></h4>
+                                <p>Stories of loyalty, late night study sessions &amp; campus memories.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 05 (LEMON) -->
+                    <a href="hobbies.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi washi-lemon"></div>
+                                <span class="chapter-num">SCROLL 05</span>
+                                <span class="icon em">🎨</span>
+                                <h4>Hobbies &amp; Interests</h4>
+                                <p>Creative pastimes &amp; peaceful routines.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back lemon-chap">
+                                <span class="back-tag">Scroll 05 • Pastimes</span>
+                                <h4>Cozy Pastimes <span class="em">🍋</span></h4>
+                                <p>Creative journaling, aesthetic curation, music &amp; relaxing weekends.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 06 (BERRY) -->
+                    <a href="gallery.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi"></div>
+                                <span class="chapter-num">SCROLL 06</span>
+                                <span class="icon em">📸</span>
+                                <h4>My Gallery</h4>
+                                <p>Curated album of special snapshots.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back berry-chap">
+                                <span class="back-tag">Scroll 06 • Snapshots</span>
+                                <h4>Visual Keepsakes <span class="em">🎞️</span></h4>
+                                <p>Captured frames of family celebrations, campus life &amp; sunny days.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 07 (MATCHA) -->
+                    <a href="hometown.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi washi-matcha"></div>
+                                <span class="chapter-num">SCROLL 07</span>
+                                <span class="icon em">🏞️</span>
+                                <h4>My Hometown</h4>
+                                <p>Culture, local delicacies &amp; beauty of home.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back matcha-chap">
+                                <span class="back-tag">Scroll 07 • Heritage</span>
+                                <h4>Kelantan Pride <span class="em">🌴</span></h4>
+                                <p>The charm of Pasir Mas, traditional dishes &amp; cultural heritage.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- CARD 08 (BERRY) -->
+                    <a href="dreams.html" target="_blank" class="flip-chap-card">
+                        <div class="flip-chap-inner">
+                            <div class="flip-chap-front">
+                                <div class="card-washi"></div>
+                                <span class="chapter-num">SCROLL 08</span>
+                                <span class="icon em">✨</span>
+                                <h4>Dreams &amp; Goals</h4>
+                                <p>Future career plans &amp; travel wishlist.</p>
+                                <span class="flip-cue">Hover to unroll ↻</span>
+                            </div>
+                            <div class="flip-chap-back berry-chap">
+                                <span class="back-tag">Scroll 08 • Aspirations</span>
+                                <h4>Future Horizons <span class="em">🌟</span></h4>
+                                <p>Academic ambitions, making Mama proud &amp; dream destinations.</p>
+                                <span class="open-chap-pill">Unroll Scroll →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 5. XHTML COMPLEX TABLE (WEBSITE SCHEDULE) -->
+            <!-- ========================================= -->
+            <div class="table-section-card home-layered-card">
+                <p class="section-label">CHRONICLE STRUCTURE &amp; GUIDE</p>
+                <h3>Scrapbook Index &amp; Reading Guide <span class="em">📖</span></h3>
+                <table class="coquette-table" cellpadding="10" cellspacing="0">
+                    <tr>
+                        <th colspan="4"><span class="em">🌸</span> A Page of My Life • Complete Scroll Directory <span class="em">🍃</span> <span class="em">🍓</span></th>
+                    </tr>
+                    <tr>
+                        <th>Realm Section</th>
+                        <th>Scroll</th>
+                        <th>Page Title</th>
+                        <th>Main Highlights</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="3" class="table-group-cell"><strong>Part I:<br />Roots &amp; Identity</strong></td>
+                        <td>Scroll 01</td>
+                        <td><a href="about.html" target="_blank">About Me</a></td>
+                        <td>Personal profile, childhood to university timeline, personality &amp; motto.</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll 02</td>
+                        <td><a href="education.html" target="_blank">My Education</a></td>
+                        <td>Primary, secondary, pre university &amp; UiTM Kedah academic journey.</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll 07</td>
+                        <td><a href="hometown.html" target="_blank">My Hometown</a></td>
+                        <td>Local culture, scenery &amp; traditional dishes of Kelantan.</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3" class="table-group-cell"><strong>Part II:<br />Heart &amp; Memories</strong></td>
+                        <td>Scroll 03</td>
+                        <td><a href="family.html" target="_blank">My Family</a></td>
+                        <td>Tribute to Ayah, Mama, Abang Amin &amp; Adik Azim.</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll 04</td>
+                        <td><a href="friends.html" target="_blank">My Friends</a></td>
+                        <td>Cherished friendships from secondary school to UiTM Kedah.</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll 06</td>
+                        <td><a href="gallery.html" target="_blank">My Gallery</a></td>
+                        <td>Curated snapshots of family, campus life &amp; celebrations.</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" class="table-group-cell"><strong>Part III:<br />Passions &amp; Future</strong></td>
+                        <td>Scroll 05</td>
+                        <td><a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a></td>
+                        <td>Creative pastimes, favourite shows, songs &amp; relaxing routines.</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll 08</td>
+                        <td><a href="dreams.html" target="_blank">Dreams &amp; Goals</a></td>
+                        <td>Future career aspirations, personal growth &amp; travel wishlist.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 6. MELODIC PAVILION (PLAYLIST LAGU)       -->
+            <!-- ========================================= -->
+            <div class="home-layered-card">
+                <p class="section-label">MELODIC PAVILION • SCRAPBOOK SOUNDTRACK</p>
+                <h3>My Comfort Playlist <span class="em">🎶</span><span class="em">🍓</span></h3>
+                <p id="nowPlayingLabel" style="font-size: 13.5px; color: #5f7a55; margin-top: 2px;">Now Playing: <strong>Nightcore Music Playlist (Main BGM)</strong></p>
+
+                <div class="playlist-box">
+                    <div class="playlist-track-item">
+                        <div class="track-meta">
+                            <strong>01. Nightcore Music Playlist (Main BGM)</strong>
+                            <span>AnS Nightcore • Scrapbook Ambient Theme</span>
+                        </div>
+                        <button type="button" class="track-play-btn active-track" onclick="playPlaylistSong('audio/bgm.mp3', 'Nightcore Music Playlist (AnS Nightcore)', this)">⏸ Playing</button>
+                    </div>
+
+                    <div class="playlist-track-item">
+                        <div class="track-meta">
+                            <strong>02. Shiranui • Onmyoji OST</strong>
+                            <span>陰陽師 Onmyoji • Ethereal Oriental Melody</span>
+                        </div>
+                        <button type="button" class="track-play-btn" onclick="playPlaylistSong('audio/song1.mp3', 'Shiranui • Onmyoji OST', this)">▶ Play</button>
+                    </div>
+
+                    <div class="playlist-track-item">
+                        <div class="track-meta">
+                            <strong>03. Yume to Hazakura (Nightcore)</strong>
+                            <span>Daily AnS • Dreamy Sakura Breeze</span>
+                        </div>
+                        <button type="button" class="track-play-btn" onclick="playPlaylistSong('audio/song2.mp3', 'Yume to Hazakura • Daily AnS', this)">▶ Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 7. LIVE VISITOR GUESTBOOK                 -->
+            <!-- ========================================= -->
+            <div class="guestbook-card home-layered-card">
+                <p class="section-label">VISITOR SCRAPBOOK CORNER</p>
+                <h3>Leave a Sweet Note in My Chronicle <span class="em">💌</span></h3>
+                <form onsubmit="return submitGuestbook();" class="guestbook-form">
+                    <input type="text" id="visitorName" placeholder="Your Name..." />
+                    <input type="text" id="visitorMsg" placeholder="Write a short message for Hanis..." />
+                    <button type="submit" class="main-button">Pin Note 📌</button>
+                </form>
+                <div id="liveGuestbookBoard" class="guestbook-board">
+                    <div class="pinned-visitor-note">
+                        <strong>📌 Nurhanis (Curator)</strong>
+                        <p>"Welcome to my little strawberry matcha corner of the internet! Feel free to leave a note above ♡"</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER / DISCLAIMER AREA                  -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>

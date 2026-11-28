@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Family | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="My Family: interactive open spread book, decorated family tree, opening envelopes, and flip album of Hanis's family." />
+    <meta name="keywords" content="my family, personal website, scrapbook, flipbook, family tree, strawberry matcha lemonade, Hanis" />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/family.css" />
+    <style type="text/css">
+        * {
+            font-style: normal !important;
+            text-decoration: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        var isRemotePlaying = true;
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+
+        function toggleRemoteBgm() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                var btn = document.getElementById("remoteBgmBtn");
+                if (!btn) return;
+                if (e.data === "bgm_state_playing") {
+                    isRemotePlaying = true;
+                    btn.innerHTML = "⏸ BGM: On";
+                } else if (e.data === "bgm_state_paused") {
+                    isRemotePlaying = false;
+                    btn.innerHTML = "🎵 BGM: Off";
+                }
+            };
+
+            window.addEventListener("load", function() {
+                audioChannel.postMessage("ask_bgm_state");
+                var vids = document.getElementsByTagName("video");
+                for (var i = 0; i < vids.length; i++) {
+                    if (!vids[i].muted) {
+                        vids[i].addEventListener("play", function() {
+                            audioChannel.postMessage("video_started");
+                        });
+                        vids[i].addEventListener("pause", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                        vids[i].addEventListener("ended", function() {
+                            audioChannel.postMessage("video_stopped");
+                        });
+                    }
+                }
+            });
+
+            window.addEventListener("beforeunload", function() {
+                audioChannel.postMessage("video_stopped");
+            });
+        }
+    </script>
+</head>
+
+<body class="family-page-bg">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_family.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • SCROLL 03</p>
+            <h1>A Page of My Life</h1>
+            <p class="tagline">Every page holds a story, every memory has a meaning.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a class="active" href="family.html">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="family-outer-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING PETALS & LEAVES -->
+        <div class="floating-petals-layer">
+            <span class="petal p1 em">🌸</span>
+            <span class="petal p2 em">🍃</span>
+            <span class="petal p3 em">🍓</span>
+            <span class="petal p4 em">✨</span>
+            <span class="petal p5 em">🌸</span>
+            <span class="petal p6 em">🍃</span>
+        </div>
+
+        <div class="lace-border-top"></div>
+        <div class="lace-border-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="family-ticker-bar">
+            <div class="family-ticker-track">
+                <span><span class="em">🍵</span> CHAPTER 03 : THE HEARTBEAT OF MY WORLD <span class="em">🍓</span> ✦ FOREVER IN OUR PRAYERS, AYAH (1971 to 2012) <span class="em">🤍</span> ✦ OUR GRACEFUL ANCHOR, MAMA <span class="em">🌷</span> ✦ THREE SOULS BOUND BY BLOOD, FAITH &amp; UNCONDITIONAL LOVE ♡ <span class="em">🍵</span> CHAPTER 03 : THE HEARTBEAT OF MY WORLD <span class="em">🍓</span> ✦ FOREVER IN OUR PRAYERS, AYAH (1971 to 2012) <span class="em">🤍</span> ✦ OUR GRACEFUL ANCHOR, MAMA <span class="em">🌷</span> ✦ THREE SOULS BOUND BY BLOOD, FAITH &amp; UNCONDITIONAL LOVE ♡</span>
+            </div>
+        </div>
+
+        <!-- TOP MATCHA CREAM DRIP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Matcha Cream Drip Border" />
+        </div>
+
+        <!-- SIDE CANVA STICKERS -->
+        <img src="images/letter_f.png" alt="Strawberry Letter F" class="fam-decor fam-top-left" />
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup" class="fam-decor fam-top-right float-anim" />
+        <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="fam-decor fam-mid-left float-anim-delay" />
+        <img src="images/matcha_whisk.png" alt="Matcha Whisk" class="fam-decor fam-mid-right float-anim" />
+        <img src="images/bunny_strawberry.png" alt="Bunny with Strawberry" class="fam-decor fam-bot-left" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Delivery Truck" class="fam-decor fam-bot-right" />
+
+        <div class="family-container">
+
+            <!-- MINI EDITION BAR (CLEAN WITHOUT BGM BUTTON) -->
+            <div class="fam-top-ctrl-bar">
+                <span class="fam-palette-note"><span class="em">🍓</span> Strawberry Matcha Lemonade Edition <span class="em">🍋</span></span>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 1. HEADER SCRAPBOOK ROW                   -->
+            <!-- ========================================= -->
+            <div class="fam-header-row">
+                <div class="fam-sticky-left">
+                    <span class="pin-dot"></span>
+                    Where life begins &amp;<br />love never fades <span class="em">🤍</span>
+                </div>
+
+                <div class="fam-title-box shimmer-box">
+                    <img src="images/strawberry_slice.png" alt="Strawberry Slice" class="stk-fam-title" />
+                    <div class="title-sparkles"><span class="em">🍓</span> ✦ <span class="em">🍵</span> ✦ <span class="em">🍓</span></div>
+                    <p class="section-label" style="margin-bottom: 2px;">CHAPTER 03 • MY SANCTUARY &amp; ROOTS</p>
+                    <h2>The Circle of My Heart <span class="heart-beat em">♡</span></h2>
+                    <p class="subtitle-text">An interactive open spread book, decorated family tree &amp; scrapbook dedicated to the souls who shaped my story...</p>
+                </div>
+
+                <div class="fam-sticky-right">
+                    <span class="pin-dot"></span>
+                    Al Fatihah for Ayah,<br />always in our duas <span class="em">🕊️</span>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 2. HERO FAMILY PORTRAIT & INTRO           -->
+            <!-- ========================================= -->
+            <div class="fam-hero-grid">
+                <div class="fam-polaroid-card hover-lift">
+                    <div class="about-photo-corner top-left"></div>
+                    <div class="about-photo-corner top-right"></div>
+                    <div class="washi-tape"></div>
+                    <div class="paperclip"></div>
+                    <div class="photo-header-tag"><span class="em">✨</span> EID AL FITR 2026 PORTRAIT <span class="em">✨</span></div>
+                    <a href="gallery.html" target="_blank" title="Click to view more family photos in Gallery">
+                        <img src="images/family_mem1.png" alt="Eid Al Fitr 2026 Family Celebration" />
+                    </a>
+                    <div class="polaroid-caption">Hearts United in Gratitude : Raya 2026 <span class="em">🍓</span> <span class="em">♡</span></div>
+                </div>
+
+                <div class="fam-intro-card hover-lift">
+                    <div class="card-top-pill shimmer-box">✿ OUR SACRED BOND ✿</div>
+                    <h3>Built on Quiet Strength, Patience &amp; Endless Prayers <span class="sparkle-icon em">✨</span></h3>
+                    <p>
+                        My family is my safe harbour in every storm and my purest source of gratitude. Even though my beloved father returned to Allah when I was only <strong>six years old</strong>, his gentle wisdom and warmth still illuminate our path every single day. Raised with unwavering grace and devotion by my extraordinary mother alongside my two brothers, our home is a sanctuary of resilience, laughter, and faith. <span class="em">♡</span>
+                    </p>
+                    <div class="fam-stats-strip">
+                        <div class="fam-stat-pill"><span class="em">🤍</span> <strong>5</strong> Souls in One Heart</div>
+                        <div class="fam-stat-pill"><span class="em">🌷</span> <strong>3</strong> Siblings (2nd Born)</div>
+                        <div class="fam-stat-pill"><span class="em">📍</span> <strong>Kelantan</strong> Heritage</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- UPGRADE 1: 2-PAGE OPEN BOOK (CLICK BOOK PAGES OR TABS!)   -->
+            <!-- ========================================================= -->
+            <div class="ebook-showcase-section">
+                <p class="section-label" style="margin-bottom: 4px;">INTERACTIVE OPEN SPREAD BOOK</p>
+                <h3>Click Directly on the Book Pages OR Use the Bookmark Tabs <span class="em">📖</span><span class="em">✨</span></h3>
+
+                <div class="interactive-book-system">
+                    <input type="radio" name="family_book" id="tab_cover" checked="checked" class="book-radio" />
+                    <input type="radio" name="family_book" id="tab_page1" class="book-radio" />
+                    <input type="radio" name="family_book" id="tab_page2" class="book-radio" />
+                    <input type="radio" name="family_book" id="tab_page3" class="book-radio" />
+
+                    <div class="book-tabs-bar">
+                        <label for="tab_cover" class="book-tab-btn"><span class="em">📕</span> Prologue Spread</label>
+                        <label for="tab_page1" class="book-tab-btn"><span class="em">🕊️</span> Ch. I: Ayah</label>
+                        <label for="tab_page2" class="book-tab-btn"><span class="em">🌷</span> Ch. II: Mama</label>
+                        <label for="tab_page3" class="book-tab-btn"><span class="em">🍓</span> Ch. III: Siblings</label>
+                    </div>
+
+                    <div class="open-book-frame">
+                        <div class="silk-bookmark"><span class="em">🍓</span></div>
+                        <div class="book-center-crease"></div>
+
+                        <!-- SPREAD 0: COVER / PROLOGUE -->
+                        <div class="book-spread sheet-cover">
+                            <label for="tab_page3" class="spread-left cover-left clickable-sheet" title="Click to flip to previous page">
+                                <div class="ebook-cover-badge">VOLUME III • FAMILY CHRONICLES</div>
+                                <div class="ebook-cover-ornament"><span class="em">🍓</span> ❧ <span class="em">🍵</span></div>
+                                <h4>The Book of Our<br />Beloved Family</h4>
+                                <p class="ebook-cover-sub">Curated with love by Nurhanis Ainul Hanani</p>
+                                <span class="corner-turn-hint left-hint">← Previous</span>
+                            </label>
+                            <label for="tab_page1" class="spread-right cover-right clickable-sheet" title="Click to turn to next page">
+                                <span class="sheet-num">Prologue • Dedication</span>
+                                <h4>A Sanctuary of Faith &amp; Grace <span class="em">🤍</span></h4>
+                                <p>
+                                    "Every family has a story written by Allah's Qadr. Within these pages live the prayers for our beloved Ayah, the endless gratitude for our heroic Mama, and the unbreakable bond of three siblings growing side by side."
+                                </p>
+                                <div class="ebook-open-hint"><span class="em">👆</span> Click Here or Tabs to Flip!</div>
+                                <span class="corner-turn-hint right-hint">Next Page →</span>
+                            </label>
+                        </div>
+
+                        <!-- SPREAD 1: AYAH -->
+                        <div class="book-spread sheet-page1">
+                            <label for="tab_cover" class="spread-left clickable-sheet" title="Click to flip back to Prologue">
+                                <span class="sheet-num">Left Page • 1971 to 2012</span>
+                                <h4>Allahyarham Ayah <span class="em">🕊️</span></h4>
+                                <p>
+                                    <strong>Muhammad Zakir Hilmi Bin Zakaria</strong>, a gentle patriarch whose honesty and devotion at ROHM Electronics set the moral compass of our household.
+                                </p>
+                                <span class="sheet-footer"><span class="em">🤍</span> Al Fatihah for Ayah</span>
+                                <span class="corner-turn-hint left-hint">← Prologue</span>
+                            </label>
+                            <label for="tab_page2" class="spread-right clickable-sheet" title="Click to flip to Ch. II: Mama">
+                                <span class="sheet-num">Right Page • Whispered Dua</span>
+                                <p class="quran-arabic-book">رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p>
+                                <p>
+                                    "Though you returned to Allah when I was only six, your warmth never left us. May Jannah be your most peaceful garden, Ayah."
+                                </p>
+                                <span class="sheet-footer"><span class="em">✨</span> Forever in our hearts</span>
+                                <span class="corner-turn-hint right-hint">Next: Mama →</span>
+                            </label>
+                        </div>
+
+                        <!-- SPREAD 2: MAMA -->
+                        <div class="book-spread sheet-page2">
+                            <label for="tab_page1" class="spread-left clickable-sheet" title="Click to flip back to Ch. I: Ayah">
+                                <span class="sheet-num">Left Page • Our Anchor</span>
+                                <h4>My Superwoman, Mama <span class="em">🌷</span></h4>
+                                <p>
+                                    <strong>Puan Maznah Binti Che Harun</strong>, a dedicated nurse who heals patients at the hospital by day and nurtures her three children with boundless grace at home.
+                                </p>
+                                <span class="sheet-footer"><span class="em">🩺</span> Born 4 December 1974</span>
+                                <span class="corner-turn-hint left-hint">← Ayah</span>
+                            </label>
+                            <label for="tab_page3" class="spread-right clickable-sheet" title="Click to flip to Ch. III: Siblings">
+                                <span class="sheet-num">Right Page • Gratitude Note</span>
+                                <h4>Thank You for Everything <span class="em">🍓</span></h4>
+                                <p>
+                                    "From your firm wisdom to your homemade cakes and iconic Bihun Goreng Singapore, you are the heartbeat that keeps our home warm and whole. We love you endlessly, Mama!"
+                                </p>
+                                <span class="sheet-footer"><span class="em">🍵</span> Our greatest blessing ♡</span>
+                                <span class="corner-turn-hint right-hint">Next: Siblings →</span>
+                            </label>
+                        </div>
+
+                        <!-- SPREAD 3: SIBLINGS -->
+                        <div class="book-spread sheet-page3">
+                            <label for="tab_page2" class="spread-left clickable-sheet" title="Click to flip back to Ch. II: Mama">
+                                <span class="sheet-num">Left Page • Three Hearts</span>
+                                <h4>Abang Amin, Hanis &amp; Azim <span class="em">🌿</span></h4>
+                                <p>
+                                    Three distinct personalities rooted in one Kelantanese home: <strong>Abang Amin</strong> (the dependable supervisor), <strong>Hanis</strong> (the thoughtful library informatics student), and <strong>Adik Azim</strong> (the cheerful youngest spark).
+                                </p>
+                                <span class="corner-turn-hint left-hint">← Mama</span>
+                            </label>
+                            <label for="tab_cover" class="spread-right clickable-sheet" title="Click to return to Prologue">
+                                <span class="sheet-num">Right Page • Sibling Promise</span>
+                                <h4>Side by Side Always <span class="em">✨</span></h4>
+                                <p>
+                                    "Growing up as the only daughter between two brothers taught me patience, laughter, and loyalty. No matter where life leads us, we will always stand together for Mama."
+                                </p>
+                                <span class="sheet-footer"><span class="em">🍓</span> Bound by blood &amp; love ♡</span>
+                                <span class="corner-turn-hint right-hint">Back to Cover ↻</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- UPGRADE 2: DECORATED VISUAL INTERACTIVE FAMILY TREE       -->
+            <!-- ========================================================= -->
+            <div class="family-tree-section">
+                <img src="images/strawberry_slice.png" alt="Strawberry Decor" class="tree-corner-stk tree-stk-tl" />
+                <img src="images/matcha_whisk.png" alt="Matcha Whisk Decor" class="tree-corner-stk tree-stk-tr" />
+                <div class="tree-sticky-tag"><span class="em">🌿</span> Est. 2000<br />Kelantan Roots</div>
+
+                <p class="section-label" style="margin-bottom: 2px;">VISUAL LINEAGE DIAGRAM</p>
+                <h3>Our Family Tree : Rooted in Love <span class="em">🌳</span><span class="em">🍵</span></h3>
+                <p class="siblings-sub">Hover over any branch to illuminate each soul in our household.</p>
+
+                <div class="tree-diagram-wrapper">
+                    <!-- PARENTS TIER -->
+                    <div class="tree-parents-row">
+                        <div class="tree-node-card ayah-node">
+                            <div class="tree-washi"></div>
+                            <div class="tree-avatar-ring">
+                                <img src="images/father.png" alt="Allahyarham Ayah" />
+                            </div>
+                            <span class="tree-badge"><span class="em">🕊️</span> Patriarch</span>
+                            <h4>Allahyarham Muhammad Zakir Hilmi</h4>
+                            <p>1971 to 2012 • Forever in Our Prayers</p>
+                        </div>
+
+                        <div class="tree-heart-bridge"><span class="em">🤍</span></div>
+
+                        <div class="tree-node-card mama-node">
+                            <div class="tree-washi pink-w"></div>
+                            <div class="tree-avatar-ring pink-ring">
+                                <img src="images/mother.png" alt="Puan Maznah" />
+                            </div>
+                            <span class="tree-badge pink-b"><span class="em">🌷</span> Matriarch</span>
+                            <h4>Puan Maznah Binti Che Harun</h4>
+                            <p>Our Superwoman &amp; Dedicated Nurse</p>
+                        </div>
+                    </div>
+
+                    <!-- TREE BRANCH CONNECTORS WITH BLOSSOM -->
+                    <div class="tree-stem-down">
+                        <span class="branch-blossom em">🌸</span>
+                    </div>
+                    <div class="tree-horizontal-bar"></div>
+
+                    <!-- CHILDREN TIER -->
+                    <div class="tree-children-row">
+                        <div class="tree-child-branch">
+                            <div class="branch-drop"><span class="drop-leaf em">🍃</span></div>
+                            <div class="tree-node-card child-node">
+                                <div class="tree-washi"></div>
+                                <div class="tree-avatar-ring">
+                                    <img src="images/brother.png" alt="Muhammad Amin Iqhwan" />
+                                </div>
+                                <span class="tree-badge"><span class="em">🛡️</span> 1st Born</span>
+                                <h4>Muhammad Amin Iqhwan</h4>
+                                <p>Supervisor • Born 2001</p>
+                            </div>
+                        </div>
+
+                        <div class="tree-child-branch">
+                            <div class="branch-drop"><span class="drop-leaf em">🍓</span></div>
+                            <div class="tree-node-card child-node me-tree-node">
+                                <div class="tree-washi pink-w"></div>
+                                <div class="tree-avatar-ring pink-ring">
+                                    <img src="images/me.png" alt="Nurhanis Ainul Hanani" />
+                                </div>
+                                <span class="tree-badge pink-b"><span class="em">🍓</span> 2nd Born (Me!)</span>
+                                <h4>Nurhanis Ainul Hanani</h4>
+                                <p>UiTM Kedah • Born 2006</p>
+                            </div>
+                        </div>
+
+                        <div class="tree-child-branch">
+                            <div class="branch-drop"><span class="drop-leaf em">🍃</span></div>
+                            <div class="tree-node-card child-node">
+                                <div class="tree-washi"></div>
+                                <div class="tree-avatar-ring">
+                                    <img src="images/youngerbrother.png" alt="Muhammad Azim Iqhram" />
+                                </div>
+                                <span class="tree-badge"><span class="em">🌟</span> 3rd Born</span>
+                                <h4>Muhammad Azim Iqhram</h4>
+                                <p>SMK Sultan Ibrahim 1 • Born 2009</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TREE ROOTS FOOTER PILL -->
+                    <div class="tree-roots-banner">
+                        <span><span class="em">🌱</span> <strong>Our Family Motto:</strong> "Rooted in Faith, Growing in Gratitude, Blooming Together in Love" <span class="em">🍵</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🕊️</span> 𐐪♡𐑂 <span class="em">🌷</span></span>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 3. PARENTS (PORTRAIT + ZOOM CURTAIN)      -->
+            <!-- ========================================= -->
+            <div class="parents-grid">
+
+                <!-- IN LOVING MEMORY OF AYAH -->
+                <div class="parent-card tribute-card">
+                    <div class="tribute-ribbon shimmer-box"><span class="em">🕊️</span> OUR GUIDING LIGHT IN JANNAH • AL FATIHAH <span class="em">🕊️</span></div>
+                    
+                    <div class="parent-zoom-frame">
+                        <div class="photo-sub-header">In Eternal Remembrance of Ayah <span class="em">🤍</span></div>
+                        <div class="zoom-img-wrapper">
+                            <img src="images/father.png" alt="Allahyarham Muhammad Zakir Hilmi Bin Zakaria" />
+                            <div class="curtain-overlay">
+                                <p class="quran-arabic">رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p>
+                                <p class="curtain-trans">"My Lord, forgive me and my parents, and have mercy upon them as they brought me up when I was small."</p>
+                            </div>
+                        </div>
+                        <span class="photo-sub-caption">Hover photo to reveal a special Quranic dua for Ayah <span class="em">🤲</span></span>
+                    </div>
+
+                    <div class="parent-info-body">
+                        <h3>Allahyarham Muhammad Zakir Hilmi Bin Zakaria</h3>
+                        <p class="parent-role-tag">The Patriarch Whose Legacy Lives On</p>
+                        <ul class="parent-bio-list">
+                            <li><strong><span class="em">📅</span> Born:</strong> 10 September 1971</li>
+                            <li><strong><span class="em">🤍</span> Returned to Allah:</strong> 24 June 2012 (When I was 6 years old)</li>
+                            <li><strong><span class="em">💼</span> Career:</strong> ROHM Electronics</li>
+                        </ul>
+                        <div class="parent-story-box">
+                            <p>
+                                <strong>Cherished Remembrance:</strong> Although Allah called Ayah home when I was just six years old, the serenity of his smile and his tireless devotion to our family remain forever etched in my soul. He was a man of quiet dignity, honesty, and boundless affection.
+                            </p>
+                            <p class="ayah-quote">
+                                "Walk through life with honesty, honour your mother above all, and never forsake your prayers." <span class="em">🤍</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE HEARTBEAT OF OUR HOME: MAMA -->
+                <div class="parent-card mama-card">
+                    <div class="mama-ribbon shimmer-box"><span class="em">🌷</span> THE HEARTBEAT OF OUR HOME • MAMA <span class="em">🍓</span></div>
+                    
+                    <div class="parent-zoom-frame mama-frame-border">
+                        <div class="photo-sub-header mama-header">Our Graceful Anchor &amp; Superwoman <span class="em">🌷</span></div>
+                        <div class="zoom-img-wrapper">
+                            <img src="images/mother.png" alt="Puan Maznah Binti Che Harun" />
+                            <div class="curtain-overlay mama-curtain">
+                                <p class="curtain-title"><span class="em">🍓</span> To My Superwoman, Mama</p>
+                                <p class="curtain-trans">"You heal others at the hospital and heal our hearts at home every single day. We love you endlessly, Mama ♡"</p>
+                            </div>
+                        </div>
+                        <span class="photo-sub-caption">Hover photo to read a tribute note to Mama <span class="em">🍓</span></span>
+                    </div>
+
+                    <div class="parent-info-body">
+                        <h3>Puan Maznah Binti Che Harun</h3>
+                        <p class="parent-role-tag">Healer by Profession, Heroine by Heart</p>
+                        <ul class="parent-bio-list">
+                            <li><strong><span class="em">🎂</span> Born:</strong> 4 December 1974</li>
+                            <li><strong><span class="em">🩺</span> Profession:</strong> Dedicated Nurse (Jururawat)</li>
+                            <li><strong><span class="em">🍜</span> Signature Dish:</strong> Bihun Goreng Singapore</li>
+                        </ul>
+                        <div class="parent-story-box mama-box">
+                            <p>
+                                <strong>Her Radiant Spirit:</strong> Mama is the backbone and light of our household. Balancing her noble calling as a nurse with raising three children, she is deeply nurturing, principled, and firm out of pure love. Her homemade cakes and legendary <strong>Bihun Goreng Singapore</strong> are pure comfort in every bite! ♡
+                            </p>
+                            <p class="mama-quote">
+                                "May Allah surround Mama with endless health, serenity, and the highest gardens of Jannah." <span class="em">🍵</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========================================= -->
+            <!-- UPGRADE 3: MAMA'S KITCHEN CAFE MENU CARD  -->
+            <!-- ========================================= -->
+            <div class="kitchen-menu-card hover-lift">
+                <div class="menu-header-strip">
+                    <span><span class="em">🍰</span> HOME CAFE SPECIALS • MADE WITH MAMA'S LOVE <span class="em">🍜</span></span>
+                </div>
+                <h3>Mama's Kitchen Classics <span class="em">🍓</span><span class="em">🍵</span></h3>
+                <p class="siblings-sub">Nothing in any fine restaurant ever compares to the warmth of Mama's home cooking.</p>
+
+                <div class="menu-items-grid">
+                    <div class="menu-item-box">
+                        <div class="menu-item-top">
+                            <strong><span class="em">🍜</span> Signature Bihun Goreng Singapore</strong>
+                            <span class="menu-rating"><span class="em">⭐⭐⭐⭐⭐</span> Priceless</span>
+                        </div>
+                        <p>Fragrant, savoury, and cooked to perfection: our all time family favourite dish that instantly feels like home.</p>
+                    </div>
+
+                    <div class="menu-item-box pink-menu">
+                        <div class="menu-item-top">
+                            <strong><span class="em">🎂</span> Mama's Homemade Celebration Cakes</strong>
+                            <span class="menu-rating"><span class="em">⭐⭐⭐⭐⭐</span> Sweetest</span>
+                        </div>
+                        <p>Soft, freshly baked with tender care for birthdays, Syawal gatherings, and sweet afternoon tea moments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrapbook-divider">
+                <span><span class="em">🍓</span> 𐐪♡𐑂 <span class="em">🍵</span></span>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 4. THREE SIBLINGS (WIGGLE & LIFT)         -->
+            <!-- ========================================= -->
+            <div class="siblings-section-box">
+                <img src="images/matcha_splash.png" alt="Matcha Splash" class="stk-sib-splash" />
+                <p class="section-label" style="margin-bottom: 2px;">THREE HEARTS, ONE CHAPTER</p>
+                <h3>The Trio Who Grew Up Side by Side <span class="em">🌿</span></h3>
+                <p class="siblings-sub">Different personalities, one unbreakable bond woven through childhood memories and shared dreams.</p>
+
+                <div class="siblings-grid-3">
+
+                    <!-- SIBLING 1: ELDEST BROTHER -->
+                    <div class="sibling-card sib-wiggle-card">
+                        <div class="washi-tape" style="width: 68px; height: 18px;"></div>
+                        <span class="sib-order-badge">1st Born • The Quiet Protector</span>
+                        <div class="sib-photo-large">
+                            <img src="images/brother.png" alt="Muhammad Amin Iqhwan" />
+                            <div class="sib-img-caption">Our dependable eldest brother <span class="em">✨</span></div>
+                        </div>
+                        <h4>Muhammad Amin Iqhwan</h4>
+                        <p class="sib-meta"><span class="em">🎂</span> 9 April 2001 • <strong>Supervisor</strong></p>
+                        <p class="sib-desc">
+                            Our steady pillar and role model. Working as a Supervisor, he carries responsibility with calm maturity, always looking out for Mama and his younger siblings with quiet dedication.
+                        </p>
+                    </div>
+
+                    <!-- SIBLING 2: HANIS -->
+                    <div class="sibling-card highlight-me sib-wiggle-card">
+                        <div class="washi-tape" style="width: 68px; height: 18px;"></div>
+                        <span class="sib-order-badge me-badge">2nd Born • The Gentle Dreamer <span class="em">🍓</span></span>
+                        <div class="sib-photo-large me-frame">
+                            <img src="images/me.png" alt="Nurhanis Ainul Hanani" />
+                            <div class="sib-img-caption">The only daughter in the trio <span class="em">🍵</span></div>
+                        </div>
+                        <h4>Nurhanis Ainul Hanani</h4>
+                        <p class="sib-meta"><span class="em">🎂</span> 22 September 2006 • <strong>UiTM Kedah (Sem 4)</strong></p>
+                        <p class="sib-desc">
+                            The thoughtful INTP dreamer and chronicler of our family memories. Pursuing a Diploma in Library Informatics, punctual, deeply focused, and happiest in the warmth of home.
+                        </p>
+                    </div>
+
+                    <!-- SIBLING 3: YOUNGEST BROTHER -->
+                    <div class="sibling-card sib-wiggle-card">
+                        <div class="washi-tape" style="width: 68px; height: 18px;"></div>
+                        <span class="sib-order-badge">3rd Born • The Lively Sunshine</span>
+                        <div class="sib-photo-large">
+                            <img src="images/youngerbrother.png" alt="Muhammad Azim Iqhram" />
+                            <div class="sib-img-caption">The youngest spark of the house <span class="em">🌟</span></div>
+                        </div>
+                        <h4>Muhammad Azim Iqhram</h4>
+                        <p class="sib-meta"><span class="em">🎂</span> 23 September 2009 • <strong>SMK Sultan Ibrahim 1</strong></p>
+                        <p class="sib-desc">
+                            The cheerful spirit who fills every room with energy and laughter. Currently studying at SMK Sultan Ibrahim 1, curious, warm hearted, and forever our beloved little brother.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- UPGRADE 4: OPENING LOVE & DUA ENVELOPES   -->
+            <!-- ========================================= -->
+            <div class="envelope-jar-section">
+                <p class="section-label" style="margin-bottom: 2px;">SECRET LOVE NOTES &amp; DUA JAR</p>
+                <h3>Hover Each Envelope to Open a Heartfelt Letter <span class="em">💌</span><span class="em">🍓</span></h3>
+                <p class="siblings-sub">Little sealed letters tucked inside our family scrapbook.</p>
+
+                <div class="envelopes-grid-4">
+                    <!-- ENVELOPE 1 -->
+                    <div class="envelope-wrapper">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-letter">
+                            <strong>For Ayah <span class="em">🕊️</span></strong>
+                            <p>"May Allah illuminate your resting place with the light of Jannah. Al Fatihah."</p>
+                        </div>
+                        <div class="envelope-pocket">
+                            <span class="wax-seal"><span class="em">🤍</span></span>
+                            <span class="env-label">To: Beloved Ayah</span>
+                        </div>
+                    </div>
+
+                    <!-- ENVELOPE 2 -->
+                    <div class="envelope-wrapper pink-env">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-letter">
+                            <strong>For Mama <span class="em">🌷</span></strong>
+                            <p>"Thank you for every sacrifice, prayer, and warm hug. You are my hero forever."</p>
+                        </div>
+                        <div class="envelope-pocket">
+                            <span class="wax-seal"><span class="em">🍓</span></span>
+                            <span class="env-label">To: Dearest Mama</span>
+                        </div>
+                    </div>
+
+                    <!-- ENVELOPE 3 -->
+                    <div class="envelope-wrapper">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-letter">
+                            <strong>For Abang Amin <span class="em">🛡️</span></strong>
+                            <p>"Thank you for always stepping up as our protector and guiding us calmly."</p>
+                        </div>
+                        <div class="envelope-pocket">
+                            <span class="wax-seal"><span class="em">🍵</span></span>
+                            <span class="env-label">To: Abang Amin</span>
+                        </div>
+                    </div>
+
+                    <!-- ENVELOPE 4 -->
+                    <div class="envelope-wrapper pink-env">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-letter">
+                            <strong>For Adik Azim <span class="em">🌟</span></strong>
+                            <p>"Keep shining in your studies! Kakak is always cheering for your success."</p>
+                        </div>
+                        <div class="envelope-pocket">
+                            <span class="wax-seal"><span class="em">✨</span></span>
+                            <span class="env-label">To: Adik Azim</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 5. MILESTONE TIMELINE PULSE               -->
+            <!-- ========================================= -->
+            <div class="fam-timeline-box">
+                <p class="section-label" style="margin-bottom: 2px;">OUR CHRONICLE</p>
+                <h3>Milestones Woven Through Time <span class="em">🕰️</span><span class="em">🍓</span></h3>
+                <div class="timeline-row">
+                    <div class="time-node timeline-pulse">
+                        <span class="time-year">2001</span>
+                        <p><strong>First Blessing</strong><br />Abang Amin arrives as our eldest brother.</p>
+                    </div>
+                    <div class="time-node pink-node timeline-pulse">
+                        <span class="time-year">2006</span>
+                        <p><strong>The Only Daughter</strong><br />Hanis joins the family in September.</p>
+                    </div>
+                    <div class="time-node timeline-pulse">
+                        <span class="time-year">2009</span>
+                        <p><strong>The Youngest Spark</strong><br />Adik Azim completes our trio of siblings.</p>
+                    </div>
+                    <div class="time-node pink-node timeline-pulse">
+                        <span class="time-year">2012</span>
+                        <p><strong>Eternal Legacy</strong><br />Ayah returns to Allah; Mama leads us with grace.</p>
+                    </div>
+                    <div class="time-node timeline-pulse">
+                        <span class="time-year">2026</span>
+                        <p><strong>Blooming Together</strong><br />Celebrating Syawal &amp; achievements side by side.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 6. FAMILY DIRECTORY TABLE (XHTML VALID)   -->
+            <!-- ========================================= -->
+            <div class="fam-table-card hover-lift">
+                <p class="section-label" style="margin-bottom: 2px;">FAMILY ARCHIVE</p>
+                <h3>The Lineage &amp; Roles of Our Household <span class="em">📋</span></h3>
+
+                <table class="coquette-table" summary="Overview of Hanis's family members, birth dates, roles, and occupations">
+                    <thead>
+                        <tr>
+                            <th>Bond</th>
+                            <th>Full Name</th>
+                            <th>Date of Birth</th>
+                            <th>Calling / Milestone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2" class="table-group-cell"><strong>Parents</strong><br /><span class="em">🤍🌷</span></td>
+                            <td>Allahyarham Muhammad Zakir Hilmi Bin Zakaria (Ayah)</td>
+                            <td>10 September 1971 (Passed 24 June 2012)</td>
+                            <td>ROHM Electronics (Forever in Our Prayers)</td>
+                        </tr>
+                        <tr>
+                            <td>Puan Maznah Binti Che Harun (Mama)</td>
+                            <td>4 December 1974</td>
+                            <td>Dedicated Nurse (Jururawat)</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3" class="table-group-cell"><strong>Siblings</strong><br /><span class="em">🍓🍵</span></td>
+                            <td>Muhammad Amin Iqhwan Bin Muhammad Zakir Hilmi (1st Born)</td>
+                            <td>9 April 2001</td>
+                            <td>Supervisor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nurhanis Ainul Hanani Binti Muhammad Zakir Hilmi</strong> (2nd Born)</td>
+                            <td>22 September 2006</td>
+                            <td>Diploma in Library Informatics (Sem 4), UiTM Kedah</td>
+                        </tr>
+                        <tr>
+                            <td>Muhammad Azim Iqhram Bin Muhammad Zakir Hilmi (3rd Born)</td>
+                            <td>23 September 2009</td>
+                            <td>Student, SMK Sultan Ibrahim 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 7. 3D FLIP E-BOOK ALBUM (COMPACT FRAME)   -->
+            <!-- ========================================= -->
+            <div class="fam-memories-box">
+                <p class="section-label" style="margin-bottom: 2px;">3D FLIP ALBUM</p>
+                <h3>Chapters Captured in Frames <span class="em">📖</span><span class="em">✨</span></h3>
+                <p class="siblings-sub">Hover over each memory card to flip it in 3D like an interactive album!</p>
+
+                <div class="fam-polaroid-grid-large">
+
+                    <!-- MEMORY 1: RAYA 2026 -->
+                    <div class="flip-book-card">
+                        <div class="flip-book-inner">
+                            <div class="flip-book-front">
+                                <div class="mem-header-ribbon"><span class="em">✨</span> EID AL FITR 2026 • HOVER TO FLIP ↻</div>
+                                <img src="images/family_mem1.png" alt="Hari Raya Aidilfitri 2026 Family Photo" />
+                                <div class="mem-caption-box">
+                                    <strong>Raya 2026: Dressed in Blessings &amp; Gratitude</strong>
+                                </div>
+                            </div>
+                            <div class="flip-book-back">
+                                <span class="ebook-page-num">Page 01 • Syawal Diary</span>
+                                <h4>Eid Al Fitr 2026 <span class="em">🌙</span></h4>
+                                <p>
+                                    "Celebrating Syawal together in Kelantan is always the highlight of our year. Dressing up in matching festive hues, sharing laughter with Mama and my brothers, and whispering silent prayers for Ayah: moments like this remind me how rich we are in love."
+                                </p>
+                                <span class="ebook-stamp"><span class="em">🍓</span> Cherished Forever ♡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 2: CONVOCATION -->
+                    <div class="flip-book-card">
+                        <div class="flip-book-inner">
+                            <div class="flip-book-front">
+                                <div class="mem-header-ribbon matcha-ribbon"><span class="em">🎓</span> CONVOCATION DAY • HOVER TO FLIP ↻</div>
+                                <img src="images/family_mem2.png" alt="Convocation Celebration Photo" />
+                                <div class="mem-caption-box">
+                                    <strong>A Triumph Shared With the People Who Matter Most</strong>
+                                </div>
+                            </div>
+                            <div class="flip-book-back matcha-back">
+                                <span class="ebook-page-num">Page 02 • Milestone Diary</span>
+                                <h4>Proud Family Milestone <span class="em">🌸</span></h4>
+                                <p>
+                                    "Holding bouquets of flowers surrounded by the people who cheered the loudest behind the scenes. Every late night and effort becomes worthwhile the moment we see Mama smiling with pride."
+                                </p>
+                                <span class="ebook-stamp"><span class="em">🍵</span> Sweetest Victory ♡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 3: COVID-19 VACCINATION -->
+                    <div class="flip-book-card">
+                        <div class="flip-book-inner">
+                            <div class="flip-book-front">
+                                <div class="mem-header-ribbon"><span class="em">🩺</span> VACCINATION DAY • HOVER TO FLIP ↻</div>
+                                <img src="images/family_mem3.png" alt="Family Vaccination Moment" />
+                                <div class="mem-caption-box">
+                                    <strong>Courage &amp; Care Through Unforgettable Times</strong>
+                                </div>
+                            </div>
+                            <div class="flip-book-back">
+                                <span class="ebook-page-num">Page 03 • Resilience Diary</span>
+                                <h4>Side by Side Through the Pandemic <span class="em">🤍</span></h4>
+                                <p>
+                                    "With Mama being a dedicated nurse on the frontlines, this snapshot captures our solidarity during the pandemic era. Standing together masked up, protecting one another, and trusting Allah's care."
+                                </p>
+                                <span class="ebook-stamp"><span class="em">🍓</span> Stronger Together ♡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMORY 4: BEACH PICNIC -->
+                    <div class="flip-book-card">
+                        <div class="flip-book-inner">
+                            <div class="flip-book-front">
+                                <div class="mem-header-ribbon matcha-ribbon"><span class="em">🌊</span> SEASIDE PICNIC • HOVER TO FLIP ↻</div>
+                                <img src="images/family_mem4.png" alt="Family Beach Picnic" />
+                                <div class="mem-caption-box">
+                                    <strong>Salt Air, Gentle Waves &amp; Simple Joy</strong>
+                                </div>
+                            </div>
+                            <div class="flip-book-back matcha-back">
+                                <span class="ebook-page-num">Page 04 • Weekend Diary</span>
+                                <h4>Golden Breeze by the Shore <span class="em">🌊</span></h4>
+                                <p>
+                                    "Nothing beats laying out a picnic mat by the sea with homemade dishes, ocean breeze, and endless stories. Simple days spent together are the memories that stay warmest in our hearts."
+                                </p>
+                                <span class="ebook-stamp"><span class="em">🍵</span> Pure Happiness ♡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 8. FAMILY TRADITIONS & CORE VALUES        -->
+            <!-- ========================================= -->
+            <div class="fam-values-grid">
+                <div class="fam-val-card hover-lift">
+                    <h3><span class="em">🍵</span> Sacred Rituals &amp; Togetherness</h3>
+                    <ul class="scrap-list hearts">
+                        <li>Gathering in Kelantan every Hari Raya Aidilfitri in matching festive attire</li>
+                        <li>Visiting Ayah's resting place to whisper Surah Al Fatihah &amp; heartfelt duas</li>
+                        <li>Savouring Mama's homemade cakes and signature Bihun Goreng Singapore</li>
+                        <li>Turning simple weekend outings and beach picnics into lifelong treasures</li>
+                    </ul>
+                </div>
+
+                <div class="fam-val-card hover-lift">
+                    <h3><span class="em">🍓</span> Pillars That Anchor Our Souls</h3>
+                    <ul class="scrap-list stars">
+                        <li><strong>Faith &amp; Reda:</strong> Trusting Allah's wisdom through every joy and trial</li>
+                        <li><strong>Filial Devotion:</strong> Honouring Mama's sacrifices with love and gratitude</li>
+                        <li><strong>Steadfast Integrity:</strong> Upholding the honesty Ayah instilled in us</li>
+                        <li><strong>Unbreakable Unity:</strong> Being each other's fiercest cheerleaders</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 9. ANIMATED SOUNDWAVE & QUOTE BANNER      -->
+            <!-- ========================================= -->
+            <div class="fam-quote-banner hover-lift">
+                <div class="soundwave-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>"No matter how far life's seasons carry us, the love of this family remains the compass that always leads me home."</p>
+                <span>Written with eternal love for Ayah, Mama, Abang Amin &amp; Adik Azim ♡</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CHAPTER NAVIGATION BUTTONS                -->
+    <!-- ========================================= -->
+    <div class="fam-chapter-nav">
+        <a href="education.html" target="_blank" class="back-home-pill">← Previous: My Education</a>
+        <a href="friends.html" target="_blank" class="main-button">Next: My Friends →</a>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER / DISCLAIMER AREA                  -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #ebf3e4; border-top: 2px dashed #93b086; padding: 35px 20px; text-align: center; color: #2f4229; font-size: 13px;">
+        <h3 style="margin-bottom: 5px; color: #2f4229; font-size: 16px;">A Page of My Life <span class="em">🍵</span></h3>
+        <p style="margin-bottom: 15px; color: #4a6741;">Every page holds a story, every memory has a meaning.</p>
+        
+        <div style="margin-bottom: 20px; font-size: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #2f4229; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #2f4229; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="family.html" style="color: #2f4229; text-decoration: none; font-weight: bold;">My Family</a> |
+            <a href="gallery.html" target="_blank" style="color: #2f4229; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #2f4229; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 13px; color: #a84a64; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 540px; margin: 0 auto 15px auto; padding: 12px; background-color: #fcfdf9; border: 1px dashed #d98fa5; border-radius: 6px; font-size: 11.5px; color: #2f4229; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #a84a64;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #2f4229;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin-top: 10px; font-size: 12px; color: #2f4229;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="font-size: 11.5px; color: #4a6741; margin-top: 4px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- REMOTE BGM TOGGLE BUTTON (BOTTOM LEFT) -->
+    <button type="button" id="remoteBgmBtn" onclick="toggleRemoteBgm()" title="Play or Pause Homepage BGM" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background-color: #fcebef; color: #a84a64; border: 1.5px dashed #d98fa5; border-radius: 20px; padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);">⏸ BGM: On</button>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>
