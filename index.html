@@ -96,74 +96,28 @@
     </style>
     <script type="text/javascript">
         /* =========================================
-           1. LIVE VISITOR GUESTBOOK SCRIPT (GOOGLE SHEETS)
+1. LIVE VISITOR GUESTBOOK SCRIPT
            ========================================= */
-        var GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbzwyCvhQYC2mn55BpwCTT7X0SszIGOhFHCgMrNzM8rxXlzNn1-EScVav8vsJDMYD_is/exec";
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function appendGuestbookNote(name, message) {
-            var board = document.getElementById("liveGuestbookBoard");
-            if (!board) return;
-            var newNote = document.createElement("div");
-            newNote.className = "pinned-visitor-note";
-            newNote.innerHTML = "<strong>📌 " + escapeHtml(name) + "</strong><p>\"" + escapeHtml(message) + "\"</p>";
-            board.appendChild(newNote);
-        }
-
-        function loadGuestbookNotes() {
-            var board = document.getElementById("liveGuestbookBoard");
-            if (!board || !GUESTBOOK_API_URL || GUESTBOOK_API_URL.indexOf("http") !== 0) return;
-
-            fetch(GUESTBOOK_API_URL)
-                .then(function(res) { return res.json(); })
-                .then(function(data) {
-                    if (!data || !Array.isArray(data.notes) || data.notes.length === 0) return;
-                    board.innerHTML = "";
-                    for (var i = 0; i < data.notes.length; i++) {
-                        appendGuestbookNote(data.notes[i].name, data.notes[i].message);
-                    }
-                })
-                .catch(function() {
-                    // Biarkan nota asal jika gagal memuatkan
-                });
-        }
-
         function submitGuestbook() {
-            var nameInput = document.getElementById("visitorName");
-            var msgInput = document.getElementById("visitorMsg");
-            var visitorName = nameInput.value.trim();
-            var visitorMsg = msgInput.value.trim();
-
+            var visitorName = document.getElementById("visitorName").value;
+            var visitorMsg = document.getElementById("visitorMsg").value;
             if (visitorName === "" || visitorMsg === "") {
                 alert("Please fill in both your name and a short message before pinning your note.");
                 return false;
             }
+            var board = document.getElementById("liveGuestbookBoard");
+            var newNote = document.createElement("div");
+            newNote.className = "pinned-visitor-note";
+            newNote.innerHTML = "<strong>📌 " + visitorName + "</strong><p>\"" + visitorMsg + "\"</p>";
+            board.appendChild(newNote);
 
-            appendGuestbookNote(visitorName, visitorMsg);
-            nameInput.value = "";
-            msgInput.value = "";
-
-            if (GUESTBOOK_API_URL && GUESTBOOK_API_URL.indexOf("http") === 0) {
-                fetch(GUESTBOOK_API_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({ name: visitorName, message: visitorMsg })
-                }).catch(function() {});
-            }
-
+            document.getElementById("visitorName").value = "";
+            document.getElementById("visitorMsg").value = "";
             return false;
         }
 
         /* =========================================
-           2. KEEPSAKE FRAME PHOTO SLIDER SCRIPT
+2. KEEPSAKE FRAME PHOTO SLIDER SCRIPT
            ========================================= */
         var currentSlideIndex = 0;
         var slideTimer;
@@ -196,7 +150,7 @@
         }
 
         /* =========================================
-           3. BGM PLAYER + AUTO START + AUTO LOOP + CROSS-TAB SYNC
+3. BGM PLAYER + AUTO START + AUTO LOOP + CROSS-TAB SYNC
            ========================================= */
         var currentAudioSrc = "audio/bgm.mp3";
         var bgmPlayer = new Audio(currentAudioSrc);
@@ -334,7 +288,6 @@
             showBannerSlide(0);
             startAutoSlider();
             startBgmAuto();
-            loadGuestbookNotes();
         };
     </script>
 </head>
@@ -386,6 +339,7 @@
         <a href="gallery.html" target="_blank">My Gallery</a>
         <a href="hometown.html" target="_blank">My Hometown</a>
         <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+        <a href="achievements.html" target="_blank">My Achievements</a>
     </div>
 
     <!-- ========================================================= -->
@@ -463,7 +417,7 @@
             <!-- 1. HERO SECTION (2-COLUMN WELCOME LOBBY)  -->
             <!-- ========================================= -->
             <div class="hero-grid-layout">
-
+                
                 <!-- LEFT: Enlarged Polaroid and Edition Tag -->
                 <div class="hero-left-col">
                     <div class="polaroid-single">
@@ -490,15 +444,15 @@
                         <p class="welcome">A DREAMY PEACH BLOSSOM &amp; JADE COLLECTION OF MEMORIES</p>
                         <h2>Hello, lovely visitor! <span class="sparkle-icon em">🌸</span></h2>
                         <p>
-                            Thank you for stepping into <strong>A Page of My Life</strong>. I designed this personal sanctuary like an
-                            ethereal strawberry matcha lemonade scroll, blending golden citrine light, tranquil jade bamboo green,
+                            Thank you for stepping into <strong>A Page of My Life</strong>. I designed this personal sanctuary like an 
+                            ethereal strawberry matcha lemonade scroll, blending golden citrine light, tranquil jade bamboo green, 
                             and soft peach blossom pink where stories, photographs, and dreams are treasured with care.
                         </p>
                         <p>
-                            Whether you are here to explore my creative portfolio or wander gently through the chapters of my journey,
+                            Whether you are here to explore my creative portfolio or wander gently through the chapters of my journey, 
                             I hope every page leaves you with a peaceful, warm smile.
                         </p>
-
+                        
                         <div class="hero-action-row">
                             <a class="main-button" href="about.html" target="_blank">Open Scroll 01 →</a>
                             <a class="secondary-button" href="gallery.html" target="_blank">View Memory Gallery <span class="em">📸</span></a>
@@ -591,12 +545,12 @@
 
                     <div class="single-intro-story">
                         <p>
-                            In a fast moving digital world, social media feeds often feel rushed and fleeting. I wanted a <strong>dedicated,
-                            timeless sanctuary</strong> where I could preserve the moments that truly matter, from my academic milestones and beloved
+                            In a fast moving digital world, social media feeds often feel rushed and fleeting. I wanted a <strong>dedicated, 
+                            timeless sanctuary</strong> where I could preserve the moments that truly matter, from my academic milestones and beloved 
                             family roots to my favourite pastimes, hometown heritage, and future aspirations.
                         </p>
                         <p style="margin-bottom: 14px;">
-                            Every photograph, pastel shade, and melody on this site is arranged like an enchanted keepsake scroll.
+                            Every photograph, pastel shade, and melody on this site is arranged like an enchanted keepsake scroll. 
                             Use the arrows on the frame on the left to flip through my photos, or hover over the 3D scroll cards below! <span class="em">🍓</span>
                         </p>
                         <div class="mini-cafe-stamp shimmer-home">
@@ -619,7 +573,7 @@
                 <p class="section-label">3D INTERACTIVE SCROLL ARCHIVE</p>
                 <h2 style="font-size: 26px; color: #463a2b; margin-top: 0; margin-bottom: 4px;">Hover Any Scroll to Flip &amp; Click to Open <span class="em">🌸</span></h2>
                 <p style="font-size: 15.5px; color: #5f7a55; margin-top: 0;">Each scroll rotates 180° in 3D to reveal a glimpse of the chapter inside!</p>
-
+                
                 <div class="chapter-grid-8">
                     <!-- CARD 01 (BERRY) -->
                     <a href="about.html" target="_blank" class="flip-chap-card">
@@ -908,7 +862,7 @@
     <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
         <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
         <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
-
+        
         <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
             <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
             <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
