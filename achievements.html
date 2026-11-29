@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>My Achievements | A Page of My Life</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="Esports and UiTM achievements of Nurhanis Ainul Hanani: Sukan Antara Fakulti (SAF) 2025 &amp; 2026 Champions and Sukan Super UiTM 2025 Bronze Medalist in MLBB Women." />
+    <meta name="author" content="Nurhanis Ainul Hanani" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/achievements.css" />
+    <script type="text/javascript">
+        var audioChannel = window.BroadcastChannel ? new BroadcastChannel("scrapbook_audio") : null;
+        var bgmActive = false;
+
+        var achGalleryList = [
+            {
+                src: "images/ach_saf2025_medals_hand.png",
+                title: "Champion Gold Medals",
+                desc: "SAF 2025 • MLBB Wanita — Gold medals celebrating the MLBB Women champion run at Sukan Antara Fakulti 2025."
+            },
+            {
+                src: "images/ach_saf2025_team.png",
+                title: "Squad & Medals Moment",
+                desc: "SAF 2025 • MLBB Wanita — Holding our winning medals together right after the tournament."
+            },
+            {
+                src: "images/ach_super_uitm2025_cert.png",
+                title: "Bronze Certificate & Medal",
+                desc: "Sukan Super UiTM 2025 • MLBB Wanita — Official bronze medal and appreciation certificate keepsake."
+            },
+            {
+                src: "images/ach_super_uitm2025_solo_cert.png",
+                title: "Campus Keepsake Frame",
+                desc: "Sukan Super UiTM 2025 • MLBB Wanita — Smiling with the bronze medal and award certificate on campus."
+            },
+            {
+                src: "images/ach_super_uitm2025_pool.png",
+                title: "Team Keepsake By The Pool",
+                desc: "Sukan Super UiTM 2025 • MLBB Wanita — Group photo holding certificates and medals together."
+            },
+            {
+                src: "images/ach_super_uitm2025_ceremony.png",
+                title: "Sports Appreciation Ceremony",
+                desc: "Sukan Super UiTM 2025 • With Dr. Nor Azrina Mohd Yusof @ Ghani (Timbalan Rektor HEP, UiTM Cawangan Kedah)."
+            },
+            {
+                src: "images/ach_saf2026_medals_hand.png",
+                title: "SAF 2026 Gold Medals",
+                desc: "SAF 2026 • MLBB Wanita — Gold medals for Johan MLBB Wanita at Sukan Antara Fakulti 2026."
+            },
+            {
+                src: "images/ach_saf2026_cert.png",
+                title: "Winner Certificate & Medal",
+                desc: "SAF 2026 • MLBB Wanita — Official winner certificate and gold medal from Sukan Antara Fakulti 2026."
+            },
+            {
+                src: "images/ach_saf2026_team_cert.png",
+                title: "Team Victory Frame",
+                desc: "SAF 2026 • MLBB Wanita — Celebrating with the team holding our certificates and medals."
+            },
+            {
+                src: "images/ach_saf2026_solo_cert.png",
+                title: "Champion Hall Snapshot",
+                desc: "SAF 2026 • MLBB Wanita — Holding the SAF 2026 winner certificate and gold medal inside the hall."
+            }
+        ];
+
+        var currentLightboxIdx = 0;
+
+        function updateMiniBgmBtn() {
+            var btn = document.getElementById("bgmToggleBtn") || document.getElementById("achBgmBtn");
+            if (!btn) return;
+            if (bgmActive) {
+                btn.innerHTML = "⏸ BGM: Playing";
+                btn.className = "bgm-ctrl-btn bgm-playing";
+            } else {
+                btn.innerHTML = "🎵 BGM: Sync";
+                btn.className = "bgm-ctrl-btn";
+            }
+        }
+
+        function requestBgmToggle() {
+            if (audioChannel) {
+                audioChannel.postMessage("toggle_bgm");
+            }
+        }
+
+        if (audioChannel) {
+            audioChannel.onmessage = function(e) {
+                if (e.data === "bgm_state_playing") {
+                    bgmActive = true;
+                    updateMiniBgmBtn();
+                } else if (e.data === "bgm_state_paused") {
+                    bgmActive = false;
+                    updateMiniBgmBtn();
+                }
+            };
+            audioChannel.postMessage("ask_bgm_state");
+        }
+
+        function updateCountPill(category) {
+            var pill = document.getElementById("achCountPill");
+            if (!pill) return;
+            if (category === "all") {
+                pill.innerHTML = "✦ 2x SAF Champion • 1x Super UiTM Bronze (10 Photos)";
+            } else if (category === "saf") {
+                pill.innerHTML = "✦ 2x SAF Champion • 6 Photos";
+            } else if (category === "super") {
+                pill.innerHTML = "✦ 1x Super UiTM Bronze • 4 Photos";
+            }
+        }
+
+        function filterAchievements(category, btnEl) {
+            var cards = document.getElementsByClassName("ach-entry-card");
+            var dividers = document.getElementsByClassName("ach-washi-divider");
+            var buttons = document.getElementsByClassName("ach-filter-btn");
+
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].className = "ach-filter-btn";
+            }
+            if (btnEl) {
+                btnEl.className = "ach-filter-btn active";
+            }
+
+            for (var j = 0; j < cards.length; j++) {
+                var cardCat = cards[j].getAttribute("data-category");
+                var showCard = (category === "all" || cardCat === category);
+
+                if (showCard) {
+                    cards[j].style.display = "block";
+                    cards[j].classList.remove("ach-card-pop");
+                    void cards[j].offsetWidth;
+                    cards[j].classList.add("ach-card-pop");
+                    cards[j].classList.add("is-visible");
+                    if (dividers[j]) dividers[j].style.display = "block";
+                } else {
+                    cards[j].style.display = "none";
+                    if (dividers[j]) dividers[j].style.display = "none";
+                }
+            }
+
+            updateCountPill(category);
+        }
+
+        function jumpToMilestone(targetId, category, statEl) {
+            var allBtn = document.querySelector(".ach-filter-bar .ach-filter-btn");
+            filterAchievements("all", allBtn);
+
+            var stats = document.getElementsByClassName("trophy-stat-box");
+            for (var i = 0; i < stats.length; i++) {
+                stats[i].classList.remove("is-selected");
+            }
+            if (statEl) {
+                statEl.classList.add("is-selected");
+            }
+
+            var targetCard = document.getElementById(targetId);
+            if (targetCard) {
+                targetCard.classList.add("is-visible");
+                targetCard.classList.remove("ach-highlight-pulse");
+                void targetCard.offsetWidth;
+                targetCard.classList.add("ach-highlight-pulse");
+                targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function renderLightboxByIndex(idx) {
+            if (idx < 0) idx = achGalleryList.length - 1;
+            if (idx >= achGalleryList.length) idx = 0;
+            currentLightboxIdx = idx;
+
+            var item = achGalleryList[currentLightboxIdx];
+            var img = document.getElementById("achLightboxImg");
+            var cap = document.getElementById("achLightboxCap");
+            var counter = document.getElementById("achLightboxCounter");
+            var copyBtn = document.getElementById("achCopyCaptionBtn");
+
+            if (img && cap && item) {
+                img.src = item.src;
+                img.alt = item.title;
+                cap.innerHTML = "<strong>" + item.title + "</strong><span>" + item.desc + "</span>";
+            }
+            if (counter) {
+                counter.innerHTML = (currentLightboxIdx + 1) + " / " + achGalleryList.length;
+            }
+            if (copyBtn) {
+                copyBtn.innerHTML = "📋 Copy Caption";
+            }
+        }
+
+        function openAchLightbox(src, title, desc) {
+            var modal = document.getElementById("achLightbox");
+            if (!modal) return;
+
+            var foundIdx = 0;
+            for (var i = 0; i < achGalleryList.length; i++) {
+                if (achGalleryList[i].src === src) {
+                    foundIdx = i;
+                    break;
+                }
+            }
+            currentLightboxIdx = foundIdx;
+            renderLightboxByIndex(currentLightboxIdx);
+            modal.className = "ach-lightbox open";
+        }
+
+        function stepAchLightbox(step, e) {
+            if (e) e.stopPropagation();
+            renderLightboxByIndex(currentLightboxIdx + step);
+        }
+
+        function copyCurrentLightboxCaption(e) {
+            if (e) e.stopPropagation();
+            var item = achGalleryList[currentLightboxIdx];
+            var copyBtn = document.getElementById("achCopyCaptionBtn");
+            if (!item) return;
+
+            var textToCopy = item.title + " — " + item.desc;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(function() {
+                    if (copyBtn) copyBtn.innerHTML = "✓ Copied!";
+                });
+            } else {
+                var helper = document.createElement("textarea");
+                helper.value = textToCopy;
+                document.body.appendChild(helper);
+                helper.select();
+                document.execCommand("copy");
+                document.body.removeChild(helper);
+                if (copyBtn) copyBtn.innerHTML = "✓ Copied!";
+            }
+        }
+
+        function closeAchLightbox(e) {
+            if (!e || e.target.id === "achLightbox" || e.target.id === "achLightboxCloseBtn") {
+                var modal = document.getElementById("achLightbox");
+                if (modal) modal.className = "ach-lightbox";
+            }
+        }
+
+        document.addEventListener("keydown", function(e) {
+            var modal = document.getElementById("achLightbox");
+            if (!modal || modal.className.indexOf("open") === -1) return;
+
+            if (e.key === "Escape") {
+                closeAchLightbox(null);
+            } else if (e.key === "ArrowLeft") {
+                stepAchLightbox(-1, null);
+            } else if (e.key === "ArrowRight") {
+                stepAchLightbox(1, null);
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            var tilts = ["-1.3deg", "1.1deg", "-0.9deg", "1.4deg", "-1.1deg", "0.9deg"];
+            var photoItems = document.querySelectorAll(".ach-polaroid-item");
+            for (var p = 0; p < photoItems.length; p++) {
+                photoItems[p].style.setProperty("--ach-tilt", tilts[p % tilts.length]);
+            }
+
+            var revealTargets = document.querySelectorAll(".ach-entry-card, .ach-polaroid-item");
+            for (var i = 0; i < revealTargets.length; i++) {
+                revealTargets[i].style.transitionDelay = ((i % 4) * 0.06) + "s";
+            }
+
+            if ("IntersectionObserver" in window) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: "0px 0px -25px 0px" });
+
+                for (var j = 0; j < revealTargets.length; j++) {
+                    observer.observe(revealTargets[j]);
+                }
+            } else {
+                for (var k = 0; k < revealTargets.length; k++) {
+                    revealTargets[k].classList.add("is-visible");
+                }
+            }
+        });
+    </script>
+</head>
+
+<body class="home-page-bg">
+
+    <!-- ===================================================== -->
+    <!-- PEACH BLOSSOM, JADE LEAF & LANTERN SHOWER (20s)       -->
+    <!-- ===================================================== -->
+    <div class="strawberry-shower-layer">
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🏮</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🍋</span>
+        <span class="sb-drop em">🍃</span>
+        <span class="sb-drop em">✨</span>
+        <span class="sb-drop em">🍓</span>
+        <span class="sb-drop em">🌸</span>
+        <span class="sb-drop em">🏮</span>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION (FULL-SIZE VIDEO BANNER)   -->
+    <!-- ========================================= -->
+    <div id="header">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="banner-video-full">
+            <source src="videos/banner_achievements.mp4" type="video/mp4" />
+        </video>
+        <div class="header-text-overlay">
+            <p class="small-title">MY PERSONAL WEBSITE • DIGITAL SCRAPBOOK</p>
+            <h1>My Achievements</h1>
+            <p class="tagline">Medals, certificates &amp; MLBB Women's arena memories at UiTM.</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION BAR                            -->
+    <!-- ========================================= -->
+    <div id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" target="_blank">About Me</a>
+        <a href="education.html" target="_blank">My Education</a>
+        <a href="family.html" target="_blank">My Family</a>
+        <a href="friends.html" target="_blank">My Friends</a>
+        <a href="hobbies.html" target="_blank">Hobbies &amp; Interests</a>
+        <a href="gallery.html" target="_blank">My Gallery</a>
+        <a href="hometown.html" target="_blank">My Hometown</a>
+        <a href="dreams.html" target="_blank">My Dreams &amp; Goals</a>
+        <a class="active" href="achievements.html">My Achievements</a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LIVE INTERACTIVE COLOR PALETTE RADIO CONTROLLERS (NO JS!) -->
+    <!-- ========================================================= -->
+    <input type="radio" name="site_palette" id="pal_default" checked="checked" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_lemon" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_matcha" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_strawberry" class="pal-radio" />
+    <input type="radio" name="site_palette" id="pal_fizz" class="pal-radio" />
+
+    <!-- ========================================= -->
+    <!-- MAIN SCRAPBOOK WRAPPER                    -->
+    <!-- ========================================= -->
+    <div class="home-scrapbook-wrapper fade-in-section">
+
+        <!-- AMBIENT FLOATING PETALS, JADE LEAVES & STARLIGHT -->
+        <div class="home-petals-layer">
+            <span class="hp-petal hp1 em">🌸</span>
+            <span class="hp-petal hp2 em">🍃</span>
+            <span class="hp-petal hp3 em">✨</span>
+            <span class="hp-petal hp4 em">🏮</span>
+            <span class="hp-petal hp5 em">🌸</span>
+            <span class="hp-petal hp6 em">🍃</span>
+        </div>
+
+        <div class="home-lace-top"></div>
+        <div class="home-lace-bottom"></div>
+
+        <!-- MARQUEE RIBBON -->
+        <div class="coquette-ticker-bar">
+            <div class="ticker-track">
+                <span><span class="em">🏆</span> MY ACHIEVEMENTS CHRONICLE ✦ SAF 2025 &amp; 2026 MLBB WOMEN CHAMPIONS <span class="em">🥇</span> ✦ SUKAN SUPER UiTM 2025 BRONZE MEDALIST <span class="em">🥉</span> ✦ CLICK ANY PHOTO TO EXPAND KEEPSAKE <span class="em">🌸</span> <span class="em">🏆</span> MY ACHIEVEMENTS CHRONICLE ✦ SAF 2025 &amp; 2026 MLBB WOMEN CHAMPIONS <span class="em">🥇</span> ✦ SUKAN SUPER UiTM 2025 BRONZE MEDALIST <span class="em">🥉</span> ✦ CLICK ANY PHOTO TO EXPAND KEEPSAKE <span class="em">🌸</span></span>
+            </div>
+        </div>
+
+        <!-- SOFT MATCHA CREAM DRIP TOP BORDER -->
+        <div class="matcha-drip-strip">
+            <img src="images/matcha_drip.png" alt="Soft Matcha Cream Drip Border" />
+        </div>
+
+        <!-- OUTER CORNER STICKERS -->
+        <img src="images/matcha_cup.png" alt="Iced Matcha Cup Sticker" class="stk-home-cup float-gentle" />
+        <img src="images/strawberry_truck.png" alt="Strawberry Truck Sticker" class="stk-home-truck float-gentle-slow" />
+
+        <div class="home-inner-container">
+
+            <!-- TOP MINI LIVE THEME & BGM CONTROL BAR -->
+            <div class="live-theme-bar">
+                <button type="button" id="bgmToggleBtn" class="bgm-ctrl-btn" onclick="requestBgmToggle()" title="Sync or Toggle Background Sound">🎵 BGM: Sync</button>
+
+                <span class="ltb-title"><span class="em">🎨</span> Celestial Realm Palette:</span>
+                <div class="ltb-swatches">
+                    <label for="pal_default" class="ltb-btn" title="Moonlight Vanilla Cream (Default)">
+                        <span class="ltb-dot" style="background-color: #fffef8;"></span> Moonlight Cream
+                    </label>
+                    <label for="pal_lemon" class="ltb-btn" title="Golden Citrine Cloud">
+                        <span class="ltb-dot" style="background-color: #fef8df;"></span> Citrine Cloud
+                    </label>
+                    <label for="pal_matcha" class="ltb-btn" title="Misty Jade Bamboo">
+                        <span class="ltb-dot" style="background-color: #e6efe0;"></span> Jade Bamboo
+                    </label>
+                    <label for="pal_strawberry" class="ltb-btn" title="Peach Blossom Mist">
+                        <span class="ltb-dot" style="background-color: #fcebef;"></span> Peach Blossom
+                    </label>
+                    <label for="pal_fizz" class="ltb-btn" title="Rosy Lotus Glow">
+                        <span class="ltb-dot" style="background-color: #fae1e8;"></span> Lotus Glow
+                    </label>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 1. HERO SHOWCASE & SUMMARY STRIP          -->
+            <!-- ========================================= -->
+            <div class="ach-hero-banner home-layered-card shimmer-home">
+                <div class="card-top-ribbon">✿ ESPORTS &amp; UiTM MILESTONES ✿</div>
+                <p class="welcome">MLBB WOMEN'S ARENA • UiTM CAWANGAN KEDAH</p>
+                <h2>Golden &amp; Bronze Keepsakes <span class="sparkle-icon em">🏆</span></h2>
+                <p class="ach-subtitle">
+                    A dedicated scrapbook corner celebrating every draft call, late-night practice, team huddle, and podium moment
+                    across <strong>Sukan Antara Fakulti (SAF)</strong> and <strong>Sukan Super UiTM</strong>. Click any trophy box to jump or click any photo card to view it larger.
+                </p>
+
+                <div class="ach-record-ribbon">
+                    <span class="ach-record-pill">🥇 2x SAF Champion</span>
+                    <span class="ach-record-pill">🥉 1x Super UiTM Bronze</span>
+                    <span class="ach-record-pill">📸 10 Memory Frames</span>
+                </div>
+
+                <div class="ach-trophy-strip">
+                    <div class="trophy-stat-box trophy-gold" onclick="jumpToMilestone('milestone-saf2025', 'saf', this)" title="Jump to SAF 2025 Champion">
+                        <span class="ts-year">SEASON 1 • 2025 • SAF</span>
+                        <span class="ts-title">🥇 Johan (Champion)</span>
+                        <span class="ts-sub">Sukan Antara Fakulti • MLBB Wanita</span>
+                    </div>
+                    <div class="trophy-stat-box trophy-bronze" onclick="jumpToMilestone('milestone-super2025', 'super', this)" title="Jump to Sukan Super UiTM 2025 Bronze">
+                        <span class="ts-year">UNI STAGE • 2025 • SUPER UiTM</span>
+                        <span class="ts-title">🥉 Tempat Ke-3 (Bronze)</span>
+                        <span class="ts-sub">Sukan Super UiTM 2025 • MLBB Wanita</span>
+                    </div>
+                    <div class="trophy-stat-box trophy-gold" onclick="jumpToMilestone('milestone-saf2026', 'saf', this)" title="Jump to SAF 2026 Champion">
+                        <span class="ts-year">SEASON 2 • 2026 • SAF</span>
+                        <span class="ts-title">🥇 Johan (Champion)</span>
+                        <span class="ts-sub">Sukan Antara Fakulti • MLBB Wanita</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="ach-filter-bar">
+                <span class="ach-filter-label"><span class="em">🎀</span> Filter Milestones:</span>
+                <button type="button" class="ach-filter-btn active" onclick="filterAchievements('all', this)">All Keepsakes (3)</button>
+                <button type="button" class="ach-filter-btn" onclick="filterAchievements('saf', this)">🥇 SAF Champions (2025 &amp; 2026)</button>
+                <button type="button" class="ach-filter-btn" onclick="filterAchievements('super', this)">🥉 Sukan Super UiTM (2025)</button>
+                <span id="achCountPill" class="ach-count-pill">✦ 2x SAF Champion • 1x Super UiTM Bronze (10 Photos)</span>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 01. SAF 2025 (JOHAN)                      -->
+            <!-- ========================================= -->
+            <div class="ach-washi-divider"><span>✦ CHAPTER 01 • SEASON 1 (SAF 2025) ✦</span></div>
+
+            <div id="milestone-saf2025" class="ach-entry-card home-layered-card podium-champion" data-category="saf">
+                <div class="ach-season-tag">SEASON 1 • 2025</div>
+                <div class="ach-washi-tape tape-strawberry"></div>
+                <div class="ach-card-top">
+                    <span class="ach-badge badge-gold">🥇 JOHAN • MLBB WANITA</span>
+                    <span class="ach-meta-tag">Sukan Antara Fakulti (SAF) 2025 • Faculty Champion</span>
+                </div>
+                <h3>Sukan Antara Fakulti 2025 — Champion <span class="em">🌸</span></h3>
+                <p class="ach-story-text">
+                    Our first major faculty tournament victory — every lane rotation, communication call, and clutch play paid off
+                    when we lifted the champion title together as a squad.
+                </p>
+
+                <div class="ach-polaroid-grid">
+                    <div class="ach-polaroid-item" data-stamp="01 • GOLD MEDAL" onclick="openAchLightbox('images/ach_saf2025_medals_hand.png', 'Champion Gold Medals', 'SAF 2025 • MLBB Wanita — Gold medals celebrating the MLBB Women champion run at Sukan Antara Fakulti 2025.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2025_medals_hand.png" alt="SAF 2025 Champion Medals" />
+                        <div class="ach-polaroid-caption">
+                            Champion Gold Medals
+                            <span class="ach-polaroid-sub">SAF 2025 • MLBB Wanita</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="02 • SQUAD BOND" onclick="openAchLightbox('images/ach_saf2025_team.png', 'Squad & Medals Moment', 'SAF 2025 • MLBB Wanita — Holding our winning medals together right after the tournament.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2025_team.png" alt="SAF 2025 Team Holding Medals" />
+                        <div class="ach-polaroid-caption">
+                            Squad &amp; Medals Moment
+                            <span class="ach-polaroid-sub">Team celebration keepsake</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 02. SUPER UiTM 2025 (TEMPAT KE-3 / GANGSA) -->
+            <!-- ========================================= -->
+            <div class="ach-washi-divider"><span>✦ CHAPTER 02 • UNI STAGE (SUPER UiTM 2025) ✦</span></div>
+
+            <div id="milestone-super2025" class="ach-entry-card home-layered-card lemon-accent podium-bronze" data-category="super">
+                <div class="ach-season-tag season-bronze">UNI STAGE • 2025</div>
+                <div class="ach-washi-tape tape-lemon"></div>
+                <div class="ach-card-top">
+                    <span class="ach-badge badge-bronze">🥉 TEMPAT KE-3 (GANGSA) • MLBB WANITA</span>
+                    <span class="ach-meta-tag">Sukan Super UiTM 2025 • University Stage</span>
+                </div>
+                <h3>Sukan Super UiTM 2025 — 3rd Place (Bronze) <span class="em">🍋</span></h3>
+                <p class="ach-story-text">
+                    Stepping onto the university-level stage with Sukan Super UiTM 2025 brought tough matches and unforgettable growth,
+                    earning us the Bronze medal and appreciation at the sports awards ceremony alongside Dr. Nor Azrina Mohd Yusof @ Ghani
+                    (Timbalan Rektor Hal Ehwal Pelajar, UiTM Cawangan Kedah).
+                </p>
+
+                <div class="ach-polaroid-grid">
+                    <div class="ach-polaroid-item" data-stamp="03 • BRONZE AWARD" onclick="openAchLightbox('images/ach_super_uitm2025_cert.png', 'Bronze Certificate & Medal', 'Sukan Super UiTM 2025 • MLBB Wanita — Official bronze medal and appreciation certificate keepsake.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_super_uitm2025_cert.png" alt="Sukan Super UiTM 2025 Bronze Certificate and Medal" />
+                        <div class="ach-polaroid-caption">
+                            Bronze Certificate &amp; Medal
+                            <span class="ach-polaroid-sub">Sukan Super UiTM 2025</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="04 • CAMPUS FRAME" onclick="openAchLightbox('images/ach_super_uitm2025_solo_cert.png', 'Campus Keepsake Frame', 'Sukan Super UiTM 2025 • MLBB Wanita — Smiling with the bronze medal and award certificate on campus.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_super_uitm2025_solo_cert.png" alt="Campus Photo with Bronze Medal and Certificate" />
+                        <div class="ach-polaroid-caption">
+                            Campus Keepsake Frame
+                            <span class="ach-polaroid-sub">Pingat Gangsa • MLBB Wanita</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="05 • POOL MEMORIES" onclick="openAchLightbox('images/ach_super_uitm2025_pool.png', 'Team Keepsake By The Pool', 'Sukan Super UiTM 2025 • MLBB Wanita — Group photo holding certificates and medals together.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_super_uitm2025_pool.png" alt="Group Photo Holding Super UiTM 2025 Certificates and Medals" />
+                        <div class="ach-polaroid-caption">
+                            Team Keepsake By The Pool
+                            <span class="ach-polaroid-sub">Shared milestone with teammates</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="06 • HEP CEREMONY" onclick="openAchLightbox('images/ach_super_uitm2025_ceremony.png', 'Sports Appreciation Ceremony', 'Sukan Super UiTM 2025 • With Dr. Nor Azrina Mohd Yusof @ Ghani (Timbalan Rektor HEP, UiTM Cawangan Kedah).')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_super_uitm2025_ceremony.png" alt="Appreciation Ceremony with Dr. Nor Azrina Mohd Yusof @ Ghani" />
+                        <div class="ach-polaroid-caption">
+                            Sports Appreciation Ceremony
+                            <span class="ach-polaroid-sub">With Dr. Nor Azrina (HEP UiTM Kedah)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- 03. SAF 2026 (JOHAN)                      -->
+            <!-- ========================================= -->
+            <div class="ach-washi-divider"><span>✦ CHAPTER 03 • SEASON 2 (SAF 2026) ✦</span></div>
+
+            <div id="milestone-saf2026" class="ach-entry-card home-layered-card matcha-accent podium-champion" data-category="saf">
+                <div class="ach-season-tag">SEASON 2 • 2026</div>
+                <div class="ach-washi-tape tape-matcha"></div>
+                <div class="ach-card-top">
+                    <span class="ach-badge badge-gold">🥇 JOHAN • MLBB WANITA</span>
+                    <span class="ach-meta-tag">Sukan Antara Fakulti (SAF) 2026 • Back-to-Back Champion</span>
+                </div>
+                <h3>Sukan Antara Fakulti 2026 — Champion <span class="em">🍃</span></h3>
+                <p class="ach-story-text">
+                    Coming back stronger in 2026 to claim the SAF MLBB Women's Champion title once again — a full-circle moment
+                    filled with grit, trust, and golden memories at UiTM Cawangan Kedah.
+                </p>
+
+                <div class="ach-polaroid-grid">
+                    <div class="ach-polaroid-item" data-stamp="07 • 2026 GOLD" onclick="openAchLightbox('images/ach_saf2026_medals_hand.png', 'SAF 2026 Gold Medals', 'SAF 2026 • MLBB Wanita — Gold medals for Johan MLBB Wanita at Sukan Antara Fakulti 2026.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2026_medals_hand.png" alt="SAF 2026 Champion Medals" />
+                        <div class="ach-polaroid-caption">
+                            SAF 2026 Gold Medals
+                            <span class="ach-polaroid-sub">Johan • MLBB Wanita</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="08 • WINNER CERT" onclick="openAchLightbox('images/ach_saf2026_cert.png', 'Winner Certificate & Medal', 'SAF 2026 • MLBB Wanita — Official winner certificate and gold medal from Sukan Antara Fakulti 2026.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2026_cert.png" alt="SAF 2026 Winner Certificate and Medal" />
+                        <div class="ach-polaroid-caption">
+                            Winner Certificate &amp; Medal
+                            <span class="ach-polaroid-sub">SAF 2026 • UiTM Cawangan Kedah</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="09 • SQUAD VICTORY" onclick="openAchLightbox('images/ach_saf2026_team_cert.png', 'Team Victory Frame', 'SAF 2026 • MLBB Wanita — Celebrating with the team holding our certificates and medals.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2026_team_cert.png" alt="SAF 2026 Team Holding Certificates and Medals" />
+                        <div class="ach-polaroid-caption">
+                            Team Victory Frame
+                            <span class="ach-polaroid-sub">Together from start to finish</span>
+                        </div>
+                    </div>
+
+                    <div class="ach-polaroid-item" data-stamp="10 • ARENA SNAP" onclick="openAchLightbox('images/ach_saf2026_solo_cert.png', 'Champion Hall Snapshot', 'SAF 2026 • MLBB Wanita — Holding the SAF 2026 winner certificate and gold medal inside the hall.')">
+                        <span class="ach-zoom-chip">🔍 View</span>
+                        <img src="images/ach_saf2026_solo_cert.png" alt="SAF 2026 Solo Keepsake Inside Hall" />
+                        <div class="ach-polaroid-caption">
+                            Champion Hall Snapshot
+                            <span class="ach-polaroid-sub">SAF 2026 • Golden memory</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL WITH PREV / NEXT + COPY CAPTION -->
+    <div id="achLightbox" class="ach-lightbox" onclick="closeAchLightbox(event)">
+        <div class="ach-lightbox-box">
+            <span id="achLightboxCounter" class="ach-lightbox-counter">1 / 10</span>
+            <button type="button" id="achCopyCaptionBtn" class="ach-lightbox-copy" onclick="copyCurrentLightboxCaption(event)" title="Copy photo title and caption">📋 Copy Caption</button>
+            <button type="button" id="achLightboxCloseBtn" class="ach-lightbox-close" onclick="closeAchLightbox(event)">✕ Close</button>
+
+            <div class="ach-lightbox-stage">
+                <button type="button" class="ach-nav-arrow ach-prev-btn" onclick="stepAchLightbox(-1, event)" title="Previous Photo (Left Arrow)">‹</button>
+                <img id="achLightboxImg" src="" alt="Expanded Achievement Photo" />
+                <button type="button" class="ach-nav-arrow ach-next-btn" onclick="stepAchLightbox(1, event)" title="Next Photo (Right Arrow)">›</button>
+            </div>
+
+            <div id="achLightboxCap" class="ach-lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER / DISCLAIMER AREA (SAMA DGN INDEX)  -->
+    <!-- ========================================= -->
+    <div id="footer" style="background-color: #eef4e9; border-top: 2px dashed #b5c9ab; padding: 35px 20px; text-align: center; color: #463a2b; font-size: 14px;">
+        <h3 style="margin-bottom: 5px; color: #463a2b; font-size: 17px;">A Page of My Life • Personal Chronicle <span class="em">🌸</span></h3>
+        <p style="margin-bottom: 15px; color: #5f7a55; font-size: 15px;">Every page holds a story, every memory has a meaning.</p>
+
+        <div style="margin-bottom: 20px; font-size: 13.5px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #463a2b; text-decoration: none; font-weight: bold;">Home</a> |
+            <a href="about.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">About Me</a> |
+            <a href="education.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Education</a> |
+            <a href="gallery.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Gallery</a> |
+            <a href="dreams.html" target="_blank" style="color: #463a2b; text-decoration: none; font-weight: bold;">Dreams</a>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <p style="font-size: 14px; color: #c96a80; font-weight: bold; margin-bottom: 12px; letter-spacing: 1.5px; text-transform: uppercase;">Follow me</p>
+            <div style="display: flex; justify-content: center; gap: 18px; align-items: center;">
+                <a href="https://www.instagram.com/hnisaienul._?dlrf=MW1zejB1eGp5a2NmZQ==" target="_blank" title="Instagram">
+                    <img src="images/logoinstagram.png" alt="Instagram" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://www.tiktok.com/@nk_matchaaaa?_r=1&_t=ZS-9BPqQ0BLcjC" target="_blank" title="TikTok">
+                    <img src="images/logotiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <a href="https://wa.me/qr/MIZDV37L6G7BB1" target="_blank" title="WhatsApp">
+                    <img src="images/logowhatsapp.png" alt="WhatsApp" style="width: 24px; height: 24px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+            </div>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 15px auto; padding: 12px; background-color: #fffef8; border: 1px dashed #eab6c3; border-radius: 6px; font-size: 13px; color: #463a2b; text-align: center;">
+            <p style="margin: 0 0 4px 0; font-weight: bold; color: #c96a80; font-size: 13.5px;">✦ Disclaimer &amp; Website Notice:</p>
+            <p style="margin: 0; line-height: 1.5; color: #463a2b; font-size: 13px;">
+                This personal digital space is created solely for IML254 educational portfolio presentation and creative expression. All personal media and contents are curated with care.
+            </p>
+        </div>
+
+        <p style="margin: 8px 0 4px 0; font-weight: bold; color: #463a2b; font-size: 13.5px;">Copyright &copy; 2026 Nurhanis Ainul Hanani. All Rights Reserved.</p>
+        <p style="margin: 0; color: #5f7a55; font-size: 12.5px;">Recommended Browser: Google Chrome or Microsoft Edge | Recommended Resolution: 1920 x 1080 | Last Updated: November 2026</p>
+    </div>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <a href="#header" id="back-to-top" title="Back to top">↑ Top</a>
+
+</body>
+</html>
