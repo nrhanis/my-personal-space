@@ -1187,10 +1187,12 @@
 
 .dreams-chapter-nav {
     max-width: 1120px;
-    margin: 0 auto 30px auto;
+    margin: 24px auto 30px auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
     padding: 0 10px;
 }
 
@@ -1215,5 +1217,10 @@
     .edu-nodes-row,
     .china-prep-cards {
         grid-template-columns: 1fr;
+    }
+    .dreams-chapter-nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
     }
 }
