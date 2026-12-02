@@ -87,7 +87,8 @@
 .ach-filter-bar,
 .ach-washi-divider,
 .ach-entry-card,
-.ach-lightbox {
+.ach-lightbox,
+.ach-chapter-nav {
     font-family: inherit;
     color: #463a2b;
     box-sizing: border-box;
@@ -675,6 +676,20 @@
 }
 
 /* --------------------------------------------------------------------------
+   CHAPTER NAVIGATION BUTTONS
+   -------------------------------------------------------------------------- */
+.ach-chapter-nav {
+    max-width: 1120px;
+    margin: 24px auto 12px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 6px;
+}
+
+/* --------------------------------------------------------------------------
    LIGHTBOX MODAL + PREV / NEXT + COPY CAPTION
    -------------------------------------------------------------------------- */
 .ach-lightbox {
@@ -832,6 +847,12 @@
         position: static;
         display: inline-block;
         margin-bottom: 10px;
+    }
+
+    .ach-chapter-nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
     }
 
     .ach-lightbox-copy {
